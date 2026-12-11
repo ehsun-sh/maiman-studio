@@ -185,7 +185,7 @@ def test_manifest_is_generated_from_the_class() -> None:
         "unit": "nm",
         "min": 1200.0,
         "max": 1700.0,
-        "doc": "Vacuum wavelength",
+        "doc": "Vacuum wavelength. Typical: 1550 nm (C-band), 1310 nm (O-band)",
     }
 
 
