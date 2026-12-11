@@ -2010,7 +2010,7 @@ In the first row nothing is left of the constellation.
 """.strip(),
     },
     "zr400": {
-        "title": "4.6 400ZR over one span",
+        "title": "4.6a 400ZR over one span",
         "body": r"""
 A 400ZR module carries 400 Gb/s on one wavelength as dual-polarisation 16-QAM at 59.84 GBd.
 [[tx]] is split by [[pbs]], [[mod_x]] and [[mod_y]] carry one tributary each, and [[pbc]]
@@ -2038,12 +2038,12 @@ threshold.
 
 ## Try this
 
-- Open 4.6 800ZR. It is the same link at twice the symbol rate.
+- Open 4.6b 800ZR. It is the same link at twice the symbol rate.
 - Raise the *length* of [[fib]] to 100 km and set [[edfa]]'s gain to 20 dB.
 """.strip(),
     },
     "zr800": {
-        "title": "4.6 800ZR over one span",
+        "title": "4.6b 800ZR over one span",
         "body": r"""
 The same link as 400ZR, at twice the symbol rate: 119.68 GBd dual-polarisation 16-QAM from
 [[tx]] through [[mod_x]], [[mod_y]] and [[pbc]], one 80 km span [[fib]] [[edfa]], and the same

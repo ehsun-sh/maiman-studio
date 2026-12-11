@@ -609,8 +609,8 @@ TEMPLATES: dict[str, tuple[str, Path]] = {
     "coherent-sdfec": ("4.3 Coherent link, soft-decision FEC", SDFEC_PROJECT),
     "dualpol": ("4.4 Dual polarisation, 256 Gb/s", coherent.project_path("dualpol")),
     "acquisition": ("4.5 Acquiring a carrier 20 GHz away", coherent.project_path("acquisition")),
-    "zr400": ("4.6 400ZR over one span", coherent.project_path("zr400")),
-    "zr800": ("4.6 800ZR over one span", coherent.project_path("zr800")),
+    "zr400": ("4.6a 400ZR over one span", coherent.project_path("zr400")),
+    "zr800": ("4.6b 800ZR over one span", coherent.project_path("zr800")),
     "loop": ("4.7 A recirculating loop", coherent.project_path("loop")),
     "pcs": ("4.8 Probabilistic shaping, 16-QAM", coherent.project_path("pcs")),
     "coupler-length": (

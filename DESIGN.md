@@ -140,10 +140,12 @@ the fit worse, not better, which is the opposite of what a first pass here
 claimed. Matching the box to 1.89 wastes none, and the rows spread into the
 height they gained.
 
-Below 940px the palette and inspector collapse and a note says so. This is a
-desktop tool; the real build would dock them as overlays rather than dropping
-them, and the note says that too rather than pretending the narrow layout is the
-intended one.
+Both side panels fold away at any width (View → Palette, View → Inspector,
+`ctrl+B` and `ctrl+shift+B`, or the chevron in each panel's outer corner), and
+the canvas takes the room. Below 940px they start folded and open as overlays
+over the canvas, with a shadow, which is what an earlier version of this
+paragraph promised while a note on the canvas apologised for dropping them. The
+note is gone because the promise is kept; see §8i.
 
 ---
 
@@ -236,7 +238,8 @@ measurement, in **both grounds**:
   directions.
 - **Geometry** — no SVG element may stray outside the viewBox; the viewBox
   aspect must match the canvas region's, or the difference is letterboxed away;
-  the Ports legend must not overlap a block; no horizontal page overflow.
+  no horizontal page overflow. (The Ports legend used to be checked against the
+  blocks too; it lives in the status bar now and covers nothing — §8i.)
 - **Screenshots** — `python docs/capture_screenshots.py` regenerates
   [`docs/images/`](docs/images/) in both grounds at the same 1440px the audits
   use, so what the README shows is what the current build renders rather than an
@@ -274,10 +277,10 @@ call, so a row added without a handler fails CI naming itself.
 
 | | |
 | :--- | :--- |
-| **File** | New, Open, Save, Save as |
-| **Edit** | Undo, Redo, Duplicate block, Delete |
+| **File** | New, Open, Save, Save as, Recover autosaved project |
+| **Edit** | Undo, Redo, Cut, Copy, Paste, Duplicate block, Duplicate with wires, Delete, Select all, Align |
 | **Simulate** | Run, Stop, Parameter sweep |
-| **View** | three zooms, the five result panes, the two grounds |
+| **View** | four zooms, the panels and the port legend, the result panes, the two grounds |
 | **Help** | Keyboard shortcuts, Documentation, Report an issue, About |
 
 Two of those are new capability rather than a new way to reach an old one.
@@ -287,23 +290,23 @@ nowhere, so an undo was a one-way door. There is a `FUTURE` stack beside
 and the only consistent answer once the timeline branches. **Duplicate** is new
 too, and deliberately does *not* copy the block's wires: which of them a copy
 was meant to inherit is a guess, and a duplicate that silently joins the signal
-path is worse than one that waits to be wired.
+path is worse than one that waits to be wired. That still holds for one block.
+For a selected *group* the wires between its members are not a guess — both
+ends are being copied — so **Duplicate with wires** (`ctrl+shift+D`) keeps
+exactly those and no others, by the same rule as Copy (§8i).
 
-### What is deliberately not in them
+### What was deliberately not in them, and is now
 
-**Cut, copy and paste.** They would need a clipboard model — what a copied
-subgraph is, what happens to wires that leave the selection, whether a paste
-into another project is allowed — and none of that exists. Duplicate covers the
-case those three are usually reached for. Three rows that looked familiar and
-did nothing would have recreated exactly the problem this section is about.
+**Cut, copy and paste** were left out because they needed a clipboard model —
+what a copied subgraph is, what happens to wires that leave the selection,
+whether a paste into another project is allowed — and none existed. Three rows
+that looked familiar and did nothing would have recreated exactly the problem
+this section is about. The model exists now (§8i), so the rows do.
 
-**Select all.** There is no multiple selection to have, so it would be a row
-that succeeded at nothing.
-
-**Zoom to fit.** The canvas has no measured content extent to fit *to* — the
-number the ceiling review in the last section established is a
-fixed grid, not a bounding box of what is drawn. It can be added when there is
-something real behind it.
+**Select all** waited for multiple selection (§8d) and **Zoom to fit** for a
+measured content extent, which `fitContent()` became when lessons needed the
+schematic framed beside them. Both are in now, for the same reason: there is
+something real behind them.
 
 ### How it behaves
 
@@ -509,9 +512,11 @@ a marker pinned to the axis edge claims a reading that is not there.
 toolbar icon — findable once you know it is there, and not before — so Edit
 carries `Align selected…` and the toolbar button has a caret, because a button
 that opens a menu should not look like one that acts. And panning wanted the
-right button as well as the middle one, which costs only a context menu this
-canvas has nothing to put in; it is suppressed on the canvas alone, since the
-palette, the inspector and the log are text and copying from them is reasonable.
+right button as well as the middle one, which at the time cost only a context
+menu this canvas had nothing to put in; the browser's menu is suppressed on the
+canvas alone, since the palette, the inspector and the log are text and copying
+from them is reasonable. The canvas has a menu of its own now, and the two share
+the button by deciding on release — see §8i.
 
 ## 8f. Align on the toolbar, and a pane that outgrew its box
 
@@ -604,6 +609,189 @@ Arabic reads right to left without any setting.
 The panel covers the left of the canvas, so opening a project with a lesson
 frames the schematic in the part the panel leaves visible, never zooming past
 100 %. It does not do this on a reload when the tab already has a view.
+
+## 8i. Phase 1: the editor you can trust
+
+Phase 1 of [the UX plan](docs/ux-plan.md). Nothing in it touches the engine; it
+is the editor catching up with what a user of Blender, VS Code or an EDA tool
+reaches for by reflex, and closing the ways work could be lost without a word.
+
+### Unsaved work is marked, asked about, and kept
+
+**One flag.** `dirty` is set by `markDirty()`, and `markDirty()` is called from
+`snapshot()` — which every undoable edit takes before it changes anything — and
+from `afterEdit()`. The plan asked for `afterEdit()` alone, on the belief that
+every edit flows through it; reading the code said otherwise. A drag, an align,
+every annotation change and the lesson editor take a snapshot and never reach
+`afterEdit()`. So the hook went where the edits actually pass, which is the same
+argument as §8f's align buttons: one place every change already goes through
+beats thirty call sites and the one that forgets. Three edits take one snapshot
+for many changes — typing in a note or the lesson, a parameter (which takes no
+snapshot at all), and a drag whose last position is what matters — and they call
+`markDirty()` themselves.
+
+The title bar and the tab both wear a `●` while it is set. **Undoing back to
+the saved state leaves it set.** Knowing that two states are the same file means
+comparing whole documents on every undo to save one dot; undo and redo simply
+mark the document changed.
+
+Closing the tab while dirty asks, through `beforeunload` with no text of our own
+(browsers ignore it). New, an example, a file and a recovery ask with a native
+`confirm()` — not a modal of our own, which would be a second dialog system for
+one question. New used to argue it never needed to ask because it can be
+undone; that is still true inside the tab, but undo does not survive closing it,
+and the file on disk is what people reason about. With nothing unsaved, nothing
+asks. A file is confirmed *after* it is chosen, not before the picker: a picker
+opened from inside a dialog can lose the click that was allowed to open it.
+
+**Autosave** writes the document to `localStorage["maiman-autosave"]` half a
+second after the last edit, and at once on `pagehide`, so the last half-second
+of typing is not what a closing tab loses. One slot, not one per project: it is a
+net under the work in hand, not a second file system, and two tabs write the
+same slot with the last one winning. An empty canvas is never written, because
+it would overwrite a slot that may still hold something. A successful save
+empties the slot.
+
+On load, if the slot holds something other than what the page is about to show,
+a bar across the top of the canvas says whose work it is and how old, with
+Recover and Discard; either answers it for good, and **File → Recover autosaved
+project** is the way back later. The comparison *includes* block positions,
+which the plan had excluded: an afternoon spent arranging a schematic is work
+(`currentDocument()` keeps positions for exactly that reason), and since the slot
+is only written after an edit, a difference in layout alone is a difference
+somebody made. A recovered project opens marked changed — it was never saved,
+which is why it was in the slot.
+
+### Save writes the file it came from
+
+Where `window.showSaveFilePicker` exists — Chromium, Edge, and the desktop
+build — Save as asks where, and the handle is kept; every Save after it writes
+that file in place, and Open uses `showOpenFilePicker` so that opening, editing
+and saving touches one file. **Feature-detected, never sniffed**: whether the
+function is there is the whole question, and a user-agent string answers a
+different one. Elsewhere, and whenever a write is refused, the file is
+downloaded as it always was, and the log says which: `(written in place)` or
+`(downloaded)`. New, an example and a recovery forget the handle; nothing is ever
+posted to the server (rule 11 of the plan, §8a's reasons).
+
+### The clipboard model
+
+A copied piece of schematic is `{ "maiman-clipboard": 1, nodes, edges,
+annotations, layout }`: the blocks picked out, **only the wires whose both ends
+are among them**, and the marks picked out with them. A wire with one end
+outside has nowhere to land in a paste, and keeping it would mean guessing
+which block it was meant to reach. Duplicate with wires is the same rule, not a
+second one.
+
+A paste gives every block a free label (`labelFor`, the rule `freeLabel` always
+used, with the taken set passed in so a dozen labels can be claimed before any
+is in the project), re-points every wire at the new labels, and rewrites a
+mark's `[[label]]` to name the copy. It is one undo step and selects what it
+added. Successive pastes of one copy step 24 units down and right each time, so
+the second is not hidden under the first; a paste from the canvas menu lands
+where the menu was opened.
+
+The copy is kept in the page and also written to the system clipboard as JSON,
+so a paste into another tab or window of the studio works. Text without the
+marker is not a schematic and does nothing to the canvas. **The keys arrive as
+the browser's own `copy`, `cut` and `paste` events**, which carry the
+clipboard's data with no permission prompt; a keydown handler would have had to
+ask for clipboard access on the first paste in every browser. They are still
+rows in `SHORTCUTS` — Help prints the one table — marked `native`, which the
+dispatcher leaves to the browser. In a text field, or with text selected in the
+log or the lesson, they are the browser's entirely. The menu rows have no such
+event and use the async clipboard API, falling back to the page's own copy when
+it is refused; the Paste row is therefore enabled by the page's own copy, and a
+copy from another window is pasted with the keys.
+
+**Select all** means everything on the canvas, marks included, so Copy, Delete
+and a group drag take the frames and notes with the link they describe. Marks
+picked out that way are a set beside the block selection; `selectedAnn` is
+still the one mark the inspector edits.
+
+### The canvas menu, and the button it shares with panning
+
+Right-click, `shift+F10` or the menu key. One menu, four groups — block, wire,
+mark, bed — and what is under the pointer decides which shows. Right-clicking
+something not selected selects it first, since the menu acts on the selection.
+Every row goes through `onMenu()`, so the menubar's test covers these too.
+*Show its S-matrix spectrum* is **absent** rather than disabled on a block that
+is not a photonic device: it could never be enabled there, so it is not an
+action that is unavailable, it is not an action. Everything else that does not
+apply is disabled, as in the menubar.
+
+Right-*drag* still pans (§8e), and the two are told apart **on release**: the
+press is identical either way. A right press that moved no more than **3 px**
+opens the menu; one that moved further was a pan, and opens nothing. Measured in
+a real browser by `tools/check_studio_editing.py`, in both grounds: a 3 px
+wobble still opens the menu, a 40 px drag pans and does not. The middle button
+keeps its 2 px threshold — it has no menu to protect.
+
+### The keyboard reaches the canvas
+
+`#graph` takes focus (a press on the canvas gives it; Tab reaches it), and the
+blocks stopped being tab stops of their own, because Tab on the canvas now walks
+the selection through the blocks in reading order — rows, then left to right —
+and lets go past either end, so the keyboard can leave the canvas as well as
+enter it. Arrows nudge the selection one unit, `shift` ten, with **one undo
+step per burst**: the snapshot is taken on the first keydown and not again until
+the key comes up. Enter puts the caret in the inspector's first field. All of it
+is in `SHORTCUTS`, which grew a `when` that takes the event — a row whose `when`
+says no is not matched at all — and `code`, so `shift+1` is the key cap and not
+whatever character a layout puts on it. A run's end, and its failure, go through
+`#canvas-hint`, which was already a polite live region. `<html lang="en">` is
+declared.
+
+### Panels, the legend, Run, and the metric strip
+
+The side panels fold at any width (§5). Folding one never re-fits the canvas:
+the view jumping under the hand is worse than a little more room. The wide
+state is kept in `sessionStorage` beside the ground and the view; the narrow one
+starts closed every time, because a narrow window is usually a passing
+arrangement. A thin tab on the canvas edge brings a folded panel back, so the
+way out is not only a menu row and a key.
+
+The **port legend** moved from the canvas, where it sat over frames and toasts
+(`ring.maiman` showed it worst), to the status bar, drawn from `PORT_TYPES`. That
+list was missing `soft`, so a soft-decision wire was drawn in the binary slate
+while the legend beside it promised amber; the graphite block that wins under an
+explicit `data-theme="dark"` was missing `--soft` too. Both fixed, and a test
+now holds every port type the engine has to a token on every ground.
+
+**Run counts the inputs the engine will refuse** — the hollow ports, and an
+empty graph — in a small badge, with each named in its tooltip; with nothing
+selected the status bar says how many. Run is never disabled by it. The engine's
+refusal is the authority, and a page that second-guessed it would one day refuse
+a graph the engine would have run.
+
+**The metric strip is built from the link.** Up to four cells, in priority: a
+constellation analyser's EVM, SNR, BER and symbol errors; a BER analyser's Q, Q
+dB, BER and bit errors; an OSNR meter's OSNR; the last power meter's power.
+Before a run the same cells are drawn from the blocks present, each a dash, so a
+link shows what it will measure; a link with no analyser has no EVM cell at all,
+rather than a dash under a heading no block can fill. Which analyser a run is
+read from is still `applyRun()`'s choice (§8b) — `metricStrip()` only lays the
+cells out.
+
+### A reference readout that outlived its curve
+
+With no sweep in the session, the Sensitivity pane said *No sweep in this
+session* beside `QPSK at 1e-3  −40 dBm` — a threshold from the bundled reference
+curves, written once at load and never taken down. It follows the plot's rule
+now: shown only while the reference project is open and has not been run, and
+cleared by `clearReadouts()`, which a run, New and every load already call.
+
+### Not done in this phase
+
+- **3.7 and 3.8 still ship no project.** The plan asks for one each; the
+  examples roadmap decided, with a reason, that they stay scripts — they are
+  time-domain studies of the amplifier's inversion over milliseconds, and a
+  link graph runs a window of nanoseconds. A project can show 3.8's steady-state
+  endpoints (eight channels against one into a saturated EDFA) honestly; 3.7's
+  inversion-dependent tilt it cannot. Left for a decision rather than built on
+  a reading that contradicts the roadmap. 4.6 is now 4.6a and 4.6b.
+- **Rubber-band selection still picks blocks only**, not marks; Select all is
+  the way to take marks with a group.
 
 ## 9. Decisions worth not re-litigating
 

@@ -109,7 +109,7 @@ Phase and amplitude, and the DSP that recovers them.
 | 4.3 | Soft-decision FEC | LLRs, the post-FEC cliff | ✅ `coherent_sdfec.maiman`, with lesson |
 | 4.4 | Dual-polarisation 256 Gb/s | Butterfly equaliser, PMD | ✅ `dualpol.maiman`, with lesson; a constellation before and after the equaliser |
 | 4.5 | Blind acquisition of a large offset | Why the 4th-power estimator folds at $\pm R_s/8$ | ✅ `acquisition.maiman`, with lesson; the fine stage alone is quoted from `acquisition_link.py` |
-| 4.6 | 400ZR and 800ZR reference designs | Required OSNR, line rates | ✅ `zr400.maiman`, `zr800.maiman`, with lessons |
+| 4.6 | 400ZR and 800ZR reference designs | Required OSNR, line rates | ✅ (a) `zr400.maiman`, (b) `zr800.maiman`, with lessons |
 | 4.7 | 1000 km on a recirculating loop | Lap-by-lap accumulation, as a lab measures it | ✅ `loop.maiman`, with lesson; the laps on an oscilloscope |
 | 4.8 | Probabilistic shaping (FlexO DPO) | Shaped 16-QAM, 3.28 bit/symbol | ✅ `pcs.maiman`, with lesson; **PCS Mapper** added, and the analyser measures mutual information |
 
