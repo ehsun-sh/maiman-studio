@@ -381,6 +381,16 @@ class Component:
         return specs
 
     @classmethod
+    def summary(cls) -> str:
+        """The first sentence of the class docstring, on one line."""
+        text = " ".join((cls.__doc__ or "").split())
+        # A sentence ends at a full stop followed by a space, so "2.5 Gb/s" and
+        # "e.g." inside a word do not cut it short.
+        end = text.find(". ")
+        sentence = text if end < 0 else text[: end + 1]
+        return sentence.rstrip(".")
+
+    @classmethod
     def manifest(cls) -> dict[str, Any]:
         """The component description consumed by the GUI.
 
@@ -405,6 +415,10 @@ class Component:
         arguments still gets a manifest, described from its class as before,
         because a palette missing an entry is worse than one describing it
         incompletely.
+
+        ``summary`` is the first sentence of the class docstring, for a palette
+        tooltip: the same words ``help()`` opens with, rather than a second
+        description kept beside the editor.
         """
         try:
             probe: Component | None = cls()
@@ -420,6 +434,7 @@ class Component:
             "category": cls.category,
             "version": cls.version,
             "spectral": cls.spectral,
+            "summary": cls.summary(),
             "parameters": {name: spec.to_dict() for name, spec in cls.param_specs().items()},
             "structural": probe.structural_config() if probe is not None else {},
             "ports": {

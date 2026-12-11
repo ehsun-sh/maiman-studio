@@ -788,10 +788,131 @@ cleared by `clearReadouts()`, which a run, New and every load already call.
   time-domain studies of the amplifier's inversion over milliseconds, and a
   link graph runs a window of nanoseconds. A project can show 3.8's steady-state
   endpoints (eight channels against one into a saturated EDFA) honestly; 3.7's
-  inversion-dependent tilt it cannot. Left for a decision rather than built on
-  a reading that contradicts the roadmap. 4.6 is now 4.6a and 4.6b.
+  inversion-dependent tilt it cannot. Decided after review: they stay scripts,
+  as the roadmap says. 4.6 is now 4.6a and 4.6b.
 - **Rubber-band selection still picks blocks only**, not marks; Select all is
   the way to take marks with a group.
+
+## 8j. Phase 2: the inspector
+
+Phase 2 of [the UX plan](docs/ux-plan.md): the panel where the fifty-edits-an-hour
+loop happens. Numbered 8j for the same reason as 8i; §10 is taken.
+
+### Groups are the engine's
+
+`Param` and `BoolParam` take `group="Dispersion"`. The manifest carries it only
+when it is set, so every ungrouped parameter keeps the exact shape it had and the
+baked data for untouched components did not move. It is the `applies_when`
+argument of §8g again: a fact about the model, declared where the model is, and a
+test refuses a page script that names any group but one. That one is `Advanced`,
+because it means something to the page: it is sorted last and starts folded. The
+plan asked for groups in order of first appearance, which on the fibre put the
+solver tolerances (declared early, beside the Kerr coefficient) between
+Nonlinear and Polarization — folded, in the middle of the list. Advanced last is
+what the name promises.
+
+The fourteen components with more than eight parameters declare groups; a test
+requires at least half of each list grouped and refuses a group of one, which is
+a heading over a single box. The fibre's are Dispersion, Nonlinear,
+Polarization, Four-wave mixing, and Advanced (split-step tolerances, the band
+carry flags and the indices they need). Run results for `ook_link`, `qpsk_b2b`,
+`dml_reach` and `otdr` were compared before and after, byte for byte, and are
+identical.
+
+A folded group with a changed value in it says so on its header —
+*Advanced · 2 changed* — so an edit is never invisible. Open or closed is kept
+per component type for the session, and a rebuild of the same block (toggling a
+flag that gates other rows) keeps the panel's scroll position.
+
+### A number is edited with the keyboard
+
+The box stays `type="text"`, because `type="number"` refuses `1e-3` in some
+locales and drops trailing zeros. Arrows step it, shift by ten, alt by a tenth;
+the wheel steps only a box that has the focus, since over any box it would
+hijack the panel's scrolling, which is the far commoner intent. The keys are rows
+in `SHORTCUTS`, marked `inField`, and the keydown handler lets exactly those rows
+through while a parameter box is focused — the rule that keeps ctrl+S from
+saving mid-edit still holds for everything else. Enter commits (the browser
+raises `change`) and moves to the next box; ctrl+Enter commits and runs.
+
+**The step is derived, never declared**: `10^floor(log10|v|) / 10`, one unit in
+the second significant digit. The plan's example of 1550 nm stepping by 10 does
+not follow from its own formula — it gives 100 — and the formula was kept, with
+alt for the fine step. It is applied below 1 too, rather than the plan's flat
+0.01, which would have taken a 0.005 rad split-step tolerance to 0.015 in one
+press. Values are clamped to the declared bounds and the clamp is said — the
+field border flashes amber and the hint reads *length cannot go below 0 km* —
+because a box that silently stops moving reads as a broken key. A typed value
+outside the bounds is still marked rather than corrected, as before.
+
+**A parameter edit is now undoable.** §8i recorded that a parameter edit took no
+snapshot. It takes one now, before the value changes, and only when it does
+change, so the change-then-blur pair is one step. A burst of arrow presses is
+one snapshot, not twenty, which is what made this bearable.
+
+### What changed, and the way back
+
+A field off its default gets a 4 px dot in `--optical` before its name and a ↺
+reset, titled with the default it restores, which goes through the same edit
+path as typing and so is undoable. The reset keeps its slot when idle, so the box
+beside it does not jump as a value crosses its default. The header counts the
+changed fields.
+
+**Run after each edit** is a tick row under Simulate, off by default and kept for
+the session. A committed parameter edit schedules a run 300 ms later; edits in
+that window are one run. A run in flight is never interrupted: the next waits for
+it, and at most one waits, since two queued runs compute the same graph twice.
+Structural edits never trigger it — a half-built graph is not worth running and
+is usually one the engine would refuse. Run shows *auto* beside its label while
+the mode is on, and off disk the row is disabled, since there is no engine to run.
+
+### Less text, more said
+
+A doc line that only repeats the box's name is dropped, and *range 0 … ∞* under
+most quantities became *≥ 0* beside the unit. The doc strings themselves had a
+content pass, in the engine: every float parameter on a fibre, amplifier,
+source, receiver or modulator — 97 of them were missing one — now ends with a
+typical value, citing G.652 where the value comes from it. A test holds the line.
+
+The header has a *Docs ↗* link to the component's reference page (the URL
+pattern `docs/nav.yml` declares, and a test checks that a page exists for every
+component), and the label chip carries the class path as a tooltip. Ports, in
+the inspector and on the canvas, carry a sentence from `PORT_DESCRIPTION`, one
+per port type, kept beside `PORT_TYPES`.
+
+### A sweep starts from the parameter
+
+Every number has a ⇅ that opens the Sensitivity pane with the sweep of that
+parameter of that block filled in: half to twice the current value over nine
+steps, zero to ten steps for a value of zero, inside the declared bounds, with
+the focus on *From* so the range is checked before it is run. The form moved out
+of the 208 px side panel into a row across the top of the pane — the old ids are
+kept, so the sweep request is unchanged — and the points are tabulated under the
+plot, mean with min and max when there were repeats, with *Copy as CSV*.
+
+### Several blocks, one form
+
+§8d said a parameter form for four blocks at once was a different feature; this
+is it. When the selection is two or more blocks of one type, the inspector shows
+that type's form; a value they share is shown, one they disagree on reads
+*mixed*, and an edit writes to all of them inside one snapshot. Different types
+have no form in common, so the panel names what is selected and offers what any
+selection can do: duplicate, delete, align. The link-wide rule for
+`bits_per_symbol` still applies to each block edited.
+
+### The palette
+
+A row shows a tooltip after 400 ms: name, category, the class docstring's first
+sentence (the manifest's new `summary`, the same words `help()` opens with) and
+what its ports carry. A *Recent* section lists the last six types added in the
+session and is absent until there is one. Search also matches category and
+port-type words, so *soft* finds the soft-decision blocks.
+
+### Checked
+
+`tools/check_studio_inspector.py` starts a session server on a free port and
+drives all of the above in both grounds, including that five quick steps with
+Run after edit on start one run, and that a sweep started from ⇅ fills its table.
 
 ## 9. Decisions worth not re-litigating
 

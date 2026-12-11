@@ -32,8 +32,7 @@ description instead of three kept in agreement by hand.
 - **Wire it** by dragging from an output port to an input port.
 - **Move** by dragging; select several and align them from the toolbar or the menu.
 - **Remove** a selected block or wire with `Delete`, and take it back with `Ctrl`+`Z`.
-- **Edit parameters** in the inspector. A field that has no effect under the current settings is
-  greyed out rather than silently ignored.
+- **Edit parameters** in the inspector; see [The inspector](#the-inspector) below.
 - **Select all** with `Ctrl`+`A`, then **copy, cut and paste** with `Ctrl`+`C`, `Ctrl`+`X` and
   `Ctrl`+`V`. A copy takes the selected blocks, only the wires between them, and any notes and
   frames selected with them; a paste gives every block a fresh label. It works between tabs and
@@ -67,6 +66,35 @@ Every wire colour is a signal type, not a preference (optical C-band cyan, elect
 binary slate, symbol violet, metric magenta), so a glance at a link says what travels down it. A
 typed-port system that refuses invalid wiring is worth nothing if the types are invisible.
 
+### The inspector
+
+- **Groups.** A long parameter list is filed under headings — the fibre's are Dispersion,
+  Nonlinear, Polarization, Four-wave mixing and Advanced — with the everyday parameters above them.
+  Click a heading to fold it. *Advanced* starts folded; a folded heading counts the changed values
+  inside it (*Advanced · 2 changed*), so an edit is never hidden. The panel remembers which headings
+  you folded until the tab is closed.
+- **Numbers from the keyboard.** In a box, `↑`/`↓` step the value, `Shift` by ten steps, `Alt` by
+  a tenth. The step is one unit in the second significant digit: 80 km steps by 1, 0.2 dB/km by
+  0.01. The mouse wheel steps a box that has the focus. Steps stop at the parameter's bounds and say
+  so. `Enter` commits and moves to the next box; `Ctrl`+`Enter` commits and runs. Every edit can be
+  taken back with `Ctrl`+`Z`, and a run of arrow presses is one undo step.
+- **What changed.** A value off its default gets a dot before its name and a ↺ that puts the
+  default back; the header counts the changed fields. A box that has no effect under the current
+  settings is greyed out with the reason (*no effect while thermal_noise is off*).
+- **Run after each edit** (Simulate menu, off by default) starts a run 300 ms after each parameter
+  edit, folding quick edits into one run and never interrupting one in progress. Run shows *auto*
+  while it is on. Adding or wiring blocks does not trigger it.
+- **Sweep from the box.** The ⇅ beside a number opens the Sensitivity pane with a sweep of that
+  parameter set up, from half to twice its value in nine steps; check the range and press Run sweep.
+- **Several blocks at once.** Select blocks of one type and the inspector edits them together: a
+  value they share is shown, one they disagree on reads *mixed*, and an edit sets all of them as one
+  undo step. Blocks of different types get Duplicate, Delete and Align.
+- **Docs ↗** in the header opens the component's reference page; hovering a port says what it
+  carries.
+- **The palette** explains a block before you add it: hover a row for its description and ports.
+  The blocks you added last are listed under *Recent*, and search matches categories and port types
+  too, so `soft` finds the soft-decision blocks.
+
 ## Lessons and notes
 
 Every project the Examples menu opens comes with a lesson in a panel on the left of the canvas:
@@ -99,7 +127,9 @@ running, which is how it should be read if you only want to look.
 
 ## Sweeps
 
-Pick a block and a parameter, give it a range, and the curve appears beside the form that made it.
+Pick a block and a parameter in the row across the top of the Sensitivity pane, give it a range,
+and the curve appears under the form that made it, with its points in a table beneath (*Copy as
+CSV* puts them on the clipboard). The ⇅ beside a number in the inspector fills the form for you.
 Repeats draw the spread at each point, because one BER estimate at a marginal operating point is a
 sample and not an answer. The plot opens on the metric that moved most, which is usually the one
 the sweep was run to watch, and which stops it opening on an analyser downstream of the decoder

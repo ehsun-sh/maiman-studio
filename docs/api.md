@@ -156,6 +156,7 @@ see `feedback_passes`.
 - `sole_input` — The only input port, for chaining. Raises if there is not exactly one.
 - `sole_output` — The only signal-carrying output port, for chaining.
 - `structural_config` — Constructor arguments that are not parameters.
+- `summary` — The first sentence of the class docstring, on one line.
 - `type_name` — The name this component is stored under in project files.
 - `validate` — Refuse a combination of this component's own parameters.
 

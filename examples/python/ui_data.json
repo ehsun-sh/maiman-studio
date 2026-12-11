@@ -7,6 +7,7 @@
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Avalanche photodiode: internal gain, bought with excess noise",
    "parameters": {
     "responsivity": {
      "type": "float",
@@ -91,6 +92,7 @@
    "category": "Amplifiers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "``spans`` identical spans of fibre, each followed by an amplifier that makes up its loss",
    "parameters": {
     "spans": {
      "type": "float",
@@ -166,6 +168,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal fixed optical attenuator",
    "parameters": {
     "attenuation": {
      "type": "float",
@@ -192,6 +195,7 @@
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Bob's single-photon detectors, and the key the counts are worth",
    "parameters": {
     "efficiency": {
      "type": "float",
@@ -244,6 +248,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Decision circuit: samples the eye, decides bits, and counts the errors",
    "parameters": {
     "ignore_edges": {
      "type": "float",
@@ -283,6 +288,7 @@
    "category": "Fiber",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A fibre seen from its launch end: what comes back, against time",
    "parameters": {
     "length": {
      "type": "float",
@@ -388,6 +394,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Separates two polarization tributaries that the channel has mixed",
    "parameters": {
     "taps": {
      "type": "float",
@@ -445,6 +452,7 @@
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Continuous-wave laser, with the two noises a real one has",
    "parameters": {
     "power": {
      "type": "float",
@@ -490,6 +498,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Blind carrier phase recovery, by phase search",
    "parameters": {
     "test_phases": {
      "type": "float",
@@ -524,6 +533,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Three ports, one direction: 1 to 2, 2 to 3, 3 to 1",
    "parameters": {
     "insertion_loss": {
      "type": "float",
@@ -571,6 +581,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Find the received band and bring it to baseband, before anything else runs",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -592,6 +603,7 @@
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "90-degree hybrid and two balanced photodiode pairs",
    "parameters": {
     "responsivity": {
      "type": "float",
@@ -651,6 +663,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal optical combiner / WDM multiplexer",
    "parameters": {
     "insertion_loss": {
      "type": "float",
@@ -680,6 +693,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Vector signal analyser: EVM, SNR, and counted symbol and bit errors",
    "parameters": {
     "ignore_edges": {
      "type": "float",
@@ -712,6 +726,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Bins a received symbol sequence into a constellation diagram",
    "parameters": {
     "bins": {
      "type": "float",
@@ -745,6 +760,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A directional coupler drawn by its length, not by its split ratio",
    "parameters": {
     "length": {
      "type": "float",
@@ -787,6 +803,7 @@
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Constant voltage source",
    "parameters": {
     "voltage": {
      "type": "float",
@@ -810,6 +827,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Delays the field by a fixed time, carrier phase included",
    "parameters": {
     "delay": {
      "type": "float",
@@ -836,6 +854,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "One fibre in, one channel out of each port",
    "parameters": {
     "first_wavelength": {
      "type": "float",
@@ -917,6 +936,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Undoes :class:`QAMMapper`'s differential quadrant encoding",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -935,6 +955,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Two waveguides run close enough to trade power",
    "parameters": {
     "coupling": {
      "type": "float",
@@ -972,6 +993,7 @@
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Drive current in, chirped light out",
    "parameters": {
     "bias_current": {
      "type": "float",
@@ -1193,6 +1215,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Removes accumulated chromatic dispersion from the received baseband",
    "parameters": {
     "accumulated_dispersion": {
      "type": "float",
@@ -1246,6 +1269,7 @@
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Polarization-diverse coherent receiver: four photocurrents, not two",
    "parameters": {
     "responsivity": {
      "type": "float",
@@ -1307,6 +1331,7 @@
    "category": "Amplifiers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Erbium-doped fiber amplifier: gain, plus the noise that comes with it",
    "parameters": {
     "gain": {
      "type": "float",
@@ -1372,6 +1397,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A fibre butted against a chip facet, through a spot-size converter",
    "parameters": {
     "rotation": {
      "type": "float",
@@ -1495,6 +1521,7 @@
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Gaussian low-pass filter for a received waveform",
    "parameters": {
     "bandwidth": {
      "type": "float",
@@ -1521,6 +1548,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Power against frequency of an electrical signal, into a matched load",
    "parameters": {
     "resolution_bandwidth": {
      "type": "float",
@@ -1561,6 +1589,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Bins a received waveform into an eye diagram",
    "parameters": {
     "span_symbols": {
      "type": "float",
@@ -1606,6 +1635,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Reed-Solomon decoding, and an honest account of what it could not fix",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -1626,6 +1656,7 @@
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "PRBS payload, Reed-Solomon coded, filling the line window",
    "parameters": {
     "order": {
      "type": "float",
@@ -1674,6 +1705,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Equalises a received PAM4 waveform, decides it, and counts what it got wrong",
    "parameters": {
     "ffe_taps": {
      "type": "float",
@@ -1742,6 +1774,7 @@
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Several longitudinal modes on one reservoir, and the partition between them",
    "parameters": {
     "power": {
      "type": "float",
@@ -1843,6 +1876,7 @@
    "category": "Signal Flow",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Closes a loop by carrying what reaches it on one pass into the next",
    "parameters": {
     "passes": {
      "type": "float",
@@ -1871,6 +1905,7 @@
    "category": "Fiber",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Single-mode fiber: attenuation, chromatic dispersion, and the Kerr effect",
    "parameters": {
     "length": {
      "type": "float",
@@ -2105,6 +2140,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A written grating in a fibre core: a mirror for one channel and a window for the rest",
    "parameters": {
     "length": {
      "type": "float",
@@ -2269,6 +2305,7 @@
    "category": "Free Space",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A free-space optical link: spreading, absorption and turbulence fading",
    "parameters": {
     "distance": {
      "type": "float",
@@ -2341,6 +2378,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Find the beat between the transmitter laser and the LO, and spin it out",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -2360,6 +2398,7 @@
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A single chirped Gaussian pulse, centred in the time window",
    "parameters": {
     "peak_power": {
      "type": "float",
@@ -2404,6 +2443,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A grating on the chip's surface, lifting TE light to a fibre held at an angle",
    "parameters": {
     "rotation": {
      "type": "float",
@@ -2679,6 +2719,7 @@
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Turns complex symbols into the two drive waveforms an IQ modulator wants",
    "parameters": {
     "v_pi": {
      "type": "float",
@@ -2742,6 +2783,7 @@
    "category": "Modulators",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Dual-parallel MZM: two child modulators combined in quadrature",
    "parameters": {
     "v_pi": {
      "type": "float",
@@ -2795,6 +2837,7 @@
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Samples the two photocurrents once per symbol and rebuilds complex symbols",
    "parameters": {
     "sample_offset": {
      "type": "float",
@@ -2850,6 +2893,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Couples the core mode to cladding modes, and transmits what is left",
    "parameters": {
     "period": {
      "type": "float",
@@ -3000,6 +3044,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A multimode interference coupler: the splitter a foundry actually ships",
    "parameters": {
     "excess_loss": {
      "type": "float",
@@ -3037,6 +3082,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Two couplers with two paths between them: the switch, the filter, the modulator",
    "parameters": {
     "reference_wavelength": {
      "type": "float",
@@ -3168,6 +3214,7 @@
    "category": "Modulators",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Push-pull Mach-Zehnder modulator, chirp-free",
    "parameters": {
     "v_pi": {
      "type": "float",
@@ -3215,6 +3262,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "One channel into each port, one fibre out",
    "parameters": {
     "first_wavelength": {
      "type": "float",
@@ -3296,6 +3344,7 @@
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Non-return-to-zero driver: bits in, a rectangular voltage waveform out",
    "parameters": {
     "v_low": {
      "type": "float",
@@ -3327,6 +3376,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Measures optical signal-to-noise ratio in a reference bandwidth",
    "parameters": {
     "reference_bandwidth": {
      "type": "float",
@@ -3353,6 +3403,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Wavelength-selective band-pass: the demultiplexer, and the ASE gate",
    "parameters": {
     "center_wavelength": {
      "type": "float",
@@ -3409,6 +3460,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Power spectral density against wavelength \u2014 the OSA",
    "parameters": {
     "auto_span": {
      "type": "bool",
@@ -3465,6 +3517,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Optical power against time: one pulse, unfolded",
    "parameters": {
     "span": {
      "type": "float",
@@ -3515,6 +3568,7 @@
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Two bits in, one of four voltages out, held for the symbol",
    "parameters": {
     "v_low": {
      "type": "float",
@@ -3559,6 +3613,7 @@
    "category": "Modulation",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Probabilistically shaped QAM: the inner points sent more often than the outer",
    "parameters": {
     "alphabet": {
      "type": "float",
@@ -3595,6 +3650,7 @@
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "PIN photodiode: square-law detection with shot and thermal noise",
    "parameters": {
     "responsivity": {
      "type": "float",
@@ -3664,6 +3720,7 @@
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Pseudo-random binary sequence from a maximal-length LFSR",
    "parameters": {
     "order": {
      "type": "float",
@@ -3711,6 +3768,7 @@
    "category": "Modulation",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Overwrite every ``spacing``-th symbol with one the receiver already knows",
    "parameters": {
     "spacing": {
      "type": "float",
@@ -3737,6 +3795,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Resolve the quarter-turn ambiguity from the pilots, without slicing",
    "parameters": {
     "spacing": {
      "type": "float",
@@ -3765,6 +3824,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Polarization beam combiner: two co-frequency signals onto orthogonal states",
    "parameters": {
     "insertion_loss": {
      "type": "float",
@@ -3792,6 +3852,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Rotates the Jones vector by a fixed angle, with an optional phase between axes",
    "parameters": {
     "angle": {
      "type": "float",
@@ -3823,6 +3884,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal optical power meter",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -3841,6 +3903,7 @@
    "category": "Modulation",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Groups bits into Gray-coded QAM symbols",
    "parameters": {
     "bits_per_symbol": {
      "type": "float",
@@ -3881,6 +3944,7 @@
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "One or two sine waves on a DC level: a signal generator",
    "parameters": {
     "frequency": {
      "type": "float",
@@ -3925,6 +3989,7 @@
    "category": "Amplifiers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A span of fibre with a Raman pump: loss, distributed gain, and the noise that comes with it",
    "parameters": {
     "length": {
      "type": "float",
@@ -4003,6 +4068,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A loop of waveguide coupled to a bus: the filter, the delay, the modulator",
    "parameters": {
     "reference_wavelength": {
      "type": "float",
@@ -4114,6 +4180,7 @@
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A hyperbolic-secant pulse, centred in the time window",
    "parameters": {
     "peak_power": {
      "type": "float",
@@ -4152,6 +4219,7 @@
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Decision circuit: a received waveform in, one bit per symbol out",
    "parameters": {
     "sample_offset": {
      "type": "float",
@@ -4183,6 +4251,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Symbols in, log-likelihood ratios out: the boundary a soft decoder needs",
    "parameters": {
     "pilot_spacing": {
      "type": "float",
@@ -4209,6 +4278,7 @@
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Iterative staircase decoding, on log-likelihood ratios",
    "parameters": {
     "iterations": {
      "type": "float",
@@ -4246,6 +4316,7 @@
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "PRBS payload, staircase-coded, filling the line window",
    "parameters": {
     "order": {
      "type": "float",
@@ -4294,6 +4365,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal 1-to-N optical power splitter",
    "parameters": {
     "excess_loss": {
      "type": "float",
@@ -4323,6 +4395,7 @@
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A laser whose frequency ramps linearly across the window, then starts again",
    "parameters": {
     "power": {
      "type": "float",
@@ -4361,6 +4434,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Reflects the core mode into the cladding, mode by mode, and into itself",
    "parameters": {
     "period": {
      "type": "float",
@@ -4494,6 +4568,7 @@
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Find the sampling instant in the signal, instead of assuming it",
    "parameters": {
     "target": {
      "type": "float",
@@ -4524,6 +4599,7 @@
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A length of on-chip waveguide: delay, phase and loss",
    "parameters": {
     "reference_wavelength": {
      "type": "float",
@@ -4616,6 +4692,7 @@
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A ROADM's add/drop degree: one channel off the line, a new one on in its place",
    "parameters": {
     "first_wavelength": {
      "type": "float",
