@@ -41,12 +41,12 @@ At `M = 1` the excess noise factor is 1 and this reduces exactly to
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `responsivity` | `0.8` |  | 0.0 …  | Responsivity R [A/W] |
-| `dark_current` | `0.0` |  | 0.0 …  | Dark current [A] |
-| `load_resistance` | `50.0` |  | 0.0 …  | Load resistance [ohm] (only when `thermal_noise` is on) |
-| `temperature` | `300.0` |  | 0.0 …  | Receiver temperature [K] (only when `thermal_noise` is on) |
+| `responsivity` | `0.8` |  | 0.0 …  | Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm |
+| `dark_current` | `0.0` |  | 0.0 …  | Dark current [A]. Typical: 1 to 10 nA for an InGaAs PIN |
+| `load_resistance` | `50.0` |  | 0.0 …  | Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms (only when `thermal_noise` is on) |
+| `temperature` | `300.0` |  | 0.0 …  | Receiver temperature [K]. Typical: 300 K, room temperature (only when `thermal_noise` is on) |
 | `shot_noise` | `True` | flag |  | Add shot noise |
 | `thermal_noise` | `True` | flag |  | Add thermal (Johnson) noise |
 | `ase_beat_noise` | `True` | flag |  | Add signal-ASE and ASE-ASE beat noise |
-| `gain` | `10.0` |  | 1.0 …  | Avalanche multiplication factor M |
-| `ionization_ratio` | `0.3` |  | 0.0 … 1.0 | Ionisation coefficient ratio k; lower is quieter |
+| `gain` | `10.0` |  | 1.0 …  | Avalanche multiplication factor M. Typical: 10 for InGaAs, up to 100 for silicon |
+| `ionization_ratio` | `0.3` |  | 0.0 … 1.0 | Ionisation coefficient ratio k; lower is quieter. Typical: 0.4 to 0.5 for InP multiplication, 0.2 for InAlAs, 0.02 for silicon |

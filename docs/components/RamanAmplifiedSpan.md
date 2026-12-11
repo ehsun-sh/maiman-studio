@@ -45,11 +45,11 @@ the gain and noise budget of a span. Use a `Fiber` for the waveform.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `length` | `100.0` | km | 0.0 … 500.0 | Span length |
-| `attenuation` | `0.2` | dB/km | 0.0 … 10.0 | Loss at the signal |
-| `pump_power` | `500.0` | mW | 0.0 … 5000.0 | Pump power launched |
-| `pump_wavelength` | `1450.0` | nm | 1300.0 … 1550.0 | Pump wavelength |
-| `pump_attenuation` | `0.25` | dB/km | 0.0 … 10.0 | Loss at the pump |
+| `length` | `100.0` | km | 0.0 … 500.0 | Span length. Typical: 80 to 100 km |
+| `attenuation` | `0.2` | dB/km | 0.0 … 10.0 | Loss at the signal. Typical: 0.2 dB/km at 1550 nm |
+| `pump_power` | `500.0` | mW | 0.0 … 5000.0 | Pump power launched. Typical: 300 to 600 mW |
+| `pump_wavelength` | `1450.0` | nm | 1300.0 … 1550.0 | Pump wavelength. Typical: 1450 nm, 13 THz above a 1550 nm signal, at the gain peak |
+| `pump_attenuation` | `0.25` | dB/km | 0.0 … 10.0 | Loss at the pump. Typical: 0.25 dB/km at 1450 nm |
 | `counter_pumped` | `True` | flag |  | Pump launched at the far end, against the signal; off is co-pumped |
 | `raman_gain_slope` | `0.028` | 1/W/km/THz | 0.0 …  | Raman gain slope C_R: 0.028 is SSMF, about 0.37 /W/km at the peak |
-| `temperature` | `300.0` | K | 1.0 …  | Sets the phonons' share of the noise |
+| `temperature` | `300.0` | K | 1.0 …  | Sets the phonons' share of the noise. Typical: 300 K |

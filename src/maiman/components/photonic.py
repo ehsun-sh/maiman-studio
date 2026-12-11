@@ -456,10 +456,20 @@ class _Photonic(ScatteringDevice):
     category = "Photonic IC"
 
     reference_wavelength = Param(
-        1550.0, unit="nm", min=1200.0, max=1700.0, doc="Wavelength the indices are quoted at"
+        1550.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Wavelength the indices are quoted at",
+        group="Guided mode",
     )
     n_eff = Param(
-        SILICON_STRIP_NEFF, unit="", min=1.0, max=5.0, doc="Effective index: sets the phase"
+        SILICON_STRIP_NEFF,
+        unit="",
+        min=1.0,
+        max=5.0,
+        doc="Effective index: sets the phase",
+        group="Guided mode",
     )
     n_group = Param(
         SILICON_STRIP_NGROUP,
@@ -467,12 +477,20 @@ class _Photonic(ScatteringDevice):
         min=1.0,
         max=10.0,
         doc="Group index: sets the delay, and a ring's free spectral range",
+        group="Guided mode",
     )
     propagation_loss = Param(
-        2.0, unit="dB/cm", min=0.0, doc="Waveguide loss; 2 dB/cm is a typical silicon strip"
+        2.0,
+        unit="dB/cm",
+        min=0.0,
+        doc="Waveguide loss; 2 dB/cm is a typical silicon strip",
+        group="Guided mode",
     )
     dispersion = Param(
-        0.0, unit="ps/nm/km", doc="Waveguide dispersion D; negligible below a millimetre"
+        0.0,
+        unit="ps/nm/km",
+        doc="Waveguide dispersion D; negligible below a millimetre",
+        group="Guided mode",
     )
 
     #: Off by default, and declared as an idealisation the way ``saturate`` is on
@@ -481,13 +499,14 @@ class _Photonic(ScatteringDevice):
     #: choice silently. Turning it on changes the numbers of any link that has a
     #: photonic block in it, which is the point of it being a flag someone throws
     #: rather than a default that moves under an existing project.
-    birefringent = BoolParam(False, doc="Give TM its own indices instead of TE's")
+    birefringent = BoolParam(False, doc="Give TM its own indices instead of TE's", group="TM mode")
     n_eff_tm = Param(
         SILICON_STRIP_NEFF_TM,
         unit="",
         min=1.0,
         max=5.0,
         doc="Effective index of the TM mode; ignored unless birefringent",
+        group="TM mode",
     )
     n_group_tm = Param(
         SILICON_STRIP_NGROUP_TM,
@@ -495,6 +514,7 @@ class _Photonic(ScatteringDevice):
         min=1.0,
         max=10.0,
         doc="Group index of the TM mode; ignored unless birefringent",
+        group="TM mode",
     )
 
     def reference_frequency(self) -> float:

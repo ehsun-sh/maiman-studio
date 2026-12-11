@@ -13,52 +13,57 @@
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "dark_current": {
      "type": "float",
      "default": 0.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Dark current [A]"
+     "doc": "Dark current [A]. Typical: 1 to 10 nA for an InGaAs PIN"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
-     "applies_when": "thermal_noise"
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "temperature": {
      "type": "float",
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
-     "applies_when": "thermal_noise"
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "shot_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add shot noise"
+     "doc": "Add shot noise",
+     "group": "Noise"
     },
     "thermal_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add thermal (Johnson) noise"
+     "doc": "Add thermal (Johnson) noise",
+     "group": "Noise"
     },
     "ase_beat_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add signal-ASE and ASE-ASE beat noise"
+     "doc": "Add signal-ASE and ASE-ASE beat noise",
+     "group": "Noise"
     },
     "gain": {
      "type": "float",
      "default": 10.0,
      "unit": "",
      "min": 1.0,
-     "doc": "Avalanche multiplication factor M"
+     "doc": "Avalanche multiplication factor M. Typical: 10 for InGaAs, up to 100 for silicon"
     },
     "ionization_ratio": {
      "type": "float",
@@ -66,7 +71,7 @@
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Ionisation coefficient ratio k; lower is quieter"
+     "doc": "Ionisation coefficient ratio k; lower is quieter. Typical: 0.4 to 0.5 for InP multiplication, 0.2 for InAlAs, 0.02 for silicon"
     }
    },
    "structural": {},
@@ -93,7 +98,7 @@
      "unit": "",
      "min": 1.0,
      "max": 1000.0,
-     "doc": "Number of span-and-repeater pairs"
+     "doc": "Number of span-and-repeater pairs. Typical: 5 to 30 on land, over 100 undersea"
     },
     "span_length": {
      "type": "float",
@@ -101,7 +106,7 @@
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Fibre between repeaters"
+     "doc": "Fibre between repeaters. Typical: 80 km on land, 50 to 70 km undersea"
     },
     "attenuation": {
      "type": "float",
@@ -109,26 +114,26 @@
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Fibre loss"
+     "doc": "Fibre loss. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.16 for pure-silica core"
     },
     "noise_figure": {
      "type": "float",
      "default": 5.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Each repeater's noise figure"
+     "doc": "Each repeater's noise figure. Typical: 4.5 to 6 dB for an EDFA"
     },
     "tilt": {
      "type": "float",
      "default": 0.05,
      "unit": "dB/THz",
-     "doc": "Each repeater's gain slope: how much more gain one terahertz lower down"
+     "doc": "Each repeater's gain slope: how much more gain one terahertz lower down. Typical: 0 for a flattened line"
     },
     "centre": {
      "type": "float",
      "default": 1550.0,
      "unit": "nm",
-     "doc": "Where the gain is exactly the span loss"
+     "doc": "Where the gain is exactly the span loss. Typical: 1550 nm, mid C-band"
     },
     "flatten": {
      "type": "bool",
@@ -140,7 +145,7 @@
      "default": 1.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Loss of each flattening filter, made up by its amplifier",
+     "doc": "Loss of each flattening filter, made up by its amplifier. Typical: 1 to 3 dB",
      "applies_when": "flatten"
     }
    },
@@ -194,7 +199,7 @@
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Detector efficiency"
+     "doc": "Detector efficiency. Typical: 0.1 to 0.25 for an InGaAs SPAD, above 0.8 for a superconducting nanowire"
     },
     "dark_count": {
      "type": "float",
@@ -202,7 +207,7 @@
      "unit": "",
      "min": 0.0,
      "max": 0.1,
-     "doc": "Probability of a click with no photon, per gate"
+     "doc": "Probability of a click with no photon, per gate. Typical: 1e-6 to 1e-5 for a gated InGaAs SPAD"
     },
     "misalignment": {
      "type": "float",
@@ -210,7 +215,7 @@
      "unit": "",
      "min": 0.0,
      "max": 0.5,
-     "doc": "Share of photons the optics send to the wrong detector"
+     "doc": "Share of photons the optics send to the wrong detector. Typical: 0.01 to 0.03 in fibre"
     },
     "correction": {
      "type": "float",
@@ -218,7 +223,7 @@
      "unit": "",
      "min": 1.0,
      "max": 3.0,
-     "doc": "Error correction over the Shannon limit"
+     "doc": "Error correction over the Shannon limit. Typical: 1.1 to 1.2 for LDPC codes"
     }
    },
    "structural": {},
@@ -285,7 +290,7 @@
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Length of glass the light can reach"
+     "doc": "Length of glass the light can reach. Typical: 1 to 100 km for an OTDR trace"
     },
     "attenuation": {
      "type": "float",
@@ -293,7 +298,7 @@
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Total loss, one way"
+     "doc": "Total loss, one way. Typical: 0.2 dB/km at 1550 nm, 0.35 at 1310 nm"
     },
     "scattering": {
      "type": "float",
@@ -301,7 +306,8 @@
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "The part of the loss that is Rayleigh scattering"
+     "doc": "The part of the loss that is Rayleigh scattering. Typical: 0.17 dB/km at 1550 nm, 0.31 at 1310 nm",
+     "group": "Scattering"
     },
     "capture": {
      "type": "float",
@@ -309,7 +315,8 @@
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Fraction of the scattered light the core guides back: (NA / n)^2 / 4.55"
+     "doc": "Fraction of the scattered light the core guides back: (NA / n)^2 / 4.55",
+     "group": "Scattering"
     },
     "group_index": {
      "type": "float",
@@ -317,7 +324,7 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Sets how far a microsecond is"
+     "doc": "Sets how far a microsecond is. Typical: 1.468 for SSMF at 1550 nm, about 102 m per microsecond of round trip"
     },
     "splice_at": {
      "type": "float",
@@ -325,7 +332,8 @@
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Where a splice sits; 0 for none"
+     "doc": "Where a splice sits; 0 for none",
+     "group": "Events"
     },
     "splice_loss": {
      "type": "float",
@@ -333,14 +341,16 @@
      "unit": "dB",
      "min": 0.0,
      "max": 20.0,
-     "doc": "Loss of the splice, one way"
+     "doc": "Loss of the splice, one way. Typical: 0.02 to 0.1 dB for a fusion splice",
+     "group": "Events"
     },
     "end_reflectance": {
      "type": "float",
      "default": -14.7,
      "unit": "dB",
      "max": 0.0,
-     "doc": "Fresnel reflection where the glass ends: -14.7 dB is a clean cleave in air"
+     "doc": "Fresnel reflection where the glass ends: -14.7 dB is a clean cleave in air",
+     "group": "Events"
     },
     "break_at": {
      "type": "float",
@@ -348,14 +358,16 @@
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Where the fibre is broken; 0 if it is whole"
+     "doc": "Where the fibre is broken; 0 if it is whole",
+     "group": "Events"
     },
     "break_reflectance": {
      "type": "float",
      "default": -30.0,
      "unit": "dB",
      "max": 0.0,
-     "doc": "What a broken face reflects, if `break_at` is set: rougher than a cleave"
+     "doc": "What a broken face reflects, if `break_at` is set: rougher than a cleave. Typical: -20 to -50 dB",
+     "group": "Events"
     }
    },
    "structural": {},
@@ -438,7 +450,7 @@
      "type": "float",
      "default": 0.0,
      "unit": "dBm",
-     "doc": "Average output power"
+     "doc": "Average output power. Typical: 0 to 10 dBm for a DFB, up to 16 for a tunable ITLA"
     },
     "wavelength": {
      "type": "float",
@@ -446,7 +458,7 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Vacuum wavelength"
+     "doc": "Vacuum wavelength. Typical: 1550 nm (C-band), 1310 nm (O-band)"
     },
     "linewidth": {
      "type": "float",
@@ -586,14 +598,14 @@
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
      "applies_when": "thermal_noise"
     },
     "temperature": {
@@ -601,7 +613,7 @@
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
      "applies_when": "thermal_noise"
     },
     "shot_noise": {
@@ -831,28 +843,32 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength"
+     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength",
+     "group": "Channel grid"
     },
     "spacing": {
      "type": "float",
      "default": 100.0,
      "unit": "GHz",
      "min": 1.0,
-     "doc": "Channel spacing, in frequency because the grid is"
+     "doc": "Channel spacing, in frequency because the grid is",
+     "group": "Channel grid"
     },
     "wavelength_spacing": {
      "type": "float",
      "default": 0.0,
      "unit": "nm",
      "min": 0.0,
-     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off"
+     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off",
+     "group": "Channel grid"
     },
     "bandwidth": {
      "type": "float",
      "default": 50.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "3 dB full width of each channel's passband"
+     "doc": "3 dB full width of each channel's passband",
+     "group": "Passband"
     },
     "order": {
      "type": "float",
@@ -860,7 +876,8 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Super-Gaussian order; 3 to 5 is an AWG"
+     "doc": "Super-Gaussian order; 3 to 5 is an AWG",
+     "group": "Passband"
     },
     "insertion_loss": {
      "type": "float",
@@ -874,7 +891,8 @@
      "default": 40.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Out-of-band rejection floor; 0 disables the floor"
+     "doc": "Out-of-band rejection floor; 0 disables the floor",
+     "group": "Passband"
     }
    },
    "structural": {
@@ -960,14 +978,14 @@
      "default": 35.0,
      "unit": "mA",
      "min": 0.0,
-     "doc": "Current with no drive applied"
+     "doc": "Current with no drive applied. Typical: 30 to 60 mA, well above threshold"
     },
     "transconductance": {
      "type": "float",
      "default": 25.0,
      "unit": "mA/V",
      "min": 0.0,
-     "doc": "Drive current per volt of input waveform"
+     "doc": "Drive current per volt of input waveform. Typical: 20 mA/V, a 50 ohm load"
     },
     "wavelength": {
      "type": "float",
@@ -975,7 +993,7 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Emission wavelength"
+     "doc": "Emission wavelength. Typical: 1310 nm (O-band), or 1550 nm"
     },
     "linewidth_enhancement": {
      "type": "float",
@@ -983,7 +1001,8 @@
      "unit": "",
      "min": 0.0,
      "max": 10.0,
-     "doc": "alpha: how far the index moves with the gain"
+     "doc": "alpha: how far the index moves with the gain. Typical: 3 to 6 for a DFB",
+     "group": "Rate equations"
     },
     "confinement": {
      "type": "float",
@@ -991,7 +1010,8 @@
      "unit": "",
      "min": 0.01,
      "max": 1.0,
-     "doc": "Mode overlap with the active region"
+     "doc": "Mode overlap with the active region. Typical: 0.1 to 0.4 for a quantum-well laser",
+     "group": "Rate equations"
     },
     "gain_slope": {
      "type": "float",
@@ -999,7 +1019,8 @@
      "unit": "",
      "min": 1e-14,
      "max": 1e-10,
-     "doc": "g0 = v_g dg/dN [m^3/s]"
+     "doc": "g0 = v_g dg/dN [m^3/s]",
+     "group": "Rate equations"
     },
     "transparency_density": {
      "type": "float",
@@ -1007,7 +1028,8 @@
      "unit": "",
      "min": 1e+22,
      "max": 1e+26,
-     "doc": "N_t [1/m^3]: where absorption stops"
+     "doc": "N_t [1/m^3]: where absorption stops",
+     "group": "Rate equations"
     },
     "carrier_lifetime": {
      "type": "float",
@@ -1015,7 +1037,8 @@
      "unit": "ns",
      "min": 0.01,
      "max": 100.0,
-     "doc": "tau_n"
+     "doc": "tau_n. Typical: 1 to 3 ns",
+     "group": "Rate equations"
     },
     "photon_lifetime": {
      "type": "float",
@@ -1023,7 +1046,8 @@
      "unit": "ps",
      "min": 0.1,
      "max": 100.0,
-     "doc": "tau_p: the cavity's loss"
+     "doc": "tau_p: the cavity's loss. Typical: 1 to 3 ps",
+     "group": "Rate equations"
     },
     "gain_compression": {
      "type": "float",
@@ -1031,7 +1055,8 @@
      "unit": "",
      "min": 0.0,
      "max": 1e-20,
-     "doc": "epsilon [m^3]: damps the ringing"
+     "doc": "epsilon [m^3]: damps the ringing",
+     "group": "Rate equations"
     },
     "spontaneous_coupling": {
      "type": "float",
@@ -1039,7 +1064,8 @@
      "unit": "",
      "min": 0.0,
      "max": 0.01,
-     "doc": "beta: spontaneous emission into the mode"
+     "doc": "beta: spontaneous emission into the mode. Typical: 1e-5 to 1e-4",
+     "group": "Rate equations"
     },
     "active_volume": {
      "type": "float",
@@ -1047,7 +1073,8 @@
      "unit": "",
      "min": 1e-19,
      "max": 1e-14,
-     "doc": "V [m^3]"
+     "doc": "V [m^3]",
+     "group": "Rate equations"
     },
     "output_coupling": {
      "type": "float",
@@ -1055,7 +1082,8 @@
      "unit": "",
      "min": 0.001,
      "max": 1.0,
-     "doc": "Photons out of the facet that reach the fibre"
+     "doc": "Photons out of the facet that reach the fibre. Typical: 0.2 to 0.5",
+     "group": "Rate equations"
     },
     "substeps": {
      "type": "float",
@@ -1063,12 +1091,14 @@
      "unit": "",
      "min": 1.0,
      "max": 1024.0,
-     "doc": "Integration steps per sample; the ringing needs them"
+     "doc": "Integration steps per sample; the ringing needs them. Typical: 16; raise it if doubling it changes the output",
+     "group": "Rate equations"
     },
     "thermal": {
      "type": "bool",
      "default": false,
-     "doc": "Let the junction warm and the line drift with it"
+     "doc": "Let the junction warm and the line drift with it",
+     "group": "Thermal"
     },
     "thermal_resistance": {
      "type": "float",
@@ -1076,8 +1106,9 @@
      "unit": "K/W",
      "min": 0.0,
      "max": 1000.0,
-     "doc": "Junction to case",
-     "applies_when": "thermal"
+     "doc": "Junction to case. Typical: 30 to 100 K/W for a DFB chip on a submount",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "thermal_time_constant": {
      "type": "float",
@@ -1085,8 +1116,9 @@
      "unit": "us",
      "min": 0.001,
      "max": 10000.0,
-     "doc": "How fast the junction follows",
-     "applies_when": "thermal"
+     "doc": "How fast the junction follows. Typical: 0.1 to 10 us",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "wavelength_drift": {
      "type": "float",
@@ -1094,8 +1126,9 @@
      "unit": "nm/K",
      "min": 0.0,
      "max": 1.0,
-     "doc": "How far the line moves per kelvin: a DFB's grating",
-     "applies_when": "thermal"
+     "doc": "How far the line moves per kelvin: a DFB's grating. Typical: 0.08 to 0.1 nm/K for a DFB, 0.3 to 0.5 for a Fabry-Perot",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "junction_voltage": {
      "type": "float",
@@ -1103,8 +1136,9 @@
      "unit": "V",
      "min": 0.0,
      "max": 5.0,
-     "doc": "The diode's forward drop",
-     "applies_when": "thermal"
+     "doc": "The diode's forward drop. Typical: 0.8 to 1.0 V for InP lasers",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "series_resistance": {
      "type": "float",
@@ -1112,8 +1146,9 @@
      "unit": "ohm",
      "min": 0.0,
      "max": 100.0,
-     "doc": "In series with the junction",
-     "applies_when": "thermal"
+     "doc": "In series with the junction. Typical: 3 to 10 ohm",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "package_resistance": {
      "type": "float",
@@ -1122,7 +1157,8 @@
      "min": 0.0,
      "max": 1000.0,
      "doc": "Case to heatsink, behind the junction's own stage; 0 leaves the case fixed",
-     "applies_when": "thermal"
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "package_time_constant": {
      "type": "float",
@@ -1130,8 +1166,9 @@
      "unit": "us",
      "min": 0.001,
      "max": 1000000.0,
-     "doc": "How fast the package follows",
-     "applies_when": "thermal"
+     "doc": "How fast the package follows. Typical: 100 us to a few ms",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "noise": {
      "type": "bool",
@@ -1215,14 +1252,14 @@
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
      "applies_when": "thermal_noise"
     },
     "temperature": {
@@ -1230,7 +1267,7 @@
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
      "applies_when": "thermal_noise"
     },
     "shot_noise": {
@@ -1276,14 +1313,14 @@
      "default": 20.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Small-signal power gain"
+     "doc": "Small-signal power gain. Typical: 15 to 30 dB for a line amplifier"
     },
     "noise_figure": {
      "type": "float",
      "default": 5.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Noise figure"
+     "doc": "Noise figure. Typical: 4.5 to 6 dB; 3 dB is the quantum limit"
     },
     "saturate": {
      "type": "bool",
@@ -1308,14 +1345,14 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Centre of the ASE band"
+     "doc": "Centre of the ASE band. Typical: 1550 nm (C-band)"
     },
     "bandwidth": {
      "type": "float",
      "default": 4.0,
      "unit": "THz",
      "min": 0.0,
-     "doc": "Optical bandwidth over which ASE is emitted"
+     "doc": "Optical bandwidth over which ASE is emitted. Typical: 4 THz, about 32 nm, the C-band"
     }
    },
    "structural": {},
@@ -1350,7 +1387,8 @@
      "unit": "um",
      "min": 0.5,
      "max": 100.0,
-     "doc": "Fibre mode field diameter; SMF-28 at 1550 nm"
+     "doc": "Fibre mode field diameter; SMF-28 at 1550 nm",
+     "group": "Modes"
     },
     "chip_mfd_x": {
      "type": "float",
@@ -1358,7 +1396,8 @@
      "unit": "um",
      "min": 0.1,
      "max": 100.0,
-     "doc": "Chip mode field diameter, in the chip's plane"
+     "doc": "Chip mode field diameter, in the chip's plane",
+     "group": "Modes"
     },
     "chip_mfd_y": {
      "type": "float",
@@ -1366,7 +1405,8 @@
      "unit": "um",
      "min": 0.1,
      "max": 100.0,
-     "doc": "Chip mode field diameter, across the chip"
+     "doc": "Chip mode field diameter, across the chip",
+     "group": "Modes"
     },
     "offset_x": {
      "type": "float",
@@ -1374,7 +1414,8 @@
      "unit": "um",
      "min": -50.0,
      "max": 50.0,
-     "doc": "Lateral misalignment, in plane"
+     "doc": "Lateral misalignment, in plane",
+     "group": "Alignment"
     },
     "offset_y": {
      "type": "float",
@@ -1382,7 +1423,8 @@
      "unit": "um",
      "min": -50.0,
      "max": 50.0,
-     "doc": "Lateral misalignment, vertical"
+     "doc": "Lateral misalignment, vertical",
+     "group": "Alignment"
     },
     "tilt": {
      "type": "float",
@@ -1390,7 +1432,8 @@
      "unit": "deg",
      "min": -30.0,
      "max": 30.0,
-     "doc": "Angle of the fibre in the chip's plane"
+     "doc": "Angle of the fibre in the chip's plane",
+     "group": "Alignment"
     },
     "gap": {
      "type": "float",
@@ -1398,7 +1441,8 @@
      "unit": "um",
      "min": 0.0,
      "max": 1000.0,
-     "doc": "Fibre-to-facet distance"
+     "doc": "Fibre-to-facet distance",
+     "group": "Alignment"
     },
     "gap_index": {
      "type": "float",
@@ -1406,7 +1450,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "What fills the gap; 1.45 is index-matched"
+     "doc": "What fills the gap; 1.45 is index-matched",
+     "group": "Facets"
     },
     "fibre_index": {
      "type": "float",
@@ -1414,7 +1459,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Fibre core index at its facet"
+     "doc": "Fibre core index at its facet",
+     "group": "Facets"
     },
     "mode_index": {
      "type": "float",
@@ -1422,12 +1468,14 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Chip mode's index at the facet; low for a taper"
+     "doc": "Chip mode's index at the facet; low for a taper",
+     "group": "Facets"
     },
     "etalon": {
      "type": "bool",
      "default": false,
-     "doc": "Treat the two facets as a cavity, so the gap ripples with wavelength"
+     "doc": "Treat the two facets as a cavity, so the gap ripples with wavelength",
+     "group": "Facets"
     }
    },
    "structural": {},
@@ -1699,7 +1747,7 @@
      "type": "float",
      "default": 0.0,
      "unit": "dBm",
-     "doc": "Average output power, summed over every mode"
+     "doc": "Average output power, summed over every mode. Typical: 0 to 5 dBm"
     },
     "wavelength": {
      "type": "float",
@@ -1707,7 +1755,7 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Where the gain peaks, in vacuum"
+     "doc": "Where the gain peaks, in vacuum. Typical: 1310 nm (O-band)"
     },
     "modes": {
      "type": "float",
@@ -1715,7 +1763,8 @@
      "unit": "",
      "min": 1.0,
      "max": 41.0,
-     "doc": "Longitudinal modes the gain supports"
+     "doc": "Longitudinal modes the gain supports. Typical: 5 to 15 that matter",
+     "group": "Cavity"
     },
     "mode_spacing": {
      "type": "float",
@@ -1723,7 +1772,8 @@
      "unit": "nm",
      "min": 0.001,
      "max": 50.0,
-     "doc": "The cavity's free spectral range"
+     "doc": "The cavity's free spectral range. Typical: 0.8 to 1.2 nm for a chip 200 to 300 um long at 1310 nm",
+     "group": "Cavity"
     },
     "gain_bandwidth": {
      "type": "float",
@@ -1731,7 +1781,8 @@
      "unit": "nm",
      "min": 0.01,
      "max": 200.0,
-     "doc": "Where the gain parabola falls to zero"
+     "doc": "Where the gain parabola falls to zero. Typical: 30 to 60 nm",
+     "group": "Cavity"
     },
     "bias_current": {
      "type": "float",
@@ -1739,7 +1790,7 @@
      "unit": "mA",
      "min": 0.0,
      "max": 1000.0,
-     "doc": "Drive current"
+     "doc": "Drive current. Typical: 20 to 50 mA"
     },
     "spontaneous_coupling": {
      "type": "float",
@@ -1747,12 +1798,14 @@
      "unit": "",
      "min": 0.0,
      "max": 0.01,
-     "doc": "beta: spontaneous emission into each mode, which is what feeds the side modes"
+     "doc": "beta: spontaneous emission into each mode, which is what feeds the side modes. Typical: 1e-5 to 1e-4",
+     "group": "Cavity"
     },
     "partition_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Langevin forces on every mode, so they trade power; off is the steady state"
+     "doc": "Langevin forces on every mode, so they trade power; off is the steady state",
+     "group": "Partition noise"
     },
     "substeps": {
      "type": "float",
@@ -1760,8 +1813,9 @@
      "unit": "",
      "min": 1.0,
      "max": 1024.0,
-     "doc": "Integration steps per sample",
-     "applies_when": "partition_noise"
+     "doc": "Integration steps per sample. Typical: 16; raise it if doubling it changes the output",
+     "applies_when": "partition_noise",
+     "group": "Partition noise"
     },
     "settle": {
      "type": "float",
@@ -1769,8 +1823,9 @@
      "unit": "",
      "min": 0.0,
      "max": 100000.0,
-     "doc": "Samples integrated and thrown away before the window opens",
-     "applies_when": "partition_noise"
+     "doc": "Samples integrated and thrown away before the window opens. Typical: 256; more if the modes have not settled",
+     "applies_when": "partition_noise",
+     "group": "Partition noise"
     }
    },
    "structural": {},
@@ -1822,84 +1877,96 @@
      "default": 80.0,
      "unit": "km",
      "min": 0.0,
-     "doc": "Fiber span length"
+     "doc": "Fiber span length. Typical: 80 km between amplifiers on land, 50 to 70 km undersea"
     },
     "attenuation": {
      "type": "float",
      "default": 0.2,
      "unit": "dB/km",
      "min": 0.0,
-     "doc": "Attenuation coefficient"
+     "doc": "Attenuation coefficient. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.35 at 1310 nm"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Dispersion parameter D at the reference wavelength (0 disables)"
+     "doc": "Dispersion parameter D at the reference wavelength (0 disables)",
+     "group": "Dispersion"
     },
     "dispersion_slope": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm^2/km",
-     "doc": "Slope dD/dlambda at the reference wavelength (0.058 is typical for SSMF)"
+     "doc": "Slope dD/dlambda at the reference wavelength (0.058 is typical for SSMF)",
+     "group": "Dispersion"
     },
     "reference_wavelength": {
      "type": "float",
      "default": 1550.0,
      "unit": "nm",
      "min": 1.0,
-     "doc": "Wavelength the dispersion and its slope are quoted at"
+     "doc": "Wavelength the dispersion and its slope are quoted at. Typical: 1550 nm",
+     "group": "Dispersion"
     },
     "nonlinearity": {
      "type": "float",
      "default": 0.0,
      "unit": "1/W/km",
      "min": 0.0,
-     "doc": "Kerr coefficient gamma (0 disables, and is exact)"
+     "doc": "Kerr coefficient gamma (0 disables, and is exact)",
+     "group": "Nonlinear"
     },
     "max_nonlinear_phase": {
      "type": "float",
      "default": 0.005,
      "unit": "",
      "min": 1e-06,
-     "doc": "Largest nonlinear phase rotation allowed per split-step [rad]"
+     "doc": "Largest nonlinear phase rotation allowed per split-step [rad]. Typical: 0.005; smaller is slower and more exact",
+     "group": "Advanced"
     },
     "cross_phase_modulation": {
      "type": "bool",
      "default": true,
-     "doc": "Couple the bands: each is phase-modulated by the others' power"
+     "doc": "Couple the bands: each is phase-modulated by the others' power",
+     "group": "Nonlinear"
     },
     "cross_polarization": {
      "type": "bool",
      "default": false,
-     "doc": "Couple the two polarizations: orthogonal power modulates at two thirds"
+     "doc": "Couple the two polarizations: orthogonal power modulates at two thirds",
+     "group": "Polarization"
     },
     "coherent_polarization": {
      "type": "bool",
      "default": false,
-     "doc": "Keep the coherent A_x* A_y^2 term, which moves power between the axes"
+     "doc": "Keep the coherent A_x* A_y^2 term, which moves power between the axes",
+     "group": "Polarization"
     },
     "interleave_pmd": {
      "type": "bool",
      "default": false,
-     "doc": "Apply PMD along the span between Kerr steps, rather than after it"
+     "doc": "Apply PMD along the span between Kerr steps, rather than after it",
+     "group": "Polarization"
     },
     "max_walkoff_slip": {
      "type": "float",
      "default": 0.5,
      "unit": "",
      "min": 0.001,
-     "doc": "Largest relative slip between bands allowed per split-step [samples]"
+     "doc": "Largest relative slip between bands allowed per split-step [samples]. Typical: 0.5",
+     "group": "Advanced"
     },
     "carry_walkoff": {
      "type": "bool",
      "default": false,
-     "doc": "Carry each band's own group delay onward, so a detector sees the bands walk apart"
+     "doc": "Carry each band's own group delay onward, so a detector sees the bands walk apart",
+     "group": "Advanced"
     },
     "carry_carrier_phase": {
      "type": "bool",
      "default": false,
-     "doc": "Carry each band's carrier phase beta(omega) L, which a detector's beat between bands that took different paths depends on"
+     "doc": "Carry each band's carrier phase beta(omega) L, which a detector's beat between bands that took different paths depends on",
+     "group": "Advanced"
     },
     "phase_index": {
      "type": "float",
@@ -1907,8 +1974,9 @@
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "Phase index of the guided mode at the reference wavelength",
-     "applies_when": "carry_carrier_phase"
+     "doc": "Phase index of the guided mode at the reference wavelength. Typical: 1.444 for SSMF at 1550 nm",
+     "applies_when": "carry_carrier_phase",
+     "group": "Advanced"
     },
     "group_index": {
      "type": "float",
@@ -1916,35 +1984,41 @@
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "Group index at the reference wavelength: sets the phase's slope in frequency",
-     "applies_when": "carry_carrier_phase"
+     "doc": "Group index at the reference wavelength: sets the phase's slope in frequency. Typical: 1.468 for SSMF (G.652) at 1550 nm",
+     "applies_when": "carry_carrier_phase",
+     "group": "Advanced"
     },
     "four_wave_mixing": {
      "type": "bool",
      "default": true,
-     "doc": "Generate mixing products between bands"
+     "doc": "Generate mixing products between bands",
+     "group": "Four-wave mixing"
     },
     "pump_phase": {
      "type": "bool",
      "default": false,
-     "doc": "Let the pumps' own SPM and XPM phase shift the mixing, within and between spans"
+     "doc": "Let the pumps' own SPM and XPM phase shift the mixing, within and between spans",
+     "group": "Four-wave mixing"
     },
     "mixing_floor": {
      "type": "float",
      "default": 70.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Discard mixing products this far below the strongest band"
+     "doc": "Discard mixing products this far below the strongest band. Typical: 70 dB",
+     "group": "Four-wave mixing"
     },
     "carry_phase": {
      "type": "bool",
      "default": false,
-     "doc": "Mix a constant band or a product in the phase it has, not one drawn for its triplet"
+     "doc": "Mix a constant band or a product in the phase it has, not one drawn for its triplet",
+     "group": "Four-wave mixing"
     },
     "cascaded_fwm": {
      "type": "bool",
      "default": false,
-     "doc": "Let a first-order mixing product drive a second one within the same span"
+     "doc": "Let a first-order mixing product drive a second one within the same span",
+     "group": "Four-wave mixing"
     },
     "mixing_steps": {
      "type": "float",
@@ -1952,13 +2026,15 @@
      "unit": "",
      "min": 1.0,
      "max": 64.0,
-     "doc": "Cut the span into this many equal pieces, each mixed on its own",
-     "applies_when": "four_wave_mixing"
+     "doc": "Cut the span into this many equal pieces, each mixed on its own. Typical: 1; more when the bands walk off within the span",
+     "applies_when": "four_wave_mixing",
+     "group": "Four-wave mixing"
     },
     "tone_solver": {
      "type": "bool",
      "default": false,
-     "doc": "Integrate the coupled equations of every constant tone across the span, all orders"
+     "doc": "Integrate the coupled equations of every constant tone across the span, all orders",
+     "group": "Four-wave mixing"
     },
     "tone_order": {
      "type": "float",
@@ -1966,13 +2042,15 @@
      "unit": "",
      "min": 1.0,
      "max": 8.0,
-     "doc": "Highest order of mixing product the tone solver keeps, when it is above the floor",
-     "applies_when": "tone_solver"
+     "doc": "Highest order of mixing product the tone solver keeps, when it is above the floor. Typical: 3",
+     "applies_when": "tone_solver",
+     "group": "Four-wave mixing"
     },
     "composite_fwm": {
      "type": "bool",
      "default": false,
-     "doc": "Split-step every band on one wide grid, modulation and mixing included"
+     "doc": "Split-step every band on one wide grid, modulation and mixing included",
+     "group": "Four-wave mixing"
     },
     "composite_order": {
      "type": "float",
@@ -1980,29 +2058,33 @@
      "unit": "",
      "min": 1.0,
      "max": 3.0,
-     "doc": "Highest order of mixing product the composite grid has room for",
-     "applies_when": "composite_fwm"
+     "doc": "Highest order of mixing product the composite grid has room for. Typical: 1",
+     "applies_when": "composite_fwm",
+     "group": "Four-wave mixing"
     },
     "raman_gain_slope": {
      "type": "float",
      "default": 0.0,
      "unit": "1/W/km/THz",
      "min": 0.0,
-     "doc": "Raman gain slope C_R (0 disables; 0.028 is typical for SSMF at 1550 nm)"
+     "doc": "Raman gain slope C_R (0 disables; 0.028 is typical for SSMF at 1550 nm)",
+     "group": "Nonlinear"
     },
     "pmd_coefficient": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/sqrt(km)",
      "min": 0.0,
-     "doc": "PMD coefficient (0 disables)"
+     "doc": "PMD coefficient (0 disables)",
+     "group": "Polarization"
     },
     "pmd_sections": {
      "type": "float",
      "default": 60.0,
      "unit": "",
      "min": 1.0,
-     "doc": "Waveplates used to build the PMD realisation"
+     "doc": "Waveplates used to build the PMD realisation. Typical: 60",
+     "group": "Polarization"
     }
    },
    "structural": {},
@@ -2067,12 +2149,14 @@
      "unit": "",
      "min": 1.0,
      "max": 20000.0,
-     "doc": "Pieces the transfer-matrix model cuts the grating into"
+     "doc": "Pieces the transfer-matrix model cuts the grating into",
+     "group": "Advanced"
     },
     "dc_compensated": {
      "type": "bool",
      "default": true,
-     "doc": "The writing held the average index flat"
+     "doc": "The writing held the average index flat",
+     "group": "Advanced"
     },
     "fringe_visibility": {
      "type": "float",
@@ -2081,19 +2165,22 @@
      "min": 0.01,
      "max": 1.0,
      "doc": "Fringe amplitude over the average index it sits on",
-     "applies_when": "!dc_compensated"
+     "applies_when": "!dc_compensated",
+     "group": "Advanced"
     },
     "phase_shifted": {
      "type": "bool",
      "default": false,
-     "doc": "Break the periodicity once, partway along"
+     "doc": "Break the periodicity once, partway along",
+     "group": "Phase shift"
     },
     "phase_shift": {
      "type": "float",
      "default": 3.141592653589793,
      "unit": "rad",
      "doc": "Size of the jump; pi puts the window on the Bragg wavelength",
-     "applies_when": "phase_shifted"
+     "applies_when": "phase_shifted",
+     "group": "Phase shift"
     },
     "phase_shift_position": {
      "type": "float",
@@ -2102,19 +2189,22 @@
      "min": 0.0,
      "max": 1.0,
      "doc": "Where along the length it happens, 0 at the input face",
-     "applies_when": "phase_shifted"
+     "applies_when": "phase_shifted",
+     "group": "Phase shift"
     },
     "strain": {
      "type": "float",
      "default": 0.0,
      "unit": "ustrain",
-     "doc": "Fractional elongation in millionths, positive in tension"
+     "doc": "Fractional elongation in millionths, positive in tension",
+     "group": "Strain and temperature"
     },
     "temperature_change": {
      "type": "float",
      "default": 0.0,
      "unit": "K",
-     "doc": "Departure from the temperature bragg_wavelength was quoted at"
+     "doc": "Departure from the temperature bragg_wavelength was quoted at",
+     "group": "Strain and temperature"
     },
     "photoelastic_constant": {
      "type": "float",
@@ -2122,19 +2212,22 @@
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "p_e: how much the index change cancels the stretch"
+     "doc": "p_e: how much the index change cancels the stretch",
+     "group": "Strain and temperature"
     },
     "thermal_sensitivity": {
      "type": "float",
      "default": 7.22e-06,
      "unit": "1/K",
      "min": 0.0,
-     "doc": "alpha + xi; a coating raises it, often two- or threefold"
+     "doc": "alpha + xi; a coating raises it, often two- or threefold",
+     "group": "Strain and temperature"
     },
     "sampled": {
      "type": "bool",
      "default": false,
-     "doc": "Erase the grating periodically, for a comb of peaks"
+     "doc": "Erase the grating periodically, for a comb of peaks",
+     "group": "Sampling"
     },
     "sample_periods": {
      "type": "float",
@@ -2142,7 +2235,8 @@
      "unit": "",
      "min": 1.0,
      "doc": "Sampling periods along the length; sets the comb spacing",
-     "applies_when": "sampled"
+     "applies_when": "sampled",
+     "group": "Sampling"
     },
     "sample_duty": {
      "type": "float",
@@ -2151,7 +2245,8 @@
      "min": 0.01,
      "max": 1.0,
      "doc": "Written fraction of each period; 1 is not sampled at all",
-     "applies_when": "sampled"
+     "applies_when": "sampled",
+     "group": "Sampling"
     }
    },
    "structural": {
@@ -2291,7 +2386,7 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Vacuum wavelength"
+     "doc": "Vacuum wavelength. Typical: 1550 nm (C-band)"
     }
    },
    "structural": {},
@@ -2324,7 +2419,8 @@
      "unit": "nm",
      "min": 100.0,
      "max": 2000.0,
-     "doc": "Grating period"
+     "doc": "Grating period",
+     "group": "Grating"
     },
     "effective_index": {
      "type": "float",
@@ -2332,7 +2428,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Guided mode's index in the grating region"
+     "doc": "Guided mode's index in the grating region",
+     "group": "Grating"
     },
     "group_index": {
      "type": "float",
@@ -2340,7 +2437,8 @@
      "unit": "",
      "min": 1.0,
      "max": 6.0,
-     "doc": "Guided mode's group index; sets the angle tuning"
+     "doc": "Guided mode's group index; sets the angle tuning",
+     "group": "Grating"
     },
     "reference_wavelength": {
      "type": "float",
@@ -2348,7 +2446,8 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the two indices are quoted at"
+     "doc": "Wavelength the two indices are quoted at",
+     "group": "Grating"
     },
     "fibre_angle": {
      "type": "float",
@@ -2364,7 +2463,8 @@
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "What the fibre sits in above the chip"
+     "doc": "What the fibre sits in above the chip",
+     "group": "Grating"
     },
     "peak_loss": {
      "type": "float",
@@ -2372,7 +2472,8 @@
      "unit": "dB",
      "min": 0.0,
      "max": 30.0,
-     "doc": "Loss at the centre wavelength"
+     "doc": "Loss at the centre wavelength",
+     "group": "Passband"
     },
     "bandwidth_1db": {
      "type": "float",
@@ -2380,7 +2481,8 @@
      "unit": "nm",
      "min": 1.0,
      "max": 200.0,
-     "doc": "Full width at 1 dB below peak"
+     "doc": "Full width at 1 dB below peak",
+     "group": "Passband"
     },
     "back_reflection": {
      "type": "float",
@@ -2388,7 +2490,8 @@
      "unit": "dB",
      "min": 0.0,
      "max": 80.0,
-     "doc": "Reflection below the input"
+     "doc": "Reflection below the input",
+     "group": "Passband"
     },
     "tm_extinction": {
      "type": "float",
@@ -2396,12 +2499,14 @@
      "unit": "dB",
      "min": 0.0,
      "max": 80.0,
-     "doc": "How far below TE a TM input couples"
+     "doc": "How far below TE a TM input couples",
+     "group": "Passband"
     },
     "from_stack": {
      "type": "bool",
      "default": false,
-     "doc": "Compute the passband from the vertical stack instead of the two PDK numbers"
+     "doc": "Compute the passband from the vertical stack instead of the two PDK numbers",
+     "group": "Stack"
     },
     "silicon_thickness": {
      "type": "float",
@@ -2409,7 +2514,8 @@
      "unit": "nm",
      "min": 50.0,
      "max": 2000.0,
-     "doc": "Silicon layer"
+     "doc": "Silicon layer",
+     "group": "Stack"
     },
     "box_thickness": {
      "type": "float",
@@ -2417,7 +2523,8 @@
      "unit": "um",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Buried oxide under it"
+     "doc": "Buried oxide under it",
+     "group": "Stack"
     },
     "silicon_index": {
      "type": "float",
@@ -2425,7 +2532,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.5,
-     "doc": "Silicon layer and substrate"
+     "doc": "Silicon layer and substrate",
+     "group": "Stack"
     },
     "box_index": {
      "type": "float",
@@ -2433,7 +2541,8 @@
      "unit": "",
      "min": 1.0,
      "max": 3.0,
-     "doc": "Buried oxide"
+     "doc": "Buried oxide",
+     "group": "Stack"
     },
     "grating_strength": {
      "type": "float",
@@ -2441,7 +2550,8 @@
      "unit": "1/um",
      "min": 0.001,
      "max": 5.0,
-     "doc": "Field decay rate along the grating; the etch"
+     "doc": "Field decay rate along the grating; the etch",
+     "group": "Stack"
     },
     "grating_length": {
      "type": "float",
@@ -2449,7 +2559,8 @@
      "unit": "um",
      "min": 1.0,
      "max": 500.0,
-     "doc": "Length of the grating"
+     "doc": "Length of the grating",
+     "group": "Stack"
     },
     "fibre_mfd": {
      "type": "float",
@@ -2457,7 +2568,8 @@
      "unit": "um",
      "min": 0.5,
      "max": 100.0,
-     "doc": "Fibre mode field diameter"
+     "doc": "Fibre mode field diameter",
+     "group": "Stack"
     },
     "grating_width": {
      "type": "float",
@@ -2465,7 +2577,8 @@
      "unit": "um",
      "min": 0.5,
      "max": 100.0,
-     "doc": "Mode field diameter across the grating"
+     "doc": "Mode field diameter across the grating",
+     "group": "Stack"
     },
     "grating_strength_end": {
      "type": "float",
@@ -2474,7 +2587,8 @@
      "min": 0.0,
      "max": 5.0,
      "doc": "Strength at the far end: apodization. 0 keeps it uniform",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "fibre_height": {
      "type": "float",
@@ -2483,7 +2597,8 @@
      "min": 0.0,
      "max": 1000.0,
      "doc": "Gap between the fibre's facet and the chip: widens the beam, and rings",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "etch_depth": {
      "type": "float",
@@ -2492,12 +2607,14 @@
      "min": 0.0,
      "max": 220.0,
      "doc": "How far the teeth are cut into the silicon: solves their own reflection in the gap. 0 keeps the bare stack's",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "finite_teeth": {
      "type": "bool",
      "default": false,
-     "doc": "Solve the etched teeth as the finite grating they are, the guided light absorbed down the waveguide: seconds a wavelength. Needs an etch depth"
+     "doc": "Solve the etched teeth as the finite grating they are, the guided light absorbed down the waveguide: seconds a wavelength. Needs an etch depth",
+     "group": "Stack"
     },
     "fibre_index": {
      "type": "float",
@@ -2505,7 +2622,8 @@
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "The fibre's own index, for its facet's reflection"
+     "doc": "The fibre's own index, for its facet's reflection",
+     "group": "Stack"
     },
     "substrate_extinction": {
      "type": "float",
@@ -2514,12 +2632,14 @@
      "min": 0.0,
      "max": 60.0,
      "doc": "Imaginary index of what is under the oxide: 16 is an aluminium mirror",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "from_teeth": {
      "type": "bool",
      "default": false,
-     "doc": "Compute the back reflection from the teeth's second order, not the quoted number"
+     "doc": "Compute the back reflection from the teeth's second order, not the quoted number",
+     "group": "Teeth"
     },
     "index_contrast": {
      "type": "float",
@@ -2528,7 +2648,8 @@
      "min": 0.0,
      "max": 3.0,
      "doc": "Index step between tooth and groove, as the guided mode sees it",
-     "applies_when": "from_teeth"
+     "applies_when": "from_teeth",
+     "group": "Teeth"
     },
     "duty": {
      "type": "float",
@@ -2537,7 +2658,8 @@
      "min": 0.0,
      "max": 1.0,
      "doc": "Fraction of each period that is tooth. Exactly half reflects nothing",
-     "applies_when": "from_teeth"
+     "applies_when": "from_teeth",
+     "group": "Teeth"
     }
    },
    "structural": {},
@@ -2626,19 +2748,19 @@
      "default": 4.0,
      "unit": "V",
      "min": 0.0,
-     "doc": "Voltage for a pi phase shift in one arm"
+     "doc": "Voltage for a pi phase shift in one arm. Typical: 3 to 5 V for bulk lithium niobate, under 2 V for thin film"
     },
     "bias_i": {
      "type": "float",
      "default": 0.0,
      "unit": "V",
-     "doc": "I-arm bias error away from the null; leaks carrier"
+     "doc": "I-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias controller locked"
     },
     "bias_q": {
      "type": "float",
      "default": 0.0,
      "unit": "V",
-     "doc": "Q-arm bias error away from the null; leaks carrier"
+     "doc": "Q-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias controller locked"
     },
     "quadrature_error": {
      "type": "float",
@@ -2696,7 +2818,7 @@
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Must match the transmitter's",
+     "doc": "Must match the transmitter's. Typical: 0.1 to 0.2 for a coherent link",
      "applies_when": "matched_filter"
     },
     "filter_span": {
@@ -2705,7 +2827,7 @@
      "unit": "",
      "min": 2.0,
      "max": 64.0,
-     "doc": "RRC length in symbols",
+     "doc": "RRC length in symbols. Typical: 16 to 32",
      "applies_when": "matched_filter"
     }
    },
@@ -2756,7 +2878,8 @@
     "dc_compensated": {
      "type": "bool",
      "default": true,
-     "doc": "The writing held the average index flat"
+     "doc": "The writing held the average index flat",
+     "group": "Advanced"
     },
     "fringe_visibility": {
      "type": "float",
@@ -2765,7 +2888,8 @@
      "min": 0.01,
      "max": 1.0,
      "doc": "Fringe amplitude over the average index it sits on",
-     "applies_when": "!dc_compensated"
+     "applies_when": "!dc_compensated",
+     "group": "Advanced"
     },
     "core_radius": {
      "type": "float",
@@ -2773,7 +2897,8 @@
      "unit": "um",
      "min": 0.5,
      "max": 50.0,
-     "doc": "Core radius"
+     "doc": "Core radius",
+     "group": "Fibre"
     },
     "cladding_radius": {
      "type": "float",
@@ -2781,7 +2906,8 @@
      "unit": "um",
      "min": 5.0,
      "max": 500.0,
-     "doc": "Cladding radius"
+     "doc": "Cladding radius",
+     "group": "Fibre"
     },
     "core_index": {
      "type": "float",
@@ -2789,7 +2915,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Core refractive index"
+     "doc": "Core refractive index",
+     "group": "Fibre"
     },
     "cladding_index": {
      "type": "float",
@@ -2797,7 +2924,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Cladding refractive index"
+     "doc": "Cladding refractive index",
+     "group": "Fibre"
     },
     "surrounding_index": {
      "type": "float",
@@ -2813,17 +2941,20 @@
      "unit": "",
      "min": 1.0,
      "max": 40.0,
-     "doc": "Cladding modes coupled, highest index first"
+     "doc": "Cladding modes coupled, highest index first",
+     "group": "Advanced"
     },
     "vector": {
      "type": "bool",
      "default": false,
-     "doc": "Solve the true HE and EH modes instead of the scalar LP ones. Slower"
+     "doc": "Solve the true HE and EH modes instead of the scalar LP ones. Slower",
+     "group": "Advanced"
     },
     "pair": {
      "type": "bool",
      "default": false,
-     "doc": "Write it twice, the cladding bare between: a Mach-Zehnder inside the fibre"
+     "doc": "Write it twice, the cladding bare between: a Mach-Zehnder inside the fibre",
+     "group": "Pair"
     },
     "separation": {
      "type": "float",
@@ -2832,7 +2963,8 @@
      "min": 0.0,
      "max": 1000.0,
      "doc": "From the end of one grating to the start of the next",
-     "applies_when": "pair"
+     "applies_when": "pair",
+     "group": "Pair"
     },
     "gap_loss": {
      "type": "float",
@@ -2841,12 +2973,14 @@
      "min": 0.0,
      "max": 60.0,
      "doc": "Power the cladding modes lose between the two",
-     "applies_when": "pair"
+     "applies_when": "pair",
+     "group": "Pair"
     },
     "material_dispersion": {
      "type": "bool",
      "default": false,
-     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm"
+     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm",
+     "group": "Fibre"
     }
    },
    "structural": {},
@@ -2910,7 +3044,8 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the indices are quoted at"
+     "doc": "Wavelength the indices are quoted at",
+     "group": "Guided mode"
     },
     "n_eff": {
      "type": "float",
@@ -2918,7 +3053,8 @@
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index: sets the phase"
+     "doc": "Effective index: sets the phase",
+     "group": "Guided mode"
     },
     "n_group": {
      "type": "float",
@@ -2926,25 +3062,29 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index: sets the delay, and a ring's free spectral range"
+     "doc": "Group index: sets the delay, and a ring's free spectral range",
+     "group": "Guided mode"
     },
     "propagation_loss": {
      "type": "float",
      "default": 2.0,
      "unit": "dB/cm",
      "min": 0.0,
-     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip"
+     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip",
+     "group": "Guided mode"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Waveguide dispersion D; negligible below a millimetre"
+     "doc": "Waveguide dispersion D; negligible below a millimetre",
+     "group": "Guided mode"
     },
     "birefringent": {
      "type": "bool",
      "default": false,
-     "doc": "Give TM its own indices instead of TE's"
+     "doc": "Give TM its own indices instead of TE's",
+     "group": "TM mode"
     },
     "n_eff_tm": {
      "type": "float",
@@ -2952,7 +3092,8 @@
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index of the TM mode; ignored unless birefringent"
+     "doc": "Effective index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "n_group_tm": {
      "type": "float",
@@ -2960,7 +3101,8 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index of the TM mode; ignored unless birefringent"
+     "doc": "Group index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "arm_length": {
      "type": "float",
@@ -3032,27 +3174,27 @@
      "default": 4.0,
      "unit": "V",
      "min": 0.0,
-     "doc": "Voltage for a pi phase shift (drive to null)"
+     "doc": "Voltage for a pi phase shift (drive to null). Typical: 3 to 5 V for lithium niobate"
     },
     "v_bias": {
      "type": "float",
      "default": 0.0,
      "unit": "V",
-     "doc": "DC bias added to the drive voltage"
+     "doc": "DC bias added to the drive voltage. Typical: V_pi/2, quadrature, for on-off keying; 0 V is the peak"
     },
     "extinction_ratio": {
      "type": "float",
      "default": 30.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "On/off power ratio"
+     "doc": "On/off power ratio. Typical: 20 to 35 dB for lithium niobate, 10 to 25 for silicon"
     },
     "insertion_loss": {
      "type": "float",
      "default": 0.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Loss at peak transmission"
+     "doc": "Loss at peak transmission. Typical: 3 to 6 dB for lithium niobate"
     }
    },
    "structural": {},
@@ -3080,28 +3222,32 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength"
+     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength",
+     "group": "Channel grid"
     },
     "spacing": {
      "type": "float",
      "default": 100.0,
      "unit": "GHz",
      "min": 1.0,
-     "doc": "Channel spacing, in frequency because the grid is"
+     "doc": "Channel spacing, in frequency because the grid is",
+     "group": "Channel grid"
     },
     "wavelength_spacing": {
      "type": "float",
      "default": 0.0,
      "unit": "nm",
      "min": 0.0,
-     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off"
+     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off",
+     "group": "Channel grid"
     },
     "bandwidth": {
      "type": "float",
      "default": 50.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "3 dB full width of each channel's passband"
+     "doc": "3 dB full width of each channel's passband",
+     "group": "Passband"
     },
     "order": {
      "type": "float",
@@ -3109,7 +3255,8 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Super-Gaussian order; 3 to 5 is an AWG"
+     "doc": "Super-Gaussian order; 3 to 5 is an AWG",
+     "group": "Passband"
     },
     "insertion_loss": {
      "type": "float",
@@ -3123,7 +3270,8 @@
      "default": 40.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Out-of-band rejection floor; 0 disables the floor"
+     "doc": "Out-of-band rejection floor; 0 disables the floor",
+     "group": "Passband"
     }
    },
    "structural": {
@@ -3453,45 +3601,50 @@
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "dark_current": {
      "type": "float",
      "default": 0.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Dark current [A]"
+     "doc": "Dark current [A]. Typical: 1 to 10 nA for an InGaAs PIN"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
-     "applies_when": "thermal_noise"
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "temperature": {
      "type": "float",
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
-     "applies_when": "thermal_noise"
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "shot_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add shot noise"
+     "doc": "Add shot noise",
+     "group": "Noise"
     },
     "thermal_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add thermal (Johnson) noise"
+     "doc": "Add thermal (Johnson) noise",
+     "group": "Noise"
     },
     "ase_beat_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add signal-ASE and ASE-ASE beat noise"
+     "doc": "Add signal-ASE and ASE-ASE beat noise",
+     "group": "Noise"
     }
    },
    "structural": {},
@@ -3779,7 +3932,7 @@
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Span length"
+     "doc": "Span length. Typical: 80 to 100 km"
     },
     "attenuation": {
      "type": "float",
@@ -3787,7 +3940,7 @@
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Loss at the signal"
+     "doc": "Loss at the signal. Typical: 0.2 dB/km at 1550 nm"
     },
     "pump_power": {
      "type": "float",
@@ -3795,7 +3948,7 @@
      "unit": "mW",
      "min": 0.0,
      "max": 5000.0,
-     "doc": "Pump power launched"
+     "doc": "Pump power launched. Typical: 300 to 600 mW"
     },
     "pump_wavelength": {
      "type": "float",
@@ -3803,7 +3956,7 @@
      "unit": "nm",
      "min": 1300.0,
      "max": 1550.0,
-     "doc": "Pump wavelength"
+     "doc": "Pump wavelength. Typical: 1450 nm, 13 THz above a 1550 nm signal, at the gain peak"
     },
     "pump_attenuation": {
      "type": "float",
@@ -3811,7 +3964,7 @@
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Loss at the pump"
+     "doc": "Loss at the pump. Typical: 0.25 dB/km at 1450 nm"
     },
     "counter_pumped": {
      "type": "bool",
@@ -3830,7 +3983,7 @@
      "default": 300.0,
      "unit": "K",
      "min": 1.0,
-     "doc": "Sets the phonons' share of the noise"
+     "doc": "Sets the phonons' share of the noise. Typical: 300 K"
     }
    },
    "structural": {},
@@ -3857,7 +4010,8 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the indices are quoted at"
+     "doc": "Wavelength the indices are quoted at",
+     "group": "Guided mode"
     },
     "n_eff": {
      "type": "float",
@@ -3865,7 +4019,8 @@
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index: sets the phase"
+     "doc": "Effective index: sets the phase",
+     "group": "Guided mode"
     },
     "n_group": {
      "type": "float",
@@ -3873,25 +4028,29 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index: sets the delay, and a ring's free spectral range"
+     "doc": "Group index: sets the delay, and a ring's free spectral range",
+     "group": "Guided mode"
     },
     "propagation_loss": {
      "type": "float",
      "default": 2.0,
      "unit": "dB/cm",
      "min": 0.0,
-     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip"
+     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip",
+     "group": "Guided mode"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Waveguide dispersion D; negligible below a millimetre"
+     "doc": "Waveguide dispersion D; negligible below a millimetre",
+     "group": "Guided mode"
     },
     "birefringent": {
      "type": "bool",
      "default": false,
-     "doc": "Give TM its own indices instead of TE's"
+     "doc": "Give TM its own indices instead of TE's",
+     "group": "TM mode"
     },
     "n_eff_tm": {
      "type": "float",
@@ -3899,7 +4058,8 @@
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index of the TM mode; ignored unless birefringent"
+     "doc": "Effective index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "n_group_tm": {
      "type": "float",
@@ -3907,7 +4067,8 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index of the TM mode; ignored unless birefringent"
+     "doc": "Group index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "length": {
      "type": "float",
@@ -3973,7 +4134,7 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Vacuum wavelength"
+     "doc": "Vacuum wavelength. Typical: 1550 nm (C-band)"
     }
    },
    "structural": {},
@@ -4002,7 +4163,7 @@
      "type": "float",
      "default": -1.0,
      "unit": "",
-     "doc": "Decision level [A]; negative finds it blind from the samples"
+     "doc": "Decision level [A]; negative finds it blind from the samples. Typical: -1, blind"
     }
    },
    "structural": {},
@@ -4167,7 +4328,7 @@
      "type": "float",
      "default": 0.0,
      "unit": "dBm",
-     "doc": "Average output power"
+     "doc": "Average output power. Typical: 0 to 10 dBm"
     },
     "wavelength": {
      "type": "float",
@@ -4175,14 +4336,14 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Centre of the sweep"
+     "doc": "Centre of the sweep. Typical: 1550 nm (C-band)"
     },
     "sweep": {
      "type": "float",
      "default": 1.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "Optical frequency covered in one window"
+     "doc": "Optical frequency covered in one window. Typical: 1 to 10 GHz for FMCW LiDAR"
     }
    },
    "structural": {},
@@ -4236,7 +4397,8 @@
     "dc_compensated": {
      "type": "bool",
      "default": true,
-     "doc": "The writing held the average index flat"
+     "doc": "The writing held the average index flat",
+     "group": "Advanced"
     },
     "fringe_visibility": {
      "type": "float",
@@ -4245,7 +4407,8 @@
      "min": 0.01,
      "max": 1.0,
      "doc": "Fringe amplitude over the average index it sits on",
-     "applies_when": "!dc_compensated"
+     "applies_when": "!dc_compensated",
+     "group": "Advanced"
     },
     "core_radius": {
      "type": "float",
@@ -4253,7 +4416,8 @@
      "unit": "um",
      "min": 0.5,
      "max": 50.0,
-     "doc": "Core radius"
+     "doc": "Core radius",
+     "group": "Fibre"
     },
     "cladding_radius": {
      "type": "float",
@@ -4261,7 +4425,8 @@
      "unit": "um",
      "min": 5.0,
      "max": 500.0,
-     "doc": "Cladding radius"
+     "doc": "Cladding radius",
+     "group": "Fibre"
     },
     "core_index": {
      "type": "float",
@@ -4269,7 +4434,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Core refractive index"
+     "doc": "Core refractive index",
+     "group": "Fibre"
     },
     "cladding_index": {
      "type": "float",
@@ -4277,7 +4443,8 @@
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Cladding refractive index"
+     "doc": "Cladding refractive index",
+     "group": "Fibre"
     },
     "surrounding_index": {
      "type": "float",
@@ -4290,12 +4457,14 @@
     "material_dispersion": {
      "type": "bool",
      "default": false,
-     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm"
+     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm",
+     "group": "Fibre"
     },
     "vector": {
      "type": "bool",
      "default": false,
-     "doc": "Solve the true HE, EH, TE and TM modes: each polarization sees its own comb"
+     "doc": "Solve the true HE, EH, TE and TM modes: each polarization sees its own comb",
+     "group": "Advanced"
     },
     "azimuthal_orders": {
      "type": "float",
@@ -4303,7 +4472,8 @@
      "unit": "",
      "min": 0.0,
      "max": 20.0,
-     "doc": "Highest azimuthal order of cladding mode coupled"
+     "doc": "Highest azimuthal order of cladding mode coupled",
+     "group": "Advanced"
     }
    },
    "structural": {},
@@ -4361,7 +4531,8 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the indices are quoted at"
+     "doc": "Wavelength the indices are quoted at",
+     "group": "Guided mode"
     },
     "n_eff": {
      "type": "float",
@@ -4369,7 +4540,8 @@
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index: sets the phase"
+     "doc": "Effective index: sets the phase",
+     "group": "Guided mode"
     },
     "n_group": {
      "type": "float",
@@ -4377,25 +4549,29 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index: sets the delay, and a ring's free spectral range"
+     "doc": "Group index: sets the delay, and a ring's free spectral range",
+     "group": "Guided mode"
     },
     "propagation_loss": {
      "type": "float",
      "default": 2.0,
      "unit": "dB/cm",
      "min": 0.0,
-     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip"
+     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip",
+     "group": "Guided mode"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Waveguide dispersion D; negligible below a millimetre"
+     "doc": "Waveguide dispersion D; negligible below a millimetre",
+     "group": "Guided mode"
     },
     "birefringent": {
      "type": "bool",
      "default": false,
-     "doc": "Give TM its own indices instead of TE's"
+     "doc": "Give TM its own indices instead of TE's",
+     "group": "TM mode"
     },
     "n_eff_tm": {
      "type": "float",
@@ -4403,7 +4579,8 @@
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index of the TM mode; ignored unless birefringent"
+     "doc": "Effective index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "n_group_tm": {
      "type": "float",
@@ -4411,7 +4588,8 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index of the TM mode; ignored unless birefringent"
+     "doc": "Group index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "length": {
      "type": "float",
@@ -4445,28 +4623,32 @@
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength"
+     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength",
+     "group": "Channel grid"
     },
     "spacing": {
      "type": "float",
      "default": 100.0,
      "unit": "GHz",
      "min": 1.0,
-     "doc": "Channel spacing, in frequency because the grid is"
+     "doc": "Channel spacing, in frequency because the grid is",
+     "group": "Channel grid"
     },
     "wavelength_spacing": {
      "type": "float",
      "default": 0.0,
      "unit": "nm",
      "min": 0.0,
-     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off"
+     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off",
+     "group": "Channel grid"
     },
     "bandwidth": {
      "type": "float",
      "default": 50.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "3 dB full width of each channel's passband"
+     "doc": "3 dB full width of each channel's passband",
+     "group": "Passband"
     },
     "order": {
      "type": "float",
@@ -4474,7 +4656,8 @@
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Super-Gaussian order; 3 to 5 is an AWG"
+     "doc": "Super-Gaussian order; 3 to 5 is an AWG",
+     "group": "Passband"
     },
     "insertion_loss": {
      "type": "float",
@@ -4488,21 +4671,24 @@
      "default": 40.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Out-of-band rejection floor; 0 disables the floor"
+     "doc": "Out-of-band rejection floor; 0 disables the floor",
+     "group": "Passband"
     },
     "dropped": {
      "type": "float",
      "default": 1.0,
      "unit": "",
      "min": 0.0,
-     "doc": "The channel dropped and re-added, counted from 0"
+     "doc": "The channel dropped and re-added, counted from 0",
+     "group": "Add/drop"
     },
     "isolation": {
      "type": "float",
      "default": 35.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "How far below its arrival the dropped channel still leaks to `out`"
+     "doc": "How far below its arrival the dropped channel still leaks to `out`",
+     "group": "Add/drop"
     }
    },
    "structural": {

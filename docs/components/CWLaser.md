@@ -55,7 +55,7 @@ on would move every existing result in this repository.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `power` | `0.0` | dBm |  | Average output power |
-| `wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Vacuum wavelength |
+| `power` | `0.0` | dBm |  | Average output power. Typical: 0 to 10 dBm for a DFB, up to 16 for a tunable ITLA |
+| `wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Vacuum wavelength. Typical: 1550 nm (C-band), 1310 nm (O-band) |
 | `linewidth` | `0.0` | kHz | 0.0 …  | Lorentzian FWHM linewidth; 0 disables phase noise |
 | `rin` | `0.0` | dB/Hz |  … 0.0 | Relative intensity noise; 0 is the sentinel for an ideal laser |

@@ -44,7 +44,9 @@ class Slicer(Component):
         -1.0, unit="", doc="Instant within the symbol; -1 finds it from the eye opening"
     )
     threshold = Param(
-        -1.0, unit="", doc="Decision level [A]; negative finds it blind from the samples"
+        -1.0,
+        unit="",
+        doc="Decision level [A]; negative finds it blind from the samples. Typical: -1, blind",
     )
 
     inputs = {"in": PortType.ELECTRICAL}

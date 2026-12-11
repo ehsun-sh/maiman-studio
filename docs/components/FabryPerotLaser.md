@@ -49,13 +49,13 @@ in pairs around it.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `power` | `0.0` | dBm |  | Average output power, summed over every mode |
-| `wavelength` | `1310.0` | nm | 1200.0 … 1700.0 | Where the gain peaks, in vacuum |
-| `modes` | `7.0` |  | 1.0 … 41.0 | Longitudinal modes the gain supports |
-| `mode_spacing` | `1.1` | nm | 0.001 … 50.0 | The cavity's free spectral range |
-| `gain_bandwidth` | `40.0` | nm | 0.01 … 200.0 | Where the gain parabola falls to zero |
-| `bias_current` | `35.0` | mA | 0.0 … 1000.0 | Drive current |
-| `spontaneous_coupling` | `0.0001` |  | 0.0 … 0.01 | beta: spontaneous emission into each mode, which is what feeds the side modes |
+| `power` | `0.0` | dBm |  | Average output power, summed over every mode. Typical: 0 to 5 dBm |
+| `wavelength` | `1310.0` | nm | 1200.0 … 1700.0 | Where the gain peaks, in vacuum. Typical: 1310 nm (O-band) |
+| `modes` | `7.0` |  | 1.0 … 41.0 | Longitudinal modes the gain supports. Typical: 5 to 15 that matter |
+| `mode_spacing` | `1.1` | nm | 0.001 … 50.0 | The cavity's free spectral range. Typical: 0.8 to 1.2 nm for a chip 200 to 300 um long at 1310 nm |
+| `gain_bandwidth` | `40.0` | nm | 0.01 … 200.0 | Where the gain parabola falls to zero. Typical: 30 to 60 nm |
+| `bias_current` | `35.0` | mA | 0.0 … 1000.0 | Drive current. Typical: 20 to 50 mA |
+| `spontaneous_coupling` | `0.0001` |  | 0.0 … 0.01 | beta: spontaneous emission into each mode, which is what feeds the side modes. Typical: 1e-5 to 1e-4 |
 | `partition_noise` | `True` | flag |  | Langevin forces on every mode, so they trade power; off is the steady state |
-| `substeps` | `16.0` |  | 1.0 … 1024.0 | Integration steps per sample (only when `partition_noise` is on) |
-| `settle` | `256.0` |  | 0.0 … 100000.0 | Samples integrated and thrown away before the window opens (only when `partition_noise` is on) |
+| `substeps` | `16.0` |  | 1.0 … 1024.0 | Integration steps per sample. Typical: 16; raise it if doubling it changes the output (only when `partition_noise` is on) |
+| `settle` | `256.0` |  | 0.0 … 100000.0 | Samples integrated and thrown away before the window opens. Typical: 256; more if the modes have not settled (only when `partition_noise` is on) |

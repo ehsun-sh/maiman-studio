@@ -145,17 +145,34 @@ class PINPhotodiode(Component):
     display_name = "PIN Photodiode"
     category = "Receivers"
 
-    responsivity = Param(0.8, unit="", min=0.0, doc="Responsivity R [A/W]")
-    dark_current = Param(0.0, unit="", min=0.0, doc="Dark current [A]")
+    responsivity = Param(
+        0.8,
+        unit="",
+        min=0.0,
+        doc="Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm",
+    )
+    dark_current = Param(
+        0.0, unit="", min=0.0, doc="Dark current [A]. Typical: 1 to 10 nA for an InGaAs PIN"
+    )
     load_resistance = Param(
-        50.0, unit="", min=0.0, doc="Load resistance [ohm]", applies_when="thermal_noise"
+        50.0,
+        unit="",
+        min=0.0,
+        doc="Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
+        applies_when="thermal_noise",
+        group="Noise",
     )
     temperature = Param(
-        300.0, unit="", min=0.0, doc="Receiver temperature [K]", applies_when="thermal_noise"
+        300.0,
+        unit="",
+        min=0.0,
+        doc="Receiver temperature [K]. Typical: 300 K, room temperature",
+        applies_when="thermal_noise",
+        group="Noise",
     )
-    shot_noise = BoolParam(True, doc="Add shot noise")
-    thermal_noise = BoolParam(True, doc="Add thermal (Johnson) noise")
-    ase_beat_noise = BoolParam(True, doc="Add signal-ASE and ASE-ASE beat noise")
+    shot_noise = BoolParam(True, doc="Add shot noise", group="Noise")
+    thermal_noise = BoolParam(True, doc="Add thermal (Johnson) noise", group="Noise")
+    ase_beat_noise = BoolParam(True, doc="Add signal-ASE and ASE-ASE beat noise", group="Noise")
 
     inputs = {"in": PortType.OPTICAL}
     outputs = {"out": PortType.ELECTRICAL}
@@ -333,9 +350,21 @@ class APDPhotodiode(PINPhotodiode):
     display_name = "APD Photodiode"
     category = "Receivers"
 
-    gain = Param(10.0, unit="", min=1.0, doc="Avalanche multiplication factor M")
+    gain = Param(
+        10.0,
+        unit="",
+        min=1.0,
+        doc="Avalanche multiplication factor M. Typical: 10 for InGaAs, up to 100 for silicon",
+    )
     ionization_ratio = Param(
-        0.3, unit="", min=0.0, max=1.0, doc="Ionisation coefficient ratio k; lower is quieter"
+        0.3,
+        unit="",
+        min=0.0,
+        max=1.0,
+        doc=(
+            "Ionisation coefficient ratio k; lower is quieter. Typical: 0.4 to 0.5 for InP "
+            "multiplication, 0.2 for InAlAs, 0.02 for silicon"
+        ),
     )
 
     def multiplication(self) -> float:

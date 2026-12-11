@@ -56,8 +56,18 @@ class CWLaser(Component):
     display_name = "CW Laser"
     category = "Optical Sources"
 
-    power = Param(0.0, unit="dBm", doc="Average output power")
-    wavelength = Param(1550.0, unit="nm", min=1200.0, max=1700.0, doc="Vacuum wavelength")
+    power = Param(
+        0.0,
+        unit="dBm",
+        doc="Average output power. Typical: 0 to 10 dBm for a DFB, up to 16 for a tunable ITLA",
+    )
+    wavelength = Param(
+        1550.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Vacuum wavelength. Typical: 1550 nm (C-band), 1310 nm (O-band)",
+    )
     linewidth = Param(
         0.0, unit="kHz", min=0.0, doc="Lorentzian FWHM linewidth; 0 disables phase noise"
     )
@@ -142,43 +152,82 @@ class FabryPerotLaser(Component):
     display_name = "Fabry-Perot Laser"
     category = "Optical Sources"
 
-    power = Param(0.0, unit="dBm", doc="Average output power, summed over every mode")
-    wavelength = Param(
-        1310.0, unit="nm", min=1200.0, max=1700.0, doc="Where the gain peaks, in vacuum"
+    power = Param(
+        0.0, unit="dBm", doc="Average output power, summed over every mode. Typical: 0 to 5 dBm"
     )
-    modes = Param(7.0, unit="", min=1.0, max=41.0, doc="Longitudinal modes the gain supports")
+    wavelength = Param(
+        1310.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Where the gain peaks, in vacuum. Typical: 1310 nm (O-band)",
+    )
+    modes = Param(
+        7.0,
+        unit="",
+        min=1.0,
+        max=41.0,
+        doc="Longitudinal modes the gain supports. Typical: 5 to 15 that matter",
+        group="Cavity",
+    )
     mode_spacing = Param(
-        1.1, unit="nm", min=0.001, max=50.0, doc="The cavity's free spectral range"
+        1.1,
+        unit="nm",
+        min=0.001,
+        max=50.0,
+        doc=(
+            "The cavity's free spectral range. Typical: 0.8 to 1.2 nm for a chip 200 to 300 um "
+            "long at 1310 nm"
+        ),
+        group="Cavity",
     )
     gain_bandwidth = Param(
-        40.0, unit="nm", min=0.01, max=200.0, doc="Where the gain parabola falls to zero"
+        40.0,
+        unit="nm",
+        min=0.01,
+        max=200.0,
+        doc="Where the gain parabola falls to zero. Typical: 30 to 60 nm",
+        group="Cavity",
     )
-    bias_current = Param(35.0, unit="mA", min=0.0, max=1000.0, doc="Drive current")
+    bias_current = Param(
+        35.0, unit="mA", min=0.0, max=1000.0, doc="Drive current. Typical: 20 to 50 mA"
+    )
     spontaneous_coupling = Param(
         1e-4,
         unit="",
         min=0.0,
         max=1e-2,
-        doc="beta: spontaneous emission into each mode, which is what feeds the side modes",
+        doc=(
+            "beta: spontaneous emission into each mode, which is what feeds the side modes. "
+            "Typical: 1e-5 to 1e-4"
+        ),
+        group="Cavity",
     )
     partition_noise = BoolParam(
-        True, doc="Langevin forces on every mode, so they trade power; off is the steady state"
+        True,
+        doc="Langevin forces on every mode, so they trade power; off is the steady state",
+        group="Partition noise",
     )
     substeps = Param(
         16.0,
         unit="",
         min=1.0,
         max=1024.0,
-        doc="Integration steps per sample",
+        doc="Integration steps per sample. Typical: 16; raise it if doubling it changes the output",
         applies_when="partition_noise",
+        group="Partition noise",
     )
     settle = Param(
         256.0,
         unit="",
         min=0.0,
         max=1e5,
-        doc="Samples integrated and thrown away before the window opens",
+        doc=(
+            "Samples integrated and thrown away before the window opens. Typical: 256; more if "
+            "the modes have not settled"
+        ),
         applies_when="partition_noise",
+        group="Partition noise",
     )
 
     outputs = {"out": PortType.OPTICAL}
@@ -285,7 +334,13 @@ class GaussianPulse(Component):
         0.0,
         doc="Linear chirp parameter C; positive is an up-chirp, and its sign matters against beta2",
     )
-    wavelength = Param(1550.0, unit="nm", min=1200.0, max=1700.0, doc="Vacuum wavelength")
+    wavelength = Param(
+        1550.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Vacuum wavelength. Typical: 1550 nm (C-band)",
+    )
 
     outputs = {"out": PortType.OPTICAL}
 
@@ -325,7 +380,13 @@ class SechPulse(Component):
 
     peak_power = Param(0.0, unit="dBm", doc="Peak power P0 (not average power)")
     width = Param(10.0, unit="ps", min=0.0, doc="T0, the soliton width parameter")
-    wavelength = Param(1550.0, unit="nm", min=1200.0, max=1700.0, doc="Vacuum wavelength")
+    wavelength = Param(
+        1550.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Vacuum wavelength. Typical: 1550 nm (C-band)",
+    )
 
     outputs = {"out": PortType.OPTICAL}
 
@@ -364,9 +425,20 @@ class SweptLaser(Component):
     display_name = "Swept Laser"
     category = "Optical Sources"
 
-    power = Param(0.0, unit="dBm", doc="Average output power")
-    wavelength = Param(1550.0, unit="nm", min=1200.0, max=1700.0, doc="Centre of the sweep")
-    sweep = Param(1.0, unit="GHz", min=0.0, doc="Optical frequency covered in one window")
+    power = Param(0.0, unit="dBm", doc="Average output power. Typical: 0 to 10 dBm")
+    wavelength = Param(
+        1550.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Centre of the sweep. Typical: 1550 nm (C-band)",
+    )
+    sweep = Param(
+        1.0,
+        unit="GHz",
+        min=0.0,
+        doc="Optical frequency covered in one window. Typical: 1 to 10 GHz for FMCW LiDAR",
+    )
 
     outputs = {"out": PortType.OPTICAL}
 

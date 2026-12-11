@@ -43,10 +43,32 @@ class MachZehnderModulator(Component):
     display_name = "Mach-Zehnder Modulator"
     category = "Modulators"
 
-    v_pi = Param(4.0, unit="V", min=0.0, doc="Voltage for a pi phase shift (drive to null)")
-    v_bias = Param(0.0, unit="V", doc="DC bias added to the drive voltage")
-    extinction_ratio = Param(30.0, unit="dB", min=0.0, doc="On/off power ratio")
-    insertion_loss = Param(0.0, unit="dB", min=0.0, doc="Loss at peak transmission")
+    v_pi = Param(
+        4.0,
+        unit="V",
+        min=0.0,
+        doc="Voltage for a pi phase shift (drive to null). Typical: 3 to 5 V for lithium niobate",
+    )
+    v_bias = Param(
+        0.0,
+        unit="V",
+        doc=(
+            "DC bias added to the drive voltage. Typical: V_pi/2, quadrature, for on-off keying; "
+            "0 V is the peak"
+        ),
+    )
+    extinction_ratio = Param(
+        30.0,
+        unit="dB",
+        min=0.0,
+        doc="On/off power ratio. Typical: 20 to 35 dB for lithium niobate, 10 to 25 for silicon",
+    )
+    insertion_loss = Param(
+        0.0,
+        unit="dB",
+        min=0.0,
+        doc="Loss at peak transmission. Typical: 3 to 6 dB for lithium niobate",
+    )
 
     inputs = {"optical_in": PortType.OPTICAL, "electrical_in": PortType.ELECTRICAL}
     outputs = {"out": PortType.OPTICAL}
@@ -138,9 +160,31 @@ class IQModulator(Component):
     display_name = "IQ Modulator"
     category = "Modulators"
 
-    v_pi = Param(4.0, unit="V", min=0.0, doc="Voltage for a pi phase shift in one arm")
-    bias_i = Param(0.0, unit="V", doc="I-arm bias error away from the null; leaks carrier")
-    bias_q = Param(0.0, unit="V", doc="Q-arm bias error away from the null; leaks carrier")
+    v_pi = Param(
+        4.0,
+        unit="V",
+        min=0.0,
+        doc=(
+            "Voltage for a pi phase shift in one arm. Typical: 3 to 5 V for bulk lithium niobate, "
+            "under 2 V for thin film"
+        ),
+    )
+    bias_i = Param(
+        0.0,
+        unit="V",
+        doc=(
+            "I-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias "
+            "controller locked"
+        ),
+    )
+    bias_q = Param(
+        0.0,
+        unit="V",
+        doc=(
+            "Q-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias "
+            "controller locked"
+        ),
+    )
     quadrature_error = Param(
         0.0, unit="deg", doc="Departure of the I/Q phase relationship from 90 degrees"
     )

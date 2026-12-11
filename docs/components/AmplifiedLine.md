@@ -44,11 +44,11 @@ waveform matters.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `spans` | `10.0` |  | 1.0 … 1000.0 | Number of span-and-repeater pairs |
-| `span_length` | `80.0` | km | 0.0 … 500.0 | Fibre between repeaters |
-| `attenuation` | `0.2` | dB/km | 0.0 … 10.0 | Fibre loss |
-| `noise_figure` | `5.0` | dB | 0.0 …  | Each repeater's noise figure |
-| `tilt` | `0.05` | dB/THz |  | Each repeater's gain slope: how much more gain one terahertz lower down |
-| `centre` | `1550.0` | nm |  | Where the gain is exactly the span loss |
+| `spans` | `10.0` |  | 1.0 … 1000.0 | Number of span-and-repeater pairs. Typical: 5 to 30 on land, over 100 undersea |
+| `span_length` | `80.0` | km | 0.0 … 500.0 | Fibre between repeaters. Typical: 80 km on land, 50 to 70 km undersea |
+| `attenuation` | `0.2` | dB/km | 0.0 … 10.0 | Fibre loss. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.16 for pure-silica core |
+| `noise_figure` | `5.0` | dB | 0.0 …  | Each repeater's noise figure. Typical: 4.5 to 6 dB for an EDFA |
+| `tilt` | `0.05` | dB/THz |  | Each repeater's gain slope: how much more gain one terahertz lower down. Typical: 0 for a flattened line |
+| `centre` | `1550.0` | nm |  | Where the gain is exactly the span loss. Typical: 1550 nm, mid C-band |
 | `flatten` | `False` | flag |  | A gain-flattening filter in every repeater |
-| `filter_loss` | `1.0` | dB | 0.0 …  | Loss of each flattening filter, made up by its amplifier (only when `flatten` is on) |
+| `filter_loss` | `1.0` | dB | 0.0 …  | Loss of each flattening filter, made up by its amplifier. Typical: 1 to 3 dB (only when `flatten` is on) |

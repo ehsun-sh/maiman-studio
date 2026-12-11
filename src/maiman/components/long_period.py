@@ -84,7 +84,9 @@ class LongPeriodGrating(ScatteringDevice):
     index_modulation = Param(
         3e-4, unit="", min=0.0, max=1e-2, doc="Index modulation of the core, as for a Bragg grating"
     )
-    dc_compensated = BoolParam(True, doc="The writing held the average index flat")
+    dc_compensated = BoolParam(
+        True, doc="The writing held the average index flat", group="Advanced"
+    )
     fringe_visibility = Param(
         1.0,
         unit="",
@@ -92,11 +94,18 @@ class LongPeriodGrating(ScatteringDevice):
         max=1.0,
         doc="Fringe amplitude over the average index it sits on",
         applies_when="!dc_compensated",
+        group="Advanced",
     )
-    core_radius = Param(4.1, unit="um", min=0.5, max=50.0, doc="Core radius")
-    cladding_radius = Param(62.5, unit="um", min=5.0, max=500.0, doc="Cladding radius")
-    core_index = Param(1.4492, unit="", min=1.0, max=4.0, doc="Core refractive index")
-    cladding_index = Param(1.4440, unit="", min=1.0, max=4.0, doc="Cladding refractive index")
+    core_radius = Param(4.1, unit="um", min=0.5, max=50.0, doc="Core radius", group="Fibre")
+    cladding_radius = Param(
+        62.5, unit="um", min=5.0, max=500.0, doc="Cladding radius", group="Fibre"
+    )
+    core_index = Param(
+        1.4492, unit="", min=1.0, max=4.0, doc="Core refractive index", group="Fibre"
+    )
+    cladding_index = Param(
+        1.4440, unit="", min=1.0, max=4.0, doc="Cladding refractive index", group="Fibre"
+    )
     surrounding_index = Param(
         1.0,
         unit="",
@@ -105,14 +114,22 @@ class LongPeriodGrating(ScatteringDevice):
         doc="What the fibre sits in: 1 is air, 1.333 water. Moves every notch",
     )
     cladding_modes = Param(
-        8.0, unit="", min=1.0, max=40.0, doc="Cladding modes coupled, highest index first"
+        8.0,
+        unit="",
+        min=1.0,
+        max=40.0,
+        doc="Cladding modes coupled, highest index first",
+        group="Advanced",
     )
     vector = BoolParam(
-        False, doc="Solve the true HE and EH modes instead of the scalar LP ones. Slower"
+        False,
+        doc="Solve the true HE and EH modes instead of the scalar LP ones. Slower",
+        group="Advanced",
     )
     pair = BoolParam(
         False,
         doc="Write it twice, the cladding bare between: a Mach-Zehnder inside the fibre",
+        group="Pair",
     )
     separation = Param(
         50.0,
@@ -121,6 +138,7 @@ class LongPeriodGrating(ScatteringDevice):
         max=1000.0,
         doc="From the end of one grating to the start of the next",
         applies_when="pair",
+        group="Pair",
     )
     gap_loss = Param(
         0.0,
@@ -129,11 +147,13 @@ class LongPeriodGrating(ScatteringDevice):
         max=60.0,
         doc="Power the cladding modes lose between the two",
         applies_when="pair",
+        group="Pair",
     )
     material_dispersion = BoolParam(
         False,
         doc="Let the glass disperse: silica cladding, germania-doped core, "
         "the indices above holding at 1550 nm",
+        group="Fibre",
     )
 
     inputs = {"in": PortType.OPTICAL}

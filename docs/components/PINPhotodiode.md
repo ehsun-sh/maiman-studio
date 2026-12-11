@@ -79,10 +79,10 @@ would only drift apart.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `responsivity` | `0.8` |  | 0.0 …  | Responsivity R [A/W] |
-| `dark_current` | `0.0` |  | 0.0 …  | Dark current [A] |
-| `load_resistance` | `50.0` |  | 0.0 …  | Load resistance [ohm] (only when `thermal_noise` is on) |
-| `temperature` | `300.0` |  | 0.0 …  | Receiver temperature [K] (only when `thermal_noise` is on) |
+| `responsivity` | `0.8` |  | 0.0 …  | Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm |
+| `dark_current` | `0.0` |  | 0.0 …  | Dark current [A]. Typical: 1 to 10 nA for an InGaAs PIN |
+| `load_resistance` | `50.0` |  | 0.0 …  | Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms (only when `thermal_noise` is on) |
+| `temperature` | `300.0` |  | 0.0 …  | Receiver temperature [K]. Typical: 300 K, room temperature (only when `thermal_noise` is on) |
 | `shot_noise` | `True` | flag |  | Add shot noise |
 | `thermal_noise` | `True` | flag |  | Add thermal (Johnson) noise |
 | `ase_beat_noise` | `True` | flag |  | Add signal-ASE and ASE-ASE beat noise |

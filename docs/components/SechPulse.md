@@ -33,4 +33,4 @@ that power.
 | :--- | :--- | :--- | :--- | :--- |
 | `peak_power` | `0.0` | dBm |  | Peak power P0 (not average power) |
 | `width` | `10.0` | ps | 0.0 …  | T0, the soliton width parameter |
-| `wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Vacuum wavelength |
+| `wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Vacuum wavelength. Typical: 1550 nm (C-band) |

@@ -154,32 +154,32 @@ refused there, and it is driven by both axes' power, so light on both needs
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `length` | `80.0` | km | 0.0 …  | Fiber span length |
-| `attenuation` | `0.2` | dB/km | 0.0 …  | Attenuation coefficient |
+| `length` | `80.0` | km | 0.0 …  | Fiber span length. Typical: 80 km between amplifiers on land, 50 to 70 km undersea |
+| `attenuation` | `0.2` | dB/km | 0.0 …  | Attenuation coefficient. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.35 at 1310 nm |
 | `dispersion` | `0.0` | ps/nm/km |  | Dispersion parameter D at the reference wavelength (0 disables) |
 | `dispersion_slope` | `0.0` | ps/nm^2/km |  | Slope dD/dlambda at the reference wavelength (0.058 is typical for SSMF) |
-| `reference_wavelength` | `1550.0` | nm | 1.0 …  | Wavelength the dispersion and its slope are quoted at |
+| `reference_wavelength` | `1550.0` | nm | 1.0 …  | Wavelength the dispersion and its slope are quoted at. Typical: 1550 nm |
 | `nonlinearity` | `0.0` | 1/W/km | 0.0 …  | Kerr coefficient gamma (0 disables, and is exact) |
-| `max_nonlinear_phase` | `0.005` |  | 1e-06 …  | Largest nonlinear phase rotation allowed per split-step [rad] |
+| `max_nonlinear_phase` | `0.005` |  | 1e-06 …  | Largest nonlinear phase rotation allowed per split-step [rad]. Typical: 0.005; smaller is slower and more exact |
 | `cross_phase_modulation` | `True` | flag |  | Couple the bands: each is phase-modulated by the others' power |
 | `cross_polarization` | `False` | flag |  | Couple the two polarizations: orthogonal power modulates at two thirds |
 | `coherent_polarization` | `False` | flag |  | Keep the coherent A_x* A_y^2 term, which moves power between the axes |
 | `interleave_pmd` | `False` | flag |  | Apply PMD along the span between Kerr steps, rather than after it |
-| `max_walkoff_slip` | `0.5` |  | 0.001 …  | Largest relative slip between bands allowed per split-step [samples] |
+| `max_walkoff_slip` | `0.5` |  | 0.001 …  | Largest relative slip between bands allowed per split-step [samples]. Typical: 0.5 |
 | `carry_walkoff` | `False` | flag |  | Carry each band's own group delay onward, so a detector sees the bands walk apart |
 | `carry_carrier_phase` | `False` | flag |  | Carry each band's carrier phase beta(omega) L, which a detector's beat between bands that took different paths depends on |
-| `phase_index` | `1.444` |  | 1.0 … 2.0 | Phase index of the guided mode at the reference wavelength (only when `carry_carrier_phase` is on) |
-| `group_index` | `1.468` |  | 1.0 … 2.0 | Group index at the reference wavelength: sets the phase's slope in frequency (only when `carry_carrier_phase` is on) |
+| `phase_index` | `1.444` |  | 1.0 … 2.0 | Phase index of the guided mode at the reference wavelength. Typical: 1.444 for SSMF at 1550 nm (only when `carry_carrier_phase` is on) |
+| `group_index` | `1.468` |  | 1.0 … 2.0 | Group index at the reference wavelength: sets the phase's slope in frequency. Typical: 1.468 for SSMF (G.652) at 1550 nm (only when `carry_carrier_phase` is on) |
 | `four_wave_mixing` | `True` | flag |  | Generate mixing products between bands |
 | `pump_phase` | `False` | flag |  | Let the pumps' own SPM and XPM phase shift the mixing, within and between spans |
-| `mixing_floor` | `70.0` | dB | 0.0 …  | Discard mixing products this far below the strongest band |
+| `mixing_floor` | `70.0` | dB | 0.0 …  | Discard mixing products this far below the strongest band. Typical: 70 dB |
 | `carry_phase` | `False` | flag |  | Mix a constant band or a product in the phase it has, not one drawn for its triplet |
 | `cascaded_fwm` | `False` | flag |  | Let a first-order mixing product drive a second one within the same span |
-| `mixing_steps` | `1.0` |  | 1.0 … 64.0 | Cut the span into this many equal pieces, each mixed on its own (only when `four_wave_mixing` is on) |
+| `mixing_steps` | `1.0` |  | 1.0 … 64.0 | Cut the span into this many equal pieces, each mixed on its own. Typical: 1; more when the bands walk off within the span (only when `four_wave_mixing` is on) |
 | `tone_solver` | `False` | flag |  | Integrate the coupled equations of every constant tone across the span, all orders |
-| `tone_order` | `3.0` |  | 1.0 … 8.0 | Highest order of mixing product the tone solver keeps, when it is above the floor (only when `tone_solver` is on) |
+| `tone_order` | `3.0` |  | 1.0 … 8.0 | Highest order of mixing product the tone solver keeps, when it is above the floor. Typical: 3 (only when `tone_solver` is on) |
 | `composite_fwm` | `False` | flag |  | Split-step every band on one wide grid, modulation and mixing included |
-| `composite_order` | `1.0` |  | 1.0 … 3.0 | Highest order of mixing product the composite grid has room for (only when `composite_fwm` is on) |
+| `composite_order` | `1.0` |  | 1.0 … 3.0 | Highest order of mixing product the composite grid has room for. Typical: 1 (only when `composite_fwm` is on) |
 | `raman_gain_slope` | `0.0` | 1/W/km/THz | 0.0 …  | Raman gain slope C_R (0 disables; 0.028 is typical for SSMF at 1550 nm) |
 | `pmd_coefficient` | `0.0` | ps/sqrt(km) | 0.0 …  | PMD coefficient (0 disables) |
-| `pmd_sections` | `60.0` |  | 1.0 …  | Waveplates used to build the PMD realisation |
+| `pmd_sections` | `60.0` |  | 1.0 …  | Waveplates used to build the PMD realisation. Typical: 60 |

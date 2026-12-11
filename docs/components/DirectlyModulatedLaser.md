@@ -45,26 +45,26 @@ frequency. Seeded from the run's context, so a run repeats.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `bias_current` | `35.0` | mA | 0.0 …  | Current with no drive applied |
-| `transconductance` | `25.0` | mA/V | 0.0 …  | Drive current per volt of input waveform |
-| `wavelength` | `1310.0` | nm | 1200.0 … 1700.0 | Emission wavelength |
-| `linewidth_enhancement` | `4.0` |  | 0.0 … 10.0 | alpha: how far the index moves with the gain |
-| `confinement` | `0.3` |  | 0.01 … 1.0 | Mode overlap with the active region |
+| `bias_current` | `35.0` | mA | 0.0 …  | Current with no drive applied. Typical: 30 to 60 mA, well above threshold |
+| `transconductance` | `25.0` | mA/V | 0.0 …  | Drive current per volt of input waveform. Typical: 20 mA/V, a 50 ohm load |
+| `wavelength` | `1310.0` | nm | 1200.0 … 1700.0 | Emission wavelength. Typical: 1310 nm (O-band), or 1550 nm |
+| `linewidth_enhancement` | `4.0` |  | 0.0 … 10.0 | alpha: how far the index moves with the gain. Typical: 3 to 6 for a DFB |
+| `confinement` | `0.3` |  | 0.01 … 1.0 | Mode overlap with the active region. Typical: 0.1 to 0.4 for a quantum-well laser |
 | `gain_slope` | `2.1e-12` |  | 1e-14 … 1e-10 | g0 = v_g dg/dN [m^3/s] |
 | `transparency_density` | `1e+24` |  | 1e+22 … 1e+26 | N_t [1/m^3]: where absorption stops |
-| `carrier_lifetime` | `1.0` | ns | 0.01 … 100.0 | tau_n |
-| `photon_lifetime` | `2.5` | ps | 0.1 … 100.0 | tau_p: the cavity's loss |
+| `carrier_lifetime` | `1.0` | ns | 0.01 … 100.0 | tau_n. Typical: 1 to 3 ns |
+| `photon_lifetime` | `2.5` | ps | 0.1 … 100.0 | tau_p: the cavity's loss. Typical: 1 to 3 ps |
 | `gain_compression` | `1.5e-23` |  | 0.0 … 1e-20 | epsilon [m^3]: damps the ringing |
-| `spontaneous_coupling` | `0.0001` |  | 0.0 … 0.01 | beta: spontaneous emission into the mode |
+| `spontaneous_coupling` | `0.0001` |  | 0.0 … 0.01 | beta: spontaneous emission into the mode. Typical: 1e-5 to 1e-4 |
 | `active_volume` | `9e-17` |  | 1e-19 … 1e-14 | V [m^3] |
-| `output_coupling` | `0.2` |  | 0.001 … 1.0 | Photons out of the facet that reach the fibre |
-| `substeps` | `16.0` |  | 1.0 … 1024.0 | Integration steps per sample; the ringing needs them |
+| `output_coupling` | `0.2` |  | 0.001 … 1.0 | Photons out of the facet that reach the fibre. Typical: 0.2 to 0.5 |
+| `substeps` | `16.0` |  | 1.0 … 1024.0 | Integration steps per sample; the ringing needs them. Typical: 16; raise it if doubling it changes the output |
 | `thermal` | `False` | flag |  | Let the junction warm and the line drift with it |
-| `thermal_resistance` | `45.0` | K/W | 0.0 … 1000.0 | Junction to case (only when `thermal` is on) |
-| `thermal_time_constant` | `1.0` | us | 0.001 … 10000.0 | How fast the junction follows (only when `thermal` is on) |
-| `wavelength_drift` | `0.09` | nm/K | 0.0 … 1.0 | How far the line moves per kelvin: a DFB's grating (only when `thermal` is on) |
-| `junction_voltage` | `0.9` | V | 0.0 … 5.0 | The diode's forward drop (only when `thermal` is on) |
-| `series_resistance` | `5.0` | ohm | 0.0 … 100.0 | In series with the junction (only when `thermal` is on) |
+| `thermal_resistance` | `45.0` | K/W | 0.0 … 1000.0 | Junction to case. Typical: 30 to 100 K/W for a DFB chip on a submount (only when `thermal` is on) |
+| `thermal_time_constant` | `1.0` | us | 0.001 … 10000.0 | How fast the junction follows. Typical: 0.1 to 10 us (only when `thermal` is on) |
+| `wavelength_drift` | `0.09` | nm/K | 0.0 … 1.0 | How far the line moves per kelvin: a DFB's grating. Typical: 0.08 to 0.1 nm/K for a DFB, 0.3 to 0.5 for a Fabry-Perot (only when `thermal` is on) |
+| `junction_voltage` | `0.9` | V | 0.0 … 5.0 | The diode's forward drop. Typical: 0.8 to 1.0 V for InP lasers (only when `thermal` is on) |
+| `series_resistance` | `5.0` | ohm | 0.0 … 100.0 | In series with the junction. Typical: 3 to 10 ohm (only when `thermal` is on) |
 | `package_resistance` | `0.0` | K/W | 0.0 … 1000.0 | Case to heatsink, behind the junction's own stage; 0 leaves the case fixed (only when `thermal` is on) |
-| `package_time_constant` | `100.0` | us | 0.001 … 1000000.0 | How fast the package follows (only when `thermal` is on) |
+| `package_time_constant` | `100.0` | us | 0.001 … 1000000.0 | How fast the package follows. Typical: 100 us to a few ms (only when `thermal` is on) |
 | `noise` | `False` | flag |  | Spontaneous emission noise: the laser's linewidth and intensity noise |

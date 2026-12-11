@@ -88,19 +88,41 @@ class BB84Receiver(Component):
     display_name = "BB84 Receiver"
     category = "Receivers"
 
-    efficiency = Param(0.1, unit="", min=0.0, max=1.0, doc="Detector efficiency")
+    efficiency = Param(
+        0.1,
+        unit="",
+        min=0.0,
+        max=1.0,
+        doc=(
+            "Detector efficiency. Typical: 0.1 to 0.25 for an InGaAs SPAD, above 0.8 for a "
+            "superconducting nanowire"
+        ),
+    )
     dark_count = Param(
-        1e-6, unit="", min=0.0, max=0.1, doc="Probability of a click with no photon, per gate"
+        1e-6,
+        unit="",
+        min=0.0,
+        max=0.1,
+        doc=(
+            "Probability of a click with no photon, per gate. Typical: 1e-6 to 1e-5 for a gated "
+            "InGaAs SPAD"
+        ),
     )
     misalignment = Param(
         0.015,
         unit="",
         min=0.0,
         max=0.5,
-        doc="Share of photons the optics send to the wrong detector",
+        doc=(
+            "Share of photons the optics send to the wrong detector. Typical: 0.01 to 0.03 in fibre"
+        ),
     )
     correction = Param(
-        1.16, unit="", min=1.0, max=3.0, doc="Error correction over the Shannon limit"
+        1.16,
+        unit="",
+        min=1.0,
+        max=3.0,
+        doc="Error correction over the Shannon limit. Typical: 1.1 to 1.2 for LDPC codes",
     )
 
     inputs = {"in": PortType.OPTICAL, "sent": PortType.OPTICAL}

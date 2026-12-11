@@ -69,18 +69,37 @@ class _Grid(Component):
         min=1200.0,
         max=1700.0,
         doc="Channel 0. The rest are stepped from it up in frequency, down in wavelength",
+        group="Channel grid",
     )
     spacing = Param(
-        100.0, unit="GHz", min=1.0, doc="Channel spacing, in frequency because the grid is"
+        100.0,
+        unit="GHz",
+        min=1.0,
+        doc="Channel spacing, in frequency because the grid is",
+        group="Channel grid",
     )
     wavelength_spacing = Param(
         0.0,
         unit="nm",
         min=0.0,
         doc="A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off",
+        group="Channel grid",
     )
-    bandwidth = Param(50.0, unit="GHz", min=0.0, doc="3 dB full width of each channel's passband")
-    order = Param(3.0, unit="", min=1.0, max=10.0, doc="Super-Gaussian order; 3 to 5 is an AWG")
+    bandwidth = Param(
+        50.0,
+        unit="GHz",
+        min=0.0,
+        doc="3 dB full width of each channel's passband",
+        group="Passband",
+    )
+    order = Param(
+        3.0,
+        unit="",
+        min=1.0,
+        max=10.0,
+        doc="Super-Gaussian order; 3 to 5 is an AWG",
+        group="Passband",
+    )
     insertion_loss = Param(
         4.0,
         unit="dB",
@@ -88,7 +107,11 @@ class _Grid(Component):
         doc="Loss per channel. An AWG routes, so this does not grow with the count",
     )
     extinction = Param(
-        40.0, unit="dB", min=0.0, doc="Out-of-band rejection floor; 0 disables the floor"
+        40.0,
+        unit="dB",
+        min=0.0,
+        doc="Out-of-band rejection floor; 0 disables the floor",
+        group="Passband",
     )
 
     def channel_frequencies(self) -> tuple[float, ...]:
@@ -250,12 +273,19 @@ class WavelengthSelectiveSwitch(_Grid):
     inputs = {"in": PortType.OPTICAL, "add": PortType.OPTICAL}
     outputs = {"out": PortType.OPTICAL, "drop": PortType.OPTICAL}
 
-    dropped = Param(1.0, unit="", min=0.0, doc="The channel dropped and re-added, counted from 0")
+    dropped = Param(
+        1.0,
+        unit="",
+        min=0.0,
+        doc="The channel dropped and re-added, counted from 0",
+        group="Add/drop",
+    )
     isolation = Param(
         35.0,
         unit="dB",
         min=0.0,
         doc="How far below its arrival the dropped channel still leaks to `out`",
+        group="Add/drop",
     )
 
     def __init__(self, channels: int = 4, *, label: str | None = None, **params: float) -> None:

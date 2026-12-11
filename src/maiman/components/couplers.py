@@ -127,27 +127,69 @@ class EdgeCoupler(_ChipCoupler):
     display_name = "Edge Coupler"
 
     fibre_mfd = Param(
-        10.4, unit="um", min=0.5, max=100.0, doc="Fibre mode field diameter; SMF-28 at 1550 nm"
+        10.4,
+        unit="um",
+        min=0.5,
+        max=100.0,
+        doc="Fibre mode field diameter; SMF-28 at 1550 nm",
+        group="Modes",
     )
     chip_mfd_x = Param(
-        3.0, unit="um", min=0.1, max=100.0, doc="Chip mode field diameter, in the chip's plane"
+        3.0,
+        unit="um",
+        min=0.1,
+        max=100.0,
+        doc="Chip mode field diameter, in the chip's plane",
+        group="Modes",
     )
     chip_mfd_y = Param(
-        3.0, unit="um", min=0.1, max=100.0, doc="Chip mode field diameter, across the chip"
+        3.0,
+        unit="um",
+        min=0.1,
+        max=100.0,
+        doc="Chip mode field diameter, across the chip",
+        group="Modes",
     )
-    offset_x = Param(0.0, unit="um", min=-50.0, max=50.0, doc="Lateral misalignment, in plane")
-    offset_y = Param(0.0, unit="um", min=-50.0, max=50.0, doc="Lateral misalignment, vertical")
-    tilt = Param(0.0, unit="deg", min=-30.0, max=30.0, doc="Angle of the fibre in the chip's plane")
-    gap = Param(0.0, unit="um", min=0.0, max=1000.0, doc="Fibre-to-facet distance")
+    offset_x = Param(
+        0.0, unit="um", min=-50.0, max=50.0, doc="Lateral misalignment, in plane", group="Alignment"
+    )
+    offset_y = Param(
+        0.0, unit="um", min=-50.0, max=50.0, doc="Lateral misalignment, vertical", group="Alignment"
+    )
+    tilt = Param(
+        0.0,
+        unit="deg",
+        min=-30.0,
+        max=30.0,
+        doc="Angle of the fibre in the chip's plane",
+        group="Alignment",
+    )
+    gap = Param(
+        0.0, unit="um", min=0.0, max=1000.0, doc="Fibre-to-facet distance", group="Alignment"
+    )
     gap_index = Param(
-        1.0, unit="", min=1.0, max=4.0, doc="What fills the gap; 1.45 is index-matched"
+        1.0,
+        unit="",
+        min=1.0,
+        max=4.0,
+        doc="What fills the gap; 1.45 is index-matched",
+        group="Facets",
     )
-    fibre_index = Param(1.4682, unit="", min=1.0, max=4.0, doc="Fibre core index at its facet")
+    fibre_index = Param(
+        1.4682, unit="", min=1.0, max=4.0, doc="Fibre core index at its facet", group="Facets"
+    )
     mode_index = Param(
-        1.45, unit="", min=1.0, max=4.0, doc="Chip mode's index at the facet; low for a taper"
+        1.45,
+        unit="",
+        min=1.0,
+        max=4.0,
+        doc="Chip mode's index at the facet; low for a taper",
+        group="Facets",
     )
     etalon = BoolParam(
-        False, doc="Treat the two facets as a cavity, so the gap ripples with wavelength"
+        False,
+        doc="Treat the two facets as a cavity, so the gap ripples with wavelength",
+        group="Facets",
     )
 
     def coupled_fraction(self, wavelength: float = 1550e-9) -> float:
@@ -240,40 +282,88 @@ class GratingCoupler(_ChipCoupler):
 
     display_name = "Grating Coupler"
 
-    period = Param(611.0, unit="nm", min=100.0, max=2000.0, doc="Grating period")
+    period = Param(611.0, unit="nm", min=100.0, max=2000.0, doc="Grating period", group="Grating")
     effective_index = Param(
-        2.71, unit="", min=1.0, max=4.0, doc="Guided mode's index in the grating region"
+        2.71,
+        unit="",
+        min=1.0,
+        max=4.0,
+        doc="Guided mode's index in the grating region",
+        group="Grating",
     )
     group_index = Param(
-        4.0, unit="", min=1.0, max=6.0, doc="Guided mode's group index; sets the angle tuning"
+        4.0,
+        unit="",
+        min=1.0,
+        max=6.0,
+        doc="Guided mode's group index; sets the angle tuning",
+        group="Grating",
     )
     reference_wavelength = Param(
-        1550.0, unit="nm", min=1200.0, max=1700.0, doc="Wavelength the two indices are quoted at"
+        1550.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Wavelength the two indices are quoted at",
+        group="Grating",
     )
     fibre_angle = Param(10.0, unit="deg", min=-40.0, max=40.0, doc="Fibre's angle from vertical")
     medium_index = Param(
-        1.0, unit="", min=1.0, max=2.0, doc="What the fibre sits in above the chip"
+        1.0, unit="", min=1.0, max=2.0, doc="What the fibre sits in above the chip", group="Grating"
     )
-    peak_loss = Param(3.0, unit="dB", min=0.0, max=30.0, doc="Loss at the centre wavelength")
-    bandwidth_1db = Param(35.0, unit="nm", min=1.0, max=200.0, doc="Full width at 1 dB below peak")
-    back_reflection = Param(20.0, unit="dB", min=0.0, max=80.0, doc="Reflection below the input")
+    peak_loss = Param(
+        3.0, unit="dB", min=0.0, max=30.0, doc="Loss at the centre wavelength", group="Passband"
+    )
+    bandwidth_1db = Param(
+        35.0, unit="nm", min=1.0, max=200.0, doc="Full width at 1 dB below peak", group="Passband"
+    )
+    back_reflection = Param(
+        20.0, unit="dB", min=0.0, max=80.0, doc="Reflection below the input", group="Passband"
+    )
     tm_extinction = Param(
-        25.0, unit="dB", min=0.0, max=80.0, doc="How far below TE a TM input couples"
+        25.0,
+        unit="dB",
+        min=0.0,
+        max=80.0,
+        doc="How far below TE a TM input couples",
+        group="Passband",
     )
     from_stack = BoolParam(
-        False, doc="Compute the passband from the vertical stack instead of the two PDK numbers"
+        False,
+        doc="Compute the passband from the vertical stack instead of the two PDK numbers",
+        group="Stack",
     )
-    silicon_thickness = Param(220.0, unit="nm", min=50.0, max=2000.0, doc="Silicon layer")
-    box_thickness = Param(2.0, unit="um", min=0.0, max=10.0, doc="Buried oxide under it")
-    silicon_index = Param(3.476, unit="", min=1.0, max=4.5, doc="Silicon layer and substrate")
-    box_index = Param(1.444, unit="", min=1.0, max=3.0, doc="Buried oxide")
+    silicon_thickness = Param(
+        220.0, unit="nm", min=50.0, max=2000.0, doc="Silicon layer", group="Stack"
+    )
+    box_thickness = Param(
+        2.0, unit="um", min=0.0, max=10.0, doc="Buried oxide under it", group="Stack"
+    )
+    silicon_index = Param(
+        3.476, unit="", min=1.0, max=4.5, doc="Silicon layer and substrate", group="Stack"
+    )
+    box_index = Param(1.444, unit="", min=1.0, max=3.0, doc="Buried oxide", group="Stack")
     grating_strength = Param(
-        0.14, unit="1/um", min=0.001, max=5.0, doc="Field decay rate along the grating; the etch"
+        0.14,
+        unit="1/um",
+        min=0.001,
+        max=5.0,
+        doc="Field decay rate along the grating; the etch",
+        group="Stack",
     )
-    grating_length = Param(20.0, unit="um", min=1.0, max=500.0, doc="Length of the grating")
-    fibre_mfd = Param(10.4, unit="um", min=0.5, max=100.0, doc="Fibre mode field diameter")
+    grating_length = Param(
+        20.0, unit="um", min=1.0, max=500.0, doc="Length of the grating", group="Stack"
+    )
+    fibre_mfd = Param(
+        10.4, unit="um", min=0.5, max=100.0, doc="Fibre mode field diameter", group="Stack"
+    )
     grating_width = Param(
-        10.4, unit="um", min=0.5, max=100.0, doc="Mode field diameter across the grating"
+        10.4,
+        unit="um",
+        min=0.5,
+        max=100.0,
+        doc="Mode field diameter across the grating",
+        group="Stack",
     )
     grating_strength_end = Param(
         0.0,
@@ -282,6 +372,7 @@ class GratingCoupler(_ChipCoupler):
         max=5.0,
         doc="Strength at the far end: apodization. 0 keeps it uniform",
         applies_when="from_stack",
+        group="Stack",
     )
     fibre_height = Param(
         0.0,
@@ -290,6 +381,7 @@ class GratingCoupler(_ChipCoupler):
         max=1000.0,
         doc="Gap between the fibre's facet and the chip: widens the beam, and rings",
         applies_when="from_stack",
+        group="Stack",
     )
     etch_depth = Param(
         0.0,
@@ -299,15 +391,22 @@ class GratingCoupler(_ChipCoupler):
         doc="How far the teeth are cut into the silicon: solves their own reflection in the gap. "
         "0 keeps the bare stack's",
         applies_when="from_stack",
+        group="Stack",
     )
     finite_teeth = BoolParam(
         False,
         doc="Solve the etched teeth as the finite grating they are, the guided light absorbed "
         "down the waveguide: seconds a wavelength. Needs an etch depth",
         applies_when="from_stack",
+        group="Stack",
     )
     fibre_index = Param(
-        1.444, unit="", min=1.0, max=2.0, doc="The fibre's own index, for its facet's reflection"
+        1.444,
+        unit="",
+        min=1.0,
+        max=2.0,
+        doc="The fibre's own index, for its facet's reflection",
+        group="Stack",
     )
     substrate_extinction = Param(
         0.0,
@@ -316,11 +415,13 @@ class GratingCoupler(_ChipCoupler):
         max=60.0,
         doc="Imaginary index of what is under the oxide: 16 is an aluminium mirror",
         applies_when="from_stack",
+        group="Stack",
     )
     from_teeth = BoolParam(
         False,
         doc="Compute the back reflection from the teeth's second order, not the quoted number",
         applies_when="from_stack",
+        group="Teeth",
     )
     index_contrast = Param(
         0.3,
@@ -329,6 +430,7 @@ class GratingCoupler(_ChipCoupler):
         max=3.0,
         doc="Index step between tooth and groove, as the guided mode sees it",
         applies_when="from_teeth",
+        group="Teeth",
     )
     duty = Param(
         0.55,
@@ -337,6 +439,7 @@ class GratingCoupler(_ChipCoupler):
         max=1.0,
         doc="Fraction of each period that is tooth. Exactly half reflects nothing",
         applies_when="from_teeth",
+        group="Teeth",
     )
 
     def centre_wavelength(self) -> float:
