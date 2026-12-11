@@ -494,9 +494,12 @@ def test_the_dock_is_cleared_before_a_run_writes_to_it() -> None:
     "undefined / undefined" — that one at least was visible.
     """
     text = STUDIO.read_text(encoding="utf-8")
-    assert 'for (const id of ["m-evm", "m-snr", "m-ber", "m-err"' in text
-    # And the headings move with the measurement, so a Q never sits under "SNR".
-    assert 'label("k-evm", "Q")' in text
+    clear = text.split("function clearReadouts()", 1)[1].split(chr(10) + "  }", 1)[0]
+    assert 'for (const id of ["c-fmt", "c-rate", "c-rx"' in clear
+    assert "renderMetricStrip(metricStrip(null))" in clear, "the strip keeps the last run's numbers"
+    # And the headings are the measurement's own, so a Q never sits under "SNR".
+    strip = text.split("function metricStrip(", 1)[1].split(chr(10) + "  }", 1)[0]
+    assert 'add("Q", ' in strip and 'add("SNR", ' in strip
 
 
 def test_the_page_only_reads_dispersion_fields_the_engine_sends() -> None:
@@ -1051,9 +1054,10 @@ def test_the_wavelength_window_can_be_set_by_hand() -> None:
 
 
 def test_the_canvas_pans_with_the_right_button_too() -> None:
-    """Asked for, and it costs only a context menu the canvas has nothing to put
-    in. Suppressed on the canvas alone — the palette, inspector and log are text
-    and copying from them is reasonable.
+    """Asked for, and it costs nothing now that the canvas has a menu of its own:
+    a right-*drag* pans and a right-*click* opens the canvas menu, decided on
+    release. The browser's menu is suppressed on the canvas alone — the palette,
+    inspector and log are text and copying from them is reasonable.
     """
     text = STUDIO.read_text(encoding="utf-8")
     assert "if (event.button === 1 || event.button === 2) {" in text
@@ -1242,10 +1246,12 @@ def test_the_examples_menu_is_in_roadmap_order() -> None:
     text = STUDIO.read_text(encoding="utf-8")
     menu = text[text.index('id="examples-menu"') :]
     menu = menu[: menu.index("</div>\n    </div>")]
-    numbers = re.findall(r'role="menuitem" id="examples?-[a-z0-9-]+">(\d+)\.(\d+) ', menu)
-    order = [(int(a), int(b)) for a, b in numbers]
+    # Two rows may share a roadmap number, told apart by a letter: 4.6a, 4.6b.
+    numbers = re.findall(r'role="menuitem" id="examples?-[a-z0-9-]+">(\d+)\.(\d+)([a-z]?) ', menu)
+    order = [(int(a), int(b), c) for a, b, c in numbers]
     assert len(order) == len(TEMPLATE_FILES) + 1, "a row lost its number, or the flagship its row"
     assert order == sorted(order)
+    assert len(set(order)) == len(order), "two rows share a number with nothing to tell them apart"
     for key, template in embedded()["templates"].items():
         row = re.search(rf'id="example-{key}">([^<]+)<', menu)
         assert row and row.group(1) == template["title"], key
@@ -1321,3 +1327,367 @@ def test_teaching_material_is_saved_and_reopened() -> None:
     assert "annotations: PROJECT.annotations, notes: PROJECT.notes" in text, (
         "undo no longer covers the marks and the lesson"
     )
+
+
+# ---------------------------------------------------------------------------
+# The editor you can trust (docs/ux-plan.md, phase 1)
+
+
+def studio_text() -> str:
+    return STUDIO.read_text(encoding="utf-8")
+
+
+def function_body(name: str) -> str:
+    """One top-level function of the page, from its name to its closing brace.
+
+    The page's functions are indented two spaces inside one closure, so the
+    first line that is exactly two spaces and a brace closes the function. The
+    other tests slice the page the same way.
+    """
+    text = studio_text()
+    assert f"function {name}(" in text, f"the page has no function {name}"
+    rest = text.split(f"function {name}(", 1)[1].split(chr(10) + "  }", 1)[0]
+    return f"function {name}({rest}{chr(10)}  }}"
+
+
+def run_js(names: list[str], expression: str, **globals_: Any) -> Any:
+    """Evaluate the page's own functions under Node, with the globals they read.
+
+    Pure functions only: a rule such as "copy keeps only the wires inside the
+    selection" is checked by running the code that applies it, not a copy of it
+    written here. Skipped where there is no Node, which is not the CI runners.
+    """
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("needs Node to run the page's functions")
+    lines = [f"const {key} = {json.dumps(value)};" for key, value in globals_.items()]
+    lines += [function_body(name) for name in names]
+    lines.append(f"process.stdout.write(JSON.stringify({expression}));")
+    done = subprocess.run(
+        [node, "-e", chr(10).join(lines)], capture_output=True, text=True, check=False
+    )
+    assert done.returncode == 0, done.stderr
+    return json.loads(done.stdout)
+
+
+def test_the_page_asks_before_discarding_unsaved_work() -> None:
+    """Nothing the user does may silently lose work.
+
+    One flag, set from the two places every edit already passes through —
+    ``snapshot()``, which each undoable edit takes, and ``afterEdit()`` — rather
+    than at each of the thirty call sites, where the one that forgets is the
+    one that loses an afternoon. Closing the tab asks while it is set; New,
+    an example and a file ask before replacing the document.
+    """
+    text = studio_text()
+    assert 'window.addEventListener("beforeunload"' in text
+    assert "if (!dirty) return;" in text.split('"beforeunload"', 1)[1][:200]
+    assert "markDirty()" in function_body("afterEdit")
+    assert "markDirty()" in function_body("snapshot")
+    # Edits that take one snapshot for many changes say so themselves.
+    assert "markDirty()" in function_body("bindFields")
+    assert "markDirty()" in function_body("editLesson")
+
+    assert "if (!confirmDiscard()) return;" in function_body("newProject")
+    confirm = function_body("confirmDiscard")
+    assert "if (!dirty) return true;" in confirm and "window.confirm(" in confirm
+    # The examples and the flagship ask too, and a file asks once it is read.
+    assert text.count("if (!confirmDiscard()) return;") >= 5
+
+    # And a save, a load or New is what makes the document clean again.
+    for name in ("loadProject", "newProject"):
+        assert "markClean()" in function_body(name), name
+    assert "markClean()" in function_body("saved")
+    # The marker is in the title bar and the tab both.
+    title = function_body("showTitle")
+    assert "document.title" in title and "#project-name" in title
+
+
+def test_an_unsaved_project_survives_a_reload() -> None:
+    """The document goes to localStorage half a second after the last edit."""
+    text = studio_text()
+    assert 'const AUTOSAVE_KEY = "maiman-autosave";' in text
+    assert "scheduleAutosave()" in function_body("markDirty")
+    schedule = function_body("scheduleAutosave")
+    assert "clearTimeout(autosaveTimer)" in schedule, "the write is not debounced"
+    assert "setTimeout(writeAutosave, AUTOSAVE_DELAY)" in schedule
+    assert "const AUTOSAVE_DELAY = 500;" in text
+
+    write = function_body("writeAutosave")
+    assert "try {" in write, "a private window throws on storage and would take the page down"
+    assert "!document_.nodes.length" in write, "an empty canvas would overwrite real work"
+
+    # Offered on load, reachable later from the menu, gone after a save.
+    assert "offerRecovery();" in text
+    assert 'onMenu("file-recover", recoverAutosave)' in text
+    assert 'setRow("file-recover", { enabled: Boolean(readAutosave()) })' in text
+    assert "dropAutosave()" in function_body("saved")
+
+
+def test_save_writes_in_place_where_the_browser_allows_and_downloads_otherwise() -> None:
+    """Feature-detected, never sniffed; and the download path is still there."""
+    text = studio_text()
+    assert 'typeof window.showSaveFilePicker === "function"' in text
+    assert "window.showOpenFilePicker" in text
+    assert "link.download" in function_body("downloadText")
+    save = function_body("saveProject")
+    assert "writeToHandle(fileHandle, text)" in save
+    assert 'saved("written in place")' in save and 'saved("downloaded")' in save
+    # A fresh document is not the file the last one came from.
+    assert "fileHandle = null;" in function_body("newProject")
+    assert "fileHandle = null;" in function_body("loadProject")
+    # Still nothing posted anywhere.
+    for name in ("saveProject", "saveProjectAs", "openFileDialog"):
+        assert "fetch(" not in function_body(name), name
+
+
+def test_zoom_to_fit_is_reachable_from_the_menu_the_toolbar_and_the_keyboard() -> None:
+    text = studio_text()
+    assert 'id="view-zoom-fit"' in text and 'onMenu("view-zoom-fit"' in text
+    assert 'id="zoom-fit"' in text and '$("#zoom-fit").addEventListener("click"' in text
+    assert '["shift+1", "Zoom to fit' in text and 'code: "Digit1"' in text
+    assert 'svg.addEventListener("dblclick"' in text
+    # Every project now opens framed, not only the ones with a lesson.
+    assert "requestAnimationFrame(fitContent);" in function_body("loadProject")
+    assert "if (notes) requestAnimationFrame(fitContent)" not in text
+
+
+def test_a_copied_subgraph_keeps_only_the_wires_inside_it() -> None:
+    """A wire with one end outside the copy has nowhere to land in the paste."""
+    project = {
+        "nodes": [{"id": i, "type": "Fiber", "params": {"length": 1}} for i in "abcd"],
+        "edges": [
+            {"from": ["a", "out"], "to": ["b", "in"]},
+            {"from": ["b", "out"], "to": ["c", "in"]},
+            {"from": ["c", "out"], "to": ["d", "in"]},
+        ],
+        "annotations": [{"id": "a1", "kind": "note", "x": 0, "y": 0, "w": 9, "h": 9}],
+    }
+    layout = {i: {"x": 10 * n, "y": 5} for n, i in enumerate("abcd")}
+    clip = run_js(
+        ["clipboardFrom"],
+        'clipboardFrom(PROJECT, LAYOUT, ["a", "b", "c"], ["a1"])',
+        PROJECT=project,
+        LAYOUT=layout,
+    )
+    assert clip["maiman-clipboard"] == 1, "a paste elsewhere could not tell it from text"
+    assert [n["id"] for n in clip["nodes"]] == ["a", "b", "c"]
+    assert [(e["from"][0], e["to"][0]) for e in clip["edges"]] == [("a", "b"), ("b", "c")]
+    assert [a["id"] for a in clip["annotations"]] == ["a1"]
+    assert set(clip["layout"]) == {"a", "b", "c"}
+
+    # And Duplicate with wires is the same rule, not a second one.
+    assert "selectionClip()" in function_body("duplicateWithWires")
+    assert "clipboardFrom(PROJECT, LAYOUT" in function_body("selectionClip")
+
+
+def test_paste_assigns_fresh_labels_and_one_undo_step() -> None:
+    clip = {
+        "maiman-clipboard": 1,
+        "nodes": [
+            {"id": "f", "type": "Fiber", "params": {}},
+            {"id": "f2", "type": "Fiber", "params": {}},
+        ],
+        "edges": [{"from": ["f", "out"], "to": ["f2", "in"]}],
+        "annotations": [
+            {
+                "id": "a1",
+                "kind": "note",
+                "x": 0,
+                "y": 0,
+                "w": 9,
+                "h": 9,
+                "text": "see [[f]] and [[elsewhere]]",
+            }
+        ],
+        "layout": {"f": {"x": 0, "y": 0}, "f2": {"x": 140, "y": 0}},
+    }
+    plan = run_js(
+        ["pastePlan", "labelFor"],
+        'pastePlan(CLIP, ["f", "f2", "f3"], ["a1"], 24, 24)',
+        CLIP=clip,
+    )
+    labels = [n["id"] for n in plan["nodes"]]
+    assert len(set(labels)) == 2 and not set(labels) & {"f", "f2", "f3"}, labels
+    rename = plan["rename"]
+    assert plan["edges"] == [{"from": [rename["f"], "out"], "to": [rename["f2"], "in"]}]
+    assert plan["layout"][rename["f2"]] == {"x": 164, "y": 24}
+    assert plan["annotations"][0]["id"] != "a1"
+    assert plan["annotations"][0]["text"] == f"see [[{rename['f']}]] and [[elsewhere]]"
+
+    paste = function_body("pasteClip")
+    assert paste.count("snapshot()") == 1, "a paste must come back in one undo"
+    # The clipboard keys are the browser's own events, so a paste from another
+    # window needs no permission, and inside a text field they are left alone.
+    text = studio_text()
+    for event in ("copy", "cut", "paste"):
+        assert f'document.addEventListener("{event}"' in text
+    assert "if (binding.native) return;" in text
+
+
+def test_the_canvas_has_a_context_menu_and_every_row_runs_something() -> None:
+    """The same rule as the menubar: every row is wired through ``onMenu``.
+
+    ``test_every_menu_row_runs_something`` already scans every
+    ``role="menuitem"`` in the page, which now includes these. This pins that
+    the menu exists, has its four groups, and decides on release.
+    """
+    text = studio_text()
+    menu = text[text.index('id="ctx-menu"') :]
+    menu = menu[: menu.index("<!-- ===== Status bar")]
+    assert {g for g in re.findall(r'data-ctx="(\w+)"', menu)} == {"node", "wire", "ann", "bed"}
+    rows = set(re.findall(r'role="menuitem" id="(ctx-[a-z0-9-]+)"', menu))
+    assert len(rows) >= 15
+    for row in rows:
+        assert f'onMenu("{row}"' in text, f"{row} runs nothing"
+    # Opened on release, not on the press, so a right-drag can still pan.
+    assert "const rightClick = !wasDrag && panning.button === 2;" in text
+    assert "const CTX_SLOP = 3;" in text
+    assert '"shift+F10"' in text and 'event.key === "ContextMenu"' in text
+
+
+def test_the_canvas_is_reachable_from_the_keyboard() -> None:
+    text = studio_text()
+    assert text.startswith('<html lang="en">')
+    graph = text[text.index('<svg id="graph"') :][:400]
+    assert 'tabindex="0"' in graph
+    for keys in ('"arrows"', '"shift+arrows"', '"tab"', '"shift+tab"', '"enter"'):
+        assert f"[{keys}, " in text, f"{keys} is not in SHORTCUTS"
+    # One undo step per burst of arrow presses.
+    nudge = function_body("nudge")
+    assert "if (!nudging) { snapshot(); nudging = true; }" in nudge
+    # A run's end is said aloud as well as drawn.
+    assert "flashHint(`run complete in ${seconds.toFixed(2)} s`)" in text
+    hint = text[text.index('<div id="canvas-hint"') :][:120]
+    assert 'aria-live="polite"' in hint
+
+
+def test_the_side_panels_can_be_hidden_and_the_narrow_note_is_gone() -> None:
+    text = studio_text()
+    assert "narrow-note" not in text, "the note promising overlays is still there"
+    assert '[`${MOD}+B`, "Show or hide the palette"' in text
+    assert '[`${MOD}+shift+B`, "Show or hide the inspector"' in text
+    assert 'onMenu("view-palette"' in text and 'onMenu("view-inspector"' in text
+    assert 'const PANEL_KEY = "maiman-panels";' in text
+    assert '.body[data-palette="closed"]' in text
+    # Below 940 px they open over the canvas instead of being dropped.
+    narrow = text.split("@media (max-width: 940px) {", 1)[1].split(chr(10) + "  }", 1)[0]
+    assert "position: absolute" in narrow and "display: none" not in narrow
+    # And hiding one does not move the view under the hand.
+    assert "fitContent" not in function_body("togglePanel")
+
+
+def test_the_port_legend_is_in_the_status_bar() -> None:
+    text = studio_text()
+    assert "canvas-badge" not in text, "the legend is back on the canvas"
+    bar = text[text.index('<div class="statusbar">') :]
+    assert 'id="sb-legend"' in bar[: bar.index("</div>\n</div>")]
+    assert "PORT_TYPES.map(" in function_body("buildLegend")
+    assert 'onMenu("view-legend", toggleLegend)' in text
+    # Every port type the engine has is in the list the legend is drawn from.
+    types = set()
+    for manifest in embedded()["manifests"].values():
+        types |= set(manifest["ports"]["inputs"].values())
+        types |= set(manifest["ports"]["outputs"].values())
+    listed = set(re.findall(r'"(\w+)"', text.split("const PORT_TYPES = [", 1)[1].split("]", 1)[0]))
+    assert types <= listed, f"no colour for {sorted(types - listed)}"
+    # And each has a token in both grounds.
+    for type_ in listed:
+        assert text.count(f"--{type_}: #") == 3, f"--{type_} is not defined on every ground"
+
+
+def test_the_run_button_counts_the_inputs_the_engine_will_refuse() -> None:
+    """The hollow-port rule, counted where the hand is about to go."""
+    text = studio_text()
+    assert 'id="run-problems"' in text
+    assert "showProblems(graphProblems());" in function_body("drawGraph")
+    problems = run_js(
+        ["graphProblems"],
+        "graphProblems()",
+        PROJECT={
+            "nodes": [
+                {"id": "tx", "type": "CWLaser", "params": {}},
+                {"id": "fib", "type": "Fiber", "params": {}},
+                {"id": "pm", "type": "PowerMeter", "params": {}},
+            ],
+            "edges": [{"from": ["tx", "out"], "to": ["fib", "in"]}],
+        },
+        DATA={"manifests": embedded()["manifests"]},
+    )
+    assert [p["message"] for p in problems] == ["pm.in has no source"]
+    # The engine refuses the same graph, which is what the count promises.
+    project = {
+        "schema_version": 1,
+        "context": embedded()["project"]["context"],
+        "nodes": [
+            {"id": "tx", "type": "CWLaser", "params": {}},
+            {"id": "fib", "type": "Fiber", "params": {}},
+            {"id": "pm", "type": "PowerMeter", "params": {}},
+        ],
+        "edges": [{"from": ["tx", "out"], "to": ["fib", "in"]}],
+    }
+    with pytest.raises(Exception, match=r"pm|in"):
+        run_project(project)
+    # Run is never disabled by it: the engine's refusal is the authority.
+    assert "runBtn.disabled" not in function_body("showProblems")
+
+
+def test_the_metric_strip_shows_only_what_the_graph_measures() -> None:
+    """A WDM link has no constellation analyser, so it has no EVM cell at all."""
+    project = json.loads((PROJECTS / "wdm_osa.maiman").read_text(encoding="utf-8"))
+    results = run_project(project)["results"]
+    kinds = {value["kind"] for ports in results.values() for value in ports.values()}
+    assert "constellation_measurement" not in kinds and "eye_measurement" not in kinds
+
+    osnr = next(
+        value["value"]
+        for node in project["nodes"]
+        if node["type"] == "OSNRMeter"
+        for value in results[node["id"]].values()
+        if value["kind"] == "scalar"
+    )
+    power = [
+        value
+        for node in project["nodes"]
+        if node["type"] == "PowerMeter"
+        for value in results[node["id"]].values()
+        if value["kind"] == "power"
+    ][-1]
+    bare = {"nodes": [{"id": n["id"], "type": n["type"]} for n in project["nodes"]]}
+    measured = {"soft": None, "hard": None, "osnr": osnr, "power": power}
+    after = run_js(["metricStrip"], "metricStrip(MEASURED)", PROJECT=bare, MEASURED=measured)
+    before = run_js(["metricStrip"], "metricStrip(null)", PROJECT=bare)
+    assert [c["label"] for c in after] == ["OSNR", "POWER"]
+    assert [c["label"] for c in before] == ["OSNR", "POWER"], "before a run it names the same"
+    assert all(c["value"] == "—" for c in before)
+    assert after[0]["value"] == f"{osnr:.2f} dB"
+
+    # An on-off-keyed link with a BER analyser shows what it will measure.
+    ook = {"nodes": [{"id": "ber", "type": "BERAnalyzer"}, {"id": "pm", "type": "PowerMeter"}]}
+    labels = [c["label"] for c in run_js(["metricStrip"], "metricStrip(null)", PROJECT=ook)]
+    assert labels == ["Q", "Q dB", "BER", "BIT ERR"], "four is the cap, in priority order"
+
+
+def test_the_sensitivity_readouts_are_cleared_with_the_reference_they_describe() -> None:
+    """The plot said "No sweep in this session" beside a QPSK threshold.
+
+    The summary was written once at load from the bundled curves and never
+    taken down. It now follows the same rule as the plot it sits beside.
+    """
+    text = studio_text()
+    summary = function_body("fillReferenceSummary")
+    assert "if (!SESSION.reference || SESSION.hasRun || SWEEP.points) return;" in summary
+    assert "at 1e-3" in summary
+    assert text.count("at 1e-3</dt>") == 1, "a second writer of the reference summary"
+    clear = function_body("clearReadouts")
+    assert 'if (!SWEEP.points) $("#s-summary").innerHTML = "";' in clear
+    # clearReadouts is what a run, New and every load already call.
+    for name in ("applyRun", "newProject", "loadProject"):
+        assert "clearReadouts();" in function_body(name), name
+    # And in the order that lets it: the sweep is forgotten before the clear.
+    for name in ("newProject", "loadProject"):
+        body = function_body(name)
+        assert body.index("SWEEP.points = null;") < body.index("clearReadouts();"), name

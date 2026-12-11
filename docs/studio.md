@@ -34,6 +34,29 @@ description instead of three kept in agreement by hand.
 - **Remove** a selected block or wire with `Delete`, and take it back with `Ctrl`+`Z`.
 - **Edit parameters** in the inspector. A field that has no effect under the current settings is
   greyed out rather than silently ignored.
+- **Select all** with `Ctrl`+`A`, then **copy, cut and paste** with `Ctrl`+`C`, `Ctrl`+`X` and
+  `Ctrl`+`V`. A copy takes the selected blocks, only the wires between them, and any notes and
+  frames selected with them; a paste gives every block a fresh label. It works between tabs and
+  windows of the studio, through the system clipboard. `Ctrl`+`D` duplicates one block without its
+  wires; `Ctrl`+`Shift`+`D` duplicates a selection *with* the wires inside it.
+- **Right-click** a block, a wire, a note or the empty canvas for what applies to it: run, copy,
+  disconnect every wire, sweep one of its parameters, show a photonic block's S-matrix spectrum,
+  open its documentation, paste here, add a block here. `Shift`+`F10` or the menu key opens it for
+  whatever is selected. A right-*drag* still pans.
+- **From the keyboard**: click the canvas (or Tab to it), then the arrows nudge the selection one
+  unit and `Shift`+arrows ten; Tab walks the blocks in reading order; Enter jumps to the first
+  parameter. `Shift`+`1`, the toolbar's fit button or a double-click on the empty canvas frames
+  everything.
+- **Fold the side panels** with `Ctrl`+`B` (palette) and `Ctrl`+`Shift`+`B` (inspector), or the
+  chevron in each panel's corner. Below 940 px they start folded and open over the canvas.
+
+**Run** carries a small count of the inputs the engine will refuse — every hollow port — with each
+one named in its tooltip. Run still runs: the engine's answer is the one that counts.
+
+The strip of numbers beside the results tabs is built from what the link measures: EVM and SNR for
+a coherent link with a constellation analyser, Q and BER for a direct-detection one with a BER
+analyser, OSNR and received power where there are meters. Before a run it shows the same headings
+with dashes, so you can see what the link will report.
 
 A connection is refused *while it is being dragged*, not when Run is pressed, and the refusal says
 why: `binary cannot drive optical`, `fib.in already has a source`, `a block cannot feed itself`.
@@ -118,6 +141,17 @@ leaves a gap rather than drawing the spike.
 with the block positions folded in. **File → Open** reads one back. Both go through the browser:
 the file is chosen in your operating system's own picker and read locally, and nothing is posted.
 A file that is not a project says so and leaves the canvas alone.
+
+In Chrome, Edge and the desktop app, **Save as** asks where to put the file and every **Save**
+after it writes to that same file; a project you opened is saved back to the file it came from. In
+other browsers Save downloads the file, as it always has. The log says which happened:
+`saved coherent_16qam.maiman (written in place)` or `(downloaded)`.
+
+**Your work is not lost to a closed tab.** A `●` before the project name, in the title bar and the
+browser tab, means it has changes that are not saved; closing the tab then asks first, and so do
+New, an example and Open. Half a second after every edit the project is also kept in the
+browser's storage, so after a crash or an accidental reload the canvas offers it back — *Recover*
+or *Discard* — and **File → Recover autosaved project** reopens it later. Saving clears it.
 
 The Examples menu opens complete projects, one submenu per phase of
 [the examples roadmap](EXAMPLES_ROADMAP.md): first light, direct-detection links, amplified and
