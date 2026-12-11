@@ -156,13 +156,14 @@ see `feedback_passes`.
 - `sole_input` — The only input port, for chaining. Raises if there is not exactly one.
 - `sole_output` — The only signal-carrying output port, for chaining.
 - `structural_config` — Constructor arguments that are not parameters.
+- `summary` — The first sentence of the class docstring, on one line.
 - `type_name` — The name this component is stored under in project files.
 - `validate` — Refuse a combination of this component's own parameters.
 
 ### `maiman.Param`
 
 ```python
-class Param(default: float, *, unit: str = , min: float | None = None, max: float | None = None, choices: Sequence[float] | None = None, doc: str = , applies_when: str | None = None) -> None
+class Param(default: float, *, unit: str = , min: float | None = None, max: float | None = None, choices: Sequence[float] | None = None, doc: str = , applies_when: str | None = None, group: str = ) -> None
 ```
 
 A component parameter, declared once, with its unit and valid values.
@@ -194,12 +195,19 @@ the parameter is three files away from the code that draws the box, and a
 table of these maintained beside the editor is a table that goes stale the
 first time a flag is renamed.
 
+`group` files the parameter under a heading in an editor: `"Dispersion"`,
+`"Nonlinear"`. A component with a long list declares them so that the
+handful of numbers changed every day are not buried among the ones set once.
+Ungrouped parameters come first. The group `"Advanced"` is the one an
+editor may fold away. Like `applies_when`, it changes nothing about what
+the parameter does.
+
 - `to_dict` — The JSON-serialisable description used to generate GUI manifests.
 
 ### `maiman.BoolParam`
 
 ```python
-class BoolParam(default: bool, *, doc: str = , applies_when: str | None = None) -> None
+class BoolParam(default: bool, *, doc: str = , applies_when: str | None = None, group: str = ) -> None
 ```
 
 A component parameter that is a flag rather than a quantity.

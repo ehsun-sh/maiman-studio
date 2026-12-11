@@ -804,6 +804,108 @@ verdict, and DESIGN.md
 
   .insp-empty { padding: 40px 20px; text-align: center; color: var(--ink-4); font-size: 12px; }
 
+  /* ---- Inspector, phase 2 ----------------------------------------------
+     Group headers use the side-title type the panel already has, with 4 px
+     above and nothing else, so a grouped list is no taller than it was. */
+  .insp-group { border-bottom: 1px solid var(--rule-soft); }
+  .insp-group-head { margin: 0; }
+  .insp-group-head button {
+    appearance: none; display: flex; align-items: center; gap: 5px; width: 100%;
+    padding: 4px 12px 3px; margin: 0; background: none; border: 0; cursor: pointer;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+  }
+  .insp-group-head button:hover { color: var(--ink-2); }
+  .insp-group-head svg { transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1); flex: none; }
+  .insp-group[data-closed="true"] .insp-group-head svg { transform: rotate(-90deg); }
+  .insp-group[data-closed="true"] .insp-group-body { display: none; }
+  .insp-group .field:last-child { border-bottom: 0; }
+  .group-changed { color: var(--optical); text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .insp-group:not([data-closed="true"]) .group-changed { display: none; }
+  .insp-changed { color: var(--optical); }
+  .insp-changed:empty { display: none; }
+  .insp-docs { margin-left: auto; color: var(--ink-3); text-decoration: none; }
+  .insp-docs:hover { color: var(--accent); text-decoration: underline; }
+  /* Changed from the default: a dot before the name, in the optical hue that
+     the rest of the page uses for "this is live". */
+  .field.changed label::before {
+    content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--optical); margin: 0 5px 0 0; vertical-align: 2px;
+  }
+  .field-btn {
+    appearance: none; flex: none; width: 16px; height: 18px; padding: 0; margin: 0 -4px 0 0;
+    background: none; border: 0; border-radius: 3px; cursor: pointer;
+    color: var(--ink-4); font-size: 12px; line-height: 18px; text-align: center;
+  }
+  .field-btn:hover { color: var(--ink); background: var(--raised); }
+  .field-btn:focus-visible { outline: 1px solid var(--accent); }
+  .field-reset.idle { visibility: hidden; }
+  /* The sweep button is there for every number but only shows when the row is
+     pointed at or has the focus; opacity rather than display, so it stays in
+     the accessibility tree and the row does not reflow. */
+  .field-sweep { opacity: 0; }
+  .field:hover .field-sweep, .field:focus-within .field-sweep, .field-sweep:focus { opacity: 1; }
+  .field.clamped .field-input { border-color: var(--warn); }
+  .unit .bound { color: var(--ink-4); margin-left: 3px; }
+  .field-input input::placeholder { color: var(--ink-4); font-style: italic; }
+  .insp-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .insp-buttons .sweep-go { margin: 0; }
+  .insp-align {
+    font: inherit; font-size: 11px; padding: 3px 7px; border-radius: 3px; cursor: pointer;
+    color: var(--ink-2); background: var(--panel-2); border: 1px solid var(--rule);
+  }
+  .insp-align:hover:not(:disabled) { color: var(--ink); border-color: var(--accent-dim); }
+  .insp-align:disabled { opacity: 0.5; cursor: default; }
+  /* "auto" beside Run, while each edit starts a run by itself. */
+  .run-auto {
+    font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85;
+    padding: 0 3px; border: 1px solid currentColor; border-radius: 3px; line-height: 12px;
+  }
+
+  /* ---- Palette tooltip ---------------------------------------------------- */
+  .palette-tip {
+    position: fixed; z-index: 60; width: 250px; padding: 8px 10px;
+    background: var(--overlay); border: 1px solid var(--rule); border-radius: 5px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16); pointer-events: none;
+    font-size: 11.5px; color: var(--ink-2);
+  }
+  .palette-tip p { margin: 0; }
+  .palette-tip .tip-name { font-weight: 600; color: var(--ink); }
+  .palette-tip .tip-cat { font-size: 10.5px; color: var(--ink-4); margin-top: 1px; }
+  .palette-tip .tip-doc { margin-top: 5px; line-height: 1.4; }
+  .palette-tip .tip-ports { margin-top: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+  .palette-tip .tip-port { white-space: nowrap; }
+  .palette-tip .tip-port i {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 3px;
+    vertical-align: 0;
+  }
+  .palette-tip .tip-dir, .palette-tip .tip-sep { color: var(--ink-4); }
+
+  /* ---- Sweep, phase 2: the form across the top of its pane ---------------- */
+  .sweep-form.sweep-bar {
+    flex: none; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 5px 12px;
+    margin: 0; padding: 6px 12px; background: var(--panel-2);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .sweep-form.sweep-bar label { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-3); }
+  .sweep-form.sweep-bar select { width: 150px; }
+  .sweep-form.sweep-bar input { width: 64px; }
+  .sweep-form.sweep-bar .sweep-go { margin: 0 0 0 auto; }
+  .sweep-table {
+    flex: none; max-height: 84px; overflow: auto; border-top: 1px solid var(--rule-soft);
+  }
+  .sweep-table table {
+    width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sweep-table th, .sweep-table td {
+    padding: 2px 12px; text-align: right; color: var(--ink-2);
+    border-bottom: 1px solid var(--rule-soft); white-space: nowrap;
+  }
+  .sweep-table th {
+    position: sticky; top: 0; background: var(--panel-2); color: var(--ink-4); font-weight: 600;
+  }
+  .plot-side .sweep-copy { margin-top: 10px; width: 100%; }
+
   /* ---- Results dock --------------------------------------------------- */
   .dock {
     grid-column: 1 / -1;
@@ -1331,9 +1433,10 @@ verdict, and DESIGN.md
     <div class="menu-wrap">
       <button class="menu-item" id="sim-btn" aria-haspopup="true"
               aria-expanded="false">Simulate</button>
-      <div class="menu-pop" id="sim-menu" role="menu" hidden>
+      <div class="menu-pop" id="sim-menu" role="menu" data-ticks hidden>
         <button role="menuitem" id="sim-run">Run<span class="menu-key">ctrl+enter</span></button>
         <button role="menuitem" id="sim-stop">Stop<span class="menu-key">esc</span></button>
+        <button role="menuitem" id="sim-autorun"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Run after each edit</button>
         <hr class="menu-sep">
         <button role="menuitem" id="sim-sweep">Parameter sweep…</button>
       </div>
@@ -1404,6 +1507,7 @@ verdict, and DESIGN.md
         <path d="M2.5 1.6v8.8L10 6z"/>
       </svg>
       Run
+      <span class="run-auto" id="run-auto" hidden>auto</span>
       <span class="run-badge num" id="run-problems" hidden></span>
     </button>
     <button class="tb" id="stop-btn" disabled>
@@ -1571,6 +1675,7 @@ verdict, and DESIGN.md
         </div>
       </div>
       <div class="palette-scroll" id="palette-list"></div>
+      <div class="palette-tip" id="palette-tip" role="tooltip" hidden></div>
     </div>
 
     <!-- Canvas -->
@@ -1781,28 +1886,31 @@ verdict, and DESIGN.md
           </div>
         </div>
         <div class="pane" data-pane="sens">
-          <div class="plot-wrap"><canvas id="sens-canvas"></canvas></div>
-          <div class="plot-side">
-            <!-- The sweep is set up where its result appears. A modal would
-                 cover the curve you are trying to compare against. -->
-            <p class="side-title">Sweep</p>
-            <div class="sweep-form">
-              <label class="sweep-row"><span>Block</span>
-                <select id="sw-node"></select></label>
-              <label class="sweep-row"><span>Parameter</span>
-                <select id="sw-param"></select></label>
-              <div class="sweep-grid">
-                <label><span>From</span><input id="sw-from" type="text" value="-30"></label>
-                <label><span>To</span><input id="sw-to" type="text" value="0"></label>
-                <label><span>Steps</span><input id="sw-steps" type="text" value="13"></label>
-                <label><span>Repeats</span><input id="sw-runs" type="text" value="1"></label>
-              </div>
+          <div class="plot-col">
+            <!-- The sweep is set up where its result appears, in one row across
+                 the top of the pane: a modal would cover the curve you are
+                 comparing against, and the side panel was too narrow to hold the
+                 form without pushing the summary out of sight. -->
+            <div class="sweep-form sweep-bar">
+              <label><span>Block</span><select id="sw-node"></select></label>
+              <label><span>Parameter</span><select id="sw-param"></select></label>
+              <label><span>From</span><input id="sw-from" type="text" value="-30"></label>
+              <label><span>To</span><input id="sw-to" type="text" value="0"></label>
+              <label><span>Steps</span><input id="sw-steps" type="text" value="13"></label>
+              <label><span>Repeats</span><input id="sw-runs" type="text" value="1"></label>
               <button class="sweep-go" id="sw-run" type="button">Run sweep</button>
             </div>
+            <div class="plot-wrap"><canvas id="sens-canvas"></canvas></div>
+            <div class="sweep-table" id="sw-table-wrap" hidden>
+              <table id="sw-table"></table>
+            </div>
+          </div>
+          <div class="plot-side">
             <p class="side-title">Plot</p>
             <label class="sweep-row"><span>Y axis</span>
               <select id="sw-metric"></select></label>
             <dl style="margin:0" id="s-summary"></dl>
+            <button class="sweep-go sweep-copy" id="sw-copy" type="button" hidden>Copy as CSV</button>
           </div>
         </div>
         <div class="pane" data-pane="smx">
@@ -1918,58 +2026,64 @@ verdict, and DESIGN.md
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Avalanche photodiode: internal gain, bought with excess noise",
    "parameters": {
     "responsivity": {
      "type": "float",
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "dark_current": {
      "type": "float",
      "default": 0.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Dark current [A]"
+     "doc": "Dark current [A]. Typical: 1 to 10 nA for an InGaAs PIN"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
-     "applies_when": "thermal_noise"
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "temperature": {
      "type": "float",
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
-     "applies_when": "thermal_noise"
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "shot_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add shot noise"
+     "doc": "Add shot noise",
+     "group": "Noise"
     },
     "thermal_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add thermal (Johnson) noise"
+     "doc": "Add thermal (Johnson) noise",
+     "group": "Noise"
     },
     "ase_beat_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add signal-ASE and ASE-ASE beat noise"
+     "doc": "Add signal-ASE and ASE-ASE beat noise",
+     "group": "Noise"
     },
     "gain": {
      "type": "float",
      "default": 10.0,
      "unit": "",
      "min": 1.0,
-     "doc": "Avalanche multiplication factor M"
+     "doc": "Avalanche multiplication factor M. Typical: 10 for InGaAs, up to 100 for silicon"
     },
     "ionization_ratio": {
      "type": "float",
@@ -1977,7 +2091,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Ionisation coefficient ratio k; lower is quieter"
+     "doc": "Ionisation coefficient ratio k; lower is quieter. Typical: 0.4 to 0.5 for InP multiplication, 0.2 for InAlAs, 0.02 for silicon"
     }
    },
    "structural": {},
@@ -1997,6 +2111,7 @@ verdict, and DESIGN.md
    "category": "Amplifiers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "``spans`` identical spans of fibre, each followed by an amplifier that makes up its loss",
    "parameters": {
     "spans": {
      "type": "float",
@@ -2004,7 +2119,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 1000.0,
-     "doc": "Number of span-and-repeater pairs"
+     "doc": "Number of span-and-repeater pairs. Typical: 5 to 30 on land, over 100 undersea"
     },
     "span_length": {
      "type": "float",
@@ -2012,7 +2127,7 @@ verdict, and DESIGN.md
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Fibre between repeaters"
+     "doc": "Fibre between repeaters. Typical: 80 km on land, 50 to 70 km undersea"
     },
     "attenuation": {
      "type": "float",
@@ -2020,26 +2135,26 @@ verdict, and DESIGN.md
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Fibre loss"
+     "doc": "Fibre loss. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.16 for pure-silica core"
     },
     "noise_figure": {
      "type": "float",
      "default": 5.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Each repeater's noise figure"
+     "doc": "Each repeater's noise figure. Typical: 4.5 to 6 dB for an EDFA"
     },
     "tilt": {
      "type": "float",
      "default": 0.05,
      "unit": "dB/THz",
-     "doc": "Each repeater's gain slope: how much more gain one terahertz lower down"
+     "doc": "Each repeater's gain slope: how much more gain one terahertz lower down. Typical: 0 for a flattened line"
     },
     "centre": {
      "type": "float",
      "default": 1550.0,
      "unit": "nm",
-     "doc": "Where the gain is exactly the span loss"
+     "doc": "Where the gain is exactly the span loss. Typical: 1550 nm, mid C-band"
     },
     "flatten": {
      "type": "bool",
@@ -2051,7 +2166,7 @@ verdict, and DESIGN.md
      "default": 1.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Loss of each flattening filter, made up by its amplifier",
+     "doc": "Loss of each flattening filter, made up by its amplifier. Typical: 1 to 3 dB",
      "applies_when": "flatten"
     }
    },
@@ -2072,6 +2187,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal fixed optical attenuator",
    "parameters": {
     "attenuation": {
      "type": "float",
@@ -2098,6 +2214,7 @@ verdict, and DESIGN.md
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Bob's single-photon detectors, and the key the counts are worth",
    "parameters": {
     "efficiency": {
      "type": "float",
@@ -2105,7 +2222,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Detector efficiency"
+     "doc": "Detector efficiency. Typical: 0.1 to 0.25 for an InGaAs SPAD, above 0.8 for a superconducting nanowire"
     },
     "dark_count": {
      "type": "float",
@@ -2113,7 +2230,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 0.1,
-     "doc": "Probability of a click with no photon, per gate"
+     "doc": "Probability of a click with no photon, per gate. Typical: 1e-6 to 1e-5 for a gated InGaAs SPAD"
     },
     "misalignment": {
      "type": "float",
@@ -2121,7 +2238,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 0.5,
-     "doc": "Share of photons the optics send to the wrong detector"
+     "doc": "Share of photons the optics send to the wrong detector. Typical: 0.01 to 0.03 in fibre"
     },
     "correction": {
      "type": "float",
@@ -2129,7 +2246,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 3.0,
-     "doc": "Error correction over the Shannon limit"
+     "doc": "Error correction over the Shannon limit. Typical: 1.1 to 1.2 for LDPC codes"
     }
    },
    "structural": {},
@@ -2150,6 +2267,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Decision circuit: samples the eye, decides bits, and counts the errors",
    "parameters": {
     "ignore_edges": {
      "type": "float",
@@ -2189,6 +2307,7 @@ verdict, and DESIGN.md
    "category": "Fiber",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A fibre seen from its launch end: what comes back, against time",
    "parameters": {
     "length": {
      "type": "float",
@@ -2196,7 +2315,7 @@ verdict, and DESIGN.md
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Length of glass the light can reach"
+     "doc": "Length of glass the light can reach. Typical: 1 to 100 km for an OTDR trace"
     },
     "attenuation": {
      "type": "float",
@@ -2204,7 +2323,7 @@ verdict, and DESIGN.md
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Total loss, one way"
+     "doc": "Total loss, one way. Typical: 0.2 dB/km at 1550 nm, 0.35 at 1310 nm"
     },
     "scattering": {
      "type": "float",
@@ -2212,7 +2331,8 @@ verdict, and DESIGN.md
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "The part of the loss that is Rayleigh scattering"
+     "doc": "The part of the loss that is Rayleigh scattering. Typical: 0.17 dB/km at 1550 nm, 0.31 at 1310 nm",
+     "group": "Scattering"
     },
     "capture": {
      "type": "float",
@@ -2220,7 +2340,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Fraction of the scattered light the core guides back: (NA / n)^2 / 4.55"
+     "doc": "Fraction of the scattered light the core guides back: (NA / n)^2 / 4.55",
+     "group": "Scattering"
     },
     "group_index": {
      "type": "float",
@@ -2228,7 +2349,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Sets how far a microsecond is"
+     "doc": "Sets how far a microsecond is. Typical: 1.468 for SSMF at 1550 nm, about 102 m per microsecond of round trip"
     },
     "splice_at": {
      "type": "float",
@@ -2236,7 +2357,8 @@ verdict, and DESIGN.md
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Where a splice sits; 0 for none"
+     "doc": "Where a splice sits; 0 for none",
+     "group": "Events"
     },
     "splice_loss": {
      "type": "float",
@@ -2244,14 +2366,16 @@ verdict, and DESIGN.md
      "unit": "dB",
      "min": 0.0,
      "max": 20.0,
-     "doc": "Loss of the splice, one way"
+     "doc": "Loss of the splice, one way. Typical: 0.02 to 0.1 dB for a fusion splice",
+     "group": "Events"
     },
     "end_reflectance": {
      "type": "float",
      "default": -14.7,
      "unit": "dB",
      "max": 0.0,
-     "doc": "Fresnel reflection where the glass ends: -14.7 dB is a clean cleave in air"
+     "doc": "Fresnel reflection where the glass ends: -14.7 dB is a clean cleave in air",
+     "group": "Events"
     },
     "break_at": {
      "type": "float",
@@ -2259,14 +2383,16 @@ verdict, and DESIGN.md
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Where the fibre is broken; 0 if it is whole"
+     "doc": "Where the fibre is broken; 0 if it is whole",
+     "group": "Events"
     },
     "break_reflectance": {
      "type": "float",
      "default": -30.0,
      "unit": "dB",
      "max": 0.0,
-     "doc": "What a broken face reflects, if `break_at` is set: rougher than a cleave"
+     "doc": "What a broken face reflects, if `break_at` is set: rougher than a cleave. Typical: -20 to -50 dB",
+     "group": "Events"
     }
    },
    "structural": {},
@@ -2287,6 +2413,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Separates two polarization tributaries that the channel has mixed",
    "parameters": {
     "taps": {
      "type": "float",
@@ -2344,12 +2471,13 @@ verdict, and DESIGN.md
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Continuous-wave laser, with the two noises a real one has",
    "parameters": {
     "power": {
      "type": "float",
      "default": 0.0,
      "unit": "dBm",
-     "doc": "Average output power"
+     "doc": "Average output power. Typical: 0 to 10 dBm for a DFB, up to 16 for a tunable ITLA"
     },
     "wavelength": {
      "type": "float",
@@ -2357,7 +2485,7 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Vacuum wavelength"
+     "doc": "Vacuum wavelength. Typical: 1550 nm (C-band), 1310 nm (O-band)"
     },
     "linewidth": {
      "type": "float",
@@ -2389,6 +2517,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Blind carrier phase recovery, by phase search",
    "parameters": {
     "test_phases": {
      "type": "float",
@@ -2423,6 +2552,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Three ports, one direction: 1 to 2, 2 to 3, 3 to 1",
    "parameters": {
     "insertion_loss": {
      "type": "float",
@@ -2470,6 +2600,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Find the received band and bring it to baseband, before anything else runs",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -2491,20 +2622,21 @@ verdict, and DESIGN.md
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "90-degree hybrid and two balanced photodiode pairs",
    "parameters": {
     "responsivity": {
      "type": "float",
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
      "applies_when": "thermal_noise"
     },
     "temperature": {
@@ -2512,7 +2644,7 @@ verdict, and DESIGN.md
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
      "applies_when": "thermal_noise"
     },
     "shot_noise": {
@@ -2550,6 +2682,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal optical combiner / WDM multiplexer",
    "parameters": {
     "insertion_loss": {
      "type": "float",
@@ -2579,6 +2712,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Vector signal analyser: EVM, SNR, and counted symbol and bit errors",
    "parameters": {
     "ignore_edges": {
      "type": "float",
@@ -2611,6 +2745,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Bins a received symbol sequence into a constellation diagram",
    "parameters": {
     "bins": {
      "type": "float",
@@ -2644,6 +2779,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A directional coupler drawn by its length, not by its split ratio",
    "parameters": {
     "length": {
      "type": "float",
@@ -2686,6 +2822,7 @@ verdict, and DESIGN.md
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Constant voltage source",
    "parameters": {
     "voltage": {
      "type": "float",
@@ -2709,6 +2846,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Delays the field by a fixed time, carrier phase included",
    "parameters": {
     "delay": {
      "type": "float",
@@ -2735,6 +2873,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "One fibre in, one channel out of each port",
    "parameters": {
     "first_wavelength": {
      "type": "float",
@@ -2742,28 +2881,32 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength"
+     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength",
+     "group": "Channel grid"
     },
     "spacing": {
      "type": "float",
      "default": 100.0,
      "unit": "GHz",
      "min": 1.0,
-     "doc": "Channel spacing, in frequency because the grid is"
+     "doc": "Channel spacing, in frequency because the grid is",
+     "group": "Channel grid"
     },
     "wavelength_spacing": {
      "type": "float",
      "default": 0.0,
      "unit": "nm",
      "min": 0.0,
-     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off"
+     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off",
+     "group": "Channel grid"
     },
     "bandwidth": {
      "type": "float",
      "default": 50.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "3 dB full width of each channel's passband"
+     "doc": "3 dB full width of each channel's passband",
+     "group": "Passband"
     },
     "order": {
      "type": "float",
@@ -2771,7 +2914,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Super-Gaussian order; 3 to 5 is an AWG"
+     "doc": "Super-Gaussian order; 3 to 5 is an AWG",
+     "group": "Passband"
     },
     "insertion_loss": {
      "type": "float",
@@ -2785,7 +2929,8 @@ verdict, and DESIGN.md
      "default": 40.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Out-of-band rejection floor; 0 disables the floor"
+     "doc": "Out-of-band rejection floor; 0 disables the floor",
+     "group": "Passband"
     }
    },
    "structural": {
@@ -2810,6 +2955,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Undoes :class:`QAMMapper`'s differential quadrant encoding",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -2828,6 +2974,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Two waveguides run close enough to trade power",
    "parameters": {
     "coupling": {
      "type": "float",
@@ -2865,20 +3012,21 @@ verdict, and DESIGN.md
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Drive current in, chirped light out",
    "parameters": {
     "bias_current": {
      "type": "float",
      "default": 35.0,
      "unit": "mA",
      "min": 0.0,
-     "doc": "Current with no drive applied"
+     "doc": "Current with no drive applied. Typical: 30 to 60 mA, well above threshold"
     },
     "transconductance": {
      "type": "float",
      "default": 25.0,
      "unit": "mA/V",
      "min": 0.0,
-     "doc": "Drive current per volt of input waveform"
+     "doc": "Drive current per volt of input waveform. Typical: 20 mA/V, a 50 ohm load"
     },
     "wavelength": {
      "type": "float",
@@ -2886,7 +3034,7 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Emission wavelength"
+     "doc": "Emission wavelength. Typical: 1310 nm (O-band), or 1550 nm"
     },
     "linewidth_enhancement": {
      "type": "float",
@@ -2894,7 +3042,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 10.0,
-     "doc": "alpha: how far the index moves with the gain"
+     "doc": "alpha: how far the index moves with the gain. Typical: 3 to 6 for a DFB",
+     "group": "Rate equations"
     },
     "confinement": {
      "type": "float",
@@ -2902,7 +3051,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.01,
      "max": 1.0,
-     "doc": "Mode overlap with the active region"
+     "doc": "Mode overlap with the active region. Typical: 0.1 to 0.4 for a quantum-well laser",
+     "group": "Rate equations"
     },
     "gain_slope": {
      "type": "float",
@@ -2910,7 +3060,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1e-14,
      "max": 1e-10,
-     "doc": "g0 = v_g dg/dN [m^3/s]"
+     "doc": "g0 = v_g dg/dN [m^3/s]",
+     "group": "Rate equations"
     },
     "transparency_density": {
      "type": "float",
@@ -2918,7 +3069,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1e+22,
      "max": 1e+26,
-     "doc": "N_t [1/m^3]: where absorption stops"
+     "doc": "N_t [1/m^3]: where absorption stops",
+     "group": "Rate equations"
     },
     "carrier_lifetime": {
      "type": "float",
@@ -2926,7 +3078,8 @@ verdict, and DESIGN.md
      "unit": "ns",
      "min": 0.01,
      "max": 100.0,
-     "doc": "tau_n"
+     "doc": "tau_n. Typical: 1 to 3 ns",
+     "group": "Rate equations"
     },
     "photon_lifetime": {
      "type": "float",
@@ -2934,7 +3087,8 @@ verdict, and DESIGN.md
      "unit": "ps",
      "min": 0.1,
      "max": 100.0,
-     "doc": "tau_p: the cavity's loss"
+     "doc": "tau_p: the cavity's loss. Typical: 1 to 3 ps",
+     "group": "Rate equations"
     },
     "gain_compression": {
      "type": "float",
@@ -2942,7 +3096,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 1e-20,
-     "doc": "epsilon [m^3]: damps the ringing"
+     "doc": "epsilon [m^3]: damps the ringing",
+     "group": "Rate equations"
     },
     "spontaneous_coupling": {
      "type": "float",
@@ -2950,7 +3105,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 0.01,
-     "doc": "beta: spontaneous emission into the mode"
+     "doc": "beta: spontaneous emission into the mode. Typical: 1e-5 to 1e-4",
+     "group": "Rate equations"
     },
     "active_volume": {
      "type": "float",
@@ -2958,7 +3114,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1e-19,
      "max": 1e-14,
-     "doc": "V [m^3]"
+     "doc": "V [m^3]",
+     "group": "Rate equations"
     },
     "output_coupling": {
      "type": "float",
@@ -2966,7 +3123,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.001,
      "max": 1.0,
-     "doc": "Photons out of the facet that reach the fibre"
+     "doc": "Photons out of the facet that reach the fibre. Typical: 0.2 to 0.5",
+     "group": "Rate equations"
     },
     "substeps": {
      "type": "float",
@@ -2974,12 +3132,14 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 1024.0,
-     "doc": "Integration steps per sample; the ringing needs them"
+     "doc": "Integration steps per sample; the ringing needs them. Typical: 16; raise it if doubling it changes the output",
+     "group": "Rate equations"
     },
     "thermal": {
      "type": "bool",
      "default": false,
-     "doc": "Let the junction warm and the line drift with it"
+     "doc": "Let the junction warm and the line drift with it",
+     "group": "Thermal"
     },
     "thermal_resistance": {
      "type": "float",
@@ -2987,8 +3147,9 @@ verdict, and DESIGN.md
      "unit": "K/W",
      "min": 0.0,
      "max": 1000.0,
-     "doc": "Junction to case",
-     "applies_when": "thermal"
+     "doc": "Junction to case. Typical: 30 to 100 K/W for a DFB chip on a submount",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "thermal_time_constant": {
      "type": "float",
@@ -2996,8 +3157,9 @@ verdict, and DESIGN.md
      "unit": "us",
      "min": 0.001,
      "max": 10000.0,
-     "doc": "How fast the junction follows",
-     "applies_when": "thermal"
+     "doc": "How fast the junction follows. Typical: 0.1 to 10 us",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "wavelength_drift": {
      "type": "float",
@@ -3005,8 +3167,9 @@ verdict, and DESIGN.md
      "unit": "nm/K",
      "min": 0.0,
      "max": 1.0,
-     "doc": "How far the line moves per kelvin: a DFB's grating",
-     "applies_when": "thermal"
+     "doc": "How far the line moves per kelvin: a DFB's grating. Typical: 0.08 to 0.1 nm/K for a DFB, 0.3 to 0.5 for a Fabry-Perot",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "junction_voltage": {
      "type": "float",
@@ -3014,8 +3177,9 @@ verdict, and DESIGN.md
      "unit": "V",
      "min": 0.0,
      "max": 5.0,
-     "doc": "The diode's forward drop",
-     "applies_when": "thermal"
+     "doc": "The diode's forward drop. Typical: 0.8 to 1.0 V for InP lasers",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "series_resistance": {
      "type": "float",
@@ -3023,8 +3187,9 @@ verdict, and DESIGN.md
      "unit": "ohm",
      "min": 0.0,
      "max": 100.0,
-     "doc": "In series with the junction",
-     "applies_when": "thermal"
+     "doc": "In series with the junction. Typical: 3 to 10 ohm",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "package_resistance": {
      "type": "float",
@@ -3033,7 +3198,8 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 1000.0,
      "doc": "Case to heatsink, behind the junction's own stage; 0 leaves the case fixed",
-     "applies_when": "thermal"
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "package_time_constant": {
      "type": "float",
@@ -3041,8 +3207,9 @@ verdict, and DESIGN.md
      "unit": "us",
      "min": 0.001,
      "max": 1000000.0,
-     "doc": "How fast the package follows",
-     "applies_when": "thermal"
+     "doc": "How fast the package follows. Typical: 100 us to a few ms",
+     "applies_when": "thermal",
+     "group": "Thermal"
     },
     "noise": {
      "type": "bool",
@@ -3067,6 +3234,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Removes accumulated chromatic dispersion from the received baseband",
    "parameters": {
     "accumulated_dispersion": {
      "type": "float",
@@ -3120,20 +3288,21 @@ verdict, and DESIGN.md
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Polarization-diverse coherent receiver: four photocurrents, not two",
    "parameters": {
     "responsivity": {
      "type": "float",
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
      "applies_when": "thermal_noise"
     },
     "temperature": {
@@ -3141,7 +3310,7 @@ verdict, and DESIGN.md
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
      "applies_when": "thermal_noise"
     },
     "shot_noise": {
@@ -3181,20 +3350,21 @@ verdict, and DESIGN.md
    "category": "Amplifiers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Erbium-doped fiber amplifier: gain, plus the noise that comes with it",
    "parameters": {
     "gain": {
      "type": "float",
      "default": 20.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Small-signal power gain"
+     "doc": "Small-signal power gain. Typical: 15 to 30 dB for a line amplifier"
     },
     "noise_figure": {
      "type": "float",
      "default": 5.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Noise figure"
+     "doc": "Noise figure. Typical: 4.5 to 6 dB; 3 dB is the quantum limit"
     },
     "saturate": {
      "type": "bool",
@@ -3219,14 +3389,14 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Centre of the ASE band"
+     "doc": "Centre of the ASE band. Typical: 1550 nm (C-band)"
     },
     "bandwidth": {
      "type": "float",
      "default": 4.0,
      "unit": "THz",
      "min": 0.0,
-     "doc": "Optical bandwidth over which ASE is emitted"
+     "doc": "Optical bandwidth over which ASE is emitted. Typical: 4 THz, about 32 nm, the C-band"
     }
    },
    "structural": {},
@@ -3246,6 +3416,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A fibre butted against a chip facet, through a spot-size converter",
    "parameters": {
     "rotation": {
      "type": "float",
@@ -3261,7 +3432,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.5,
      "max": 100.0,
-     "doc": "Fibre mode field diameter; SMF-28 at 1550 nm"
+     "doc": "Fibre mode field diameter; SMF-28 at 1550 nm",
+     "group": "Modes"
     },
     "chip_mfd_x": {
      "type": "float",
@@ -3269,7 +3441,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.1,
      "max": 100.0,
-     "doc": "Chip mode field diameter, in the chip's plane"
+     "doc": "Chip mode field diameter, in the chip's plane",
+     "group": "Modes"
     },
     "chip_mfd_y": {
      "type": "float",
@@ -3277,7 +3450,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.1,
      "max": 100.0,
-     "doc": "Chip mode field diameter, across the chip"
+     "doc": "Chip mode field diameter, across the chip",
+     "group": "Modes"
     },
     "offset_x": {
      "type": "float",
@@ -3285,7 +3459,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": -50.0,
      "max": 50.0,
-     "doc": "Lateral misalignment, in plane"
+     "doc": "Lateral misalignment, in plane",
+     "group": "Alignment"
     },
     "offset_y": {
      "type": "float",
@@ -3293,7 +3468,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": -50.0,
      "max": 50.0,
-     "doc": "Lateral misalignment, vertical"
+     "doc": "Lateral misalignment, vertical",
+     "group": "Alignment"
     },
     "tilt": {
      "type": "float",
@@ -3301,7 +3477,8 @@ verdict, and DESIGN.md
      "unit": "deg",
      "min": -30.0,
      "max": 30.0,
-     "doc": "Angle of the fibre in the chip's plane"
+     "doc": "Angle of the fibre in the chip's plane",
+     "group": "Alignment"
     },
     "gap": {
      "type": "float",
@@ -3309,7 +3486,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.0,
      "max": 1000.0,
-     "doc": "Fibre-to-facet distance"
+     "doc": "Fibre-to-facet distance",
+     "group": "Alignment"
     },
     "gap_index": {
      "type": "float",
@@ -3317,7 +3495,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "What fills the gap; 1.45 is index-matched"
+     "doc": "What fills the gap; 1.45 is index-matched",
+     "group": "Facets"
     },
     "fibre_index": {
      "type": "float",
@@ -3325,7 +3504,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Fibre core index at its facet"
+     "doc": "Fibre core index at its facet",
+     "group": "Facets"
     },
     "mode_index": {
      "type": "float",
@@ -3333,12 +3513,14 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Chip mode's index at the facet; low for a taper"
+     "doc": "Chip mode's index at the facet; low for a taper",
+     "group": "Facets"
     },
     "etalon": {
      "type": "bool",
      "default": false,
-     "doc": "Treat the two facets as a cavity, so the gap ripples with wavelength"
+     "doc": "Treat the two facets as a cavity, so the gap ripples with wavelength",
+     "group": "Facets"
     }
    },
    "structural": {},
@@ -3358,6 +3540,7 @@ verdict, and DESIGN.md
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Gaussian low-pass filter for a received waveform",
    "parameters": {
     "bandwidth": {
      "type": "float",
@@ -3384,6 +3567,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Power against frequency of an electrical signal, into a matched load",
    "parameters": {
     "resolution_bandwidth": {
      "type": "float",
@@ -3424,6 +3608,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Bins a received waveform into an eye diagram",
    "parameters": {
     "span_symbols": {
      "type": "float",
@@ -3469,6 +3654,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Reed-Solomon decoding, and an honest account of what it could not fix",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -3489,6 +3675,7 @@ verdict, and DESIGN.md
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "PRBS payload, Reed-Solomon coded, filling the line window",
    "parameters": {
     "order": {
      "type": "float",
@@ -3537,6 +3724,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Equalises a received PAM4 waveform, decides it, and counts what it got wrong",
    "parameters": {
     "ffe_taps": {
      "type": "float",
@@ -3605,12 +3793,13 @@ verdict, and DESIGN.md
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Several longitudinal modes on one reservoir, and the partition between them",
    "parameters": {
     "power": {
      "type": "float",
      "default": 0.0,
      "unit": "dBm",
-     "doc": "Average output power, summed over every mode"
+     "doc": "Average output power, summed over every mode. Typical: 0 to 5 dBm"
     },
     "wavelength": {
      "type": "float",
@@ -3618,7 +3807,7 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Where the gain peaks, in vacuum"
+     "doc": "Where the gain peaks, in vacuum. Typical: 1310 nm (O-band)"
     },
     "modes": {
      "type": "float",
@@ -3626,7 +3815,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 41.0,
-     "doc": "Longitudinal modes the gain supports"
+     "doc": "Longitudinal modes the gain supports. Typical: 5 to 15 that matter",
+     "group": "Cavity"
     },
     "mode_spacing": {
      "type": "float",
@@ -3634,7 +3824,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 0.001,
      "max": 50.0,
-     "doc": "The cavity's free spectral range"
+     "doc": "The cavity's free spectral range. Typical: 0.8 to 1.2 nm for a chip 200 to 300 um long at 1310 nm",
+     "group": "Cavity"
     },
     "gain_bandwidth": {
      "type": "float",
@@ -3642,7 +3833,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 0.01,
      "max": 200.0,
-     "doc": "Where the gain parabola falls to zero"
+     "doc": "Where the gain parabola falls to zero. Typical: 30 to 60 nm",
+     "group": "Cavity"
     },
     "bias_current": {
      "type": "float",
@@ -3650,7 +3842,7 @@ verdict, and DESIGN.md
      "unit": "mA",
      "min": 0.0,
      "max": 1000.0,
-     "doc": "Drive current"
+     "doc": "Drive current. Typical: 20 to 50 mA"
     },
     "spontaneous_coupling": {
      "type": "float",
@@ -3658,12 +3850,14 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 0.01,
-     "doc": "beta: spontaneous emission into each mode, which is what feeds the side modes"
+     "doc": "beta: spontaneous emission into each mode, which is what feeds the side modes. Typical: 1e-5 to 1e-4",
+     "group": "Cavity"
     },
     "partition_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Langevin forces on every mode, so they trade power; off is the steady state"
+     "doc": "Langevin forces on every mode, so they trade power; off is the steady state",
+     "group": "Partition noise"
     },
     "substeps": {
      "type": "float",
@@ -3671,8 +3865,9 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 1024.0,
-     "doc": "Integration steps per sample",
-     "applies_when": "partition_noise"
+     "doc": "Integration steps per sample. Typical: 16; raise it if doubling it changes the output",
+     "applies_when": "partition_noise",
+     "group": "Partition noise"
     },
     "settle": {
      "type": "float",
@@ -3680,8 +3875,9 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 100000.0,
-     "doc": "Samples integrated and thrown away before the window opens",
-     "applies_when": "partition_noise"
+     "doc": "Samples integrated and thrown away before the window opens. Typical: 256; more if the modes have not settled",
+     "applies_when": "partition_noise",
+     "group": "Partition noise"
     }
    },
    "structural": {},
@@ -3699,6 +3895,7 @@ verdict, and DESIGN.md
    "category": "Signal Flow",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Closes a loop by carrying what reaches it on one pass into the next",
    "parameters": {
     "passes": {
      "type": "float",
@@ -3727,90 +3924,103 @@ verdict, and DESIGN.md
    "category": "Fiber",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Single-mode fiber: attenuation, chromatic dispersion, and the Kerr effect",
    "parameters": {
     "length": {
      "type": "float",
      "default": 80.0,
      "unit": "km",
      "min": 0.0,
-     "doc": "Fiber span length"
+     "doc": "Fiber span length. Typical: 80 km between amplifiers on land, 50 to 70 km undersea"
     },
     "attenuation": {
      "type": "float",
      "default": 0.2,
      "unit": "dB/km",
      "min": 0.0,
-     "doc": "Attenuation coefficient"
+     "doc": "Attenuation coefficient. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.35 at 1310 nm"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Dispersion parameter D at the reference wavelength (0 disables)"
+     "doc": "Dispersion parameter D at the reference wavelength (0 disables)",
+     "group": "Dispersion"
     },
     "dispersion_slope": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm^2/km",
-     "doc": "Slope dD/dlambda at the reference wavelength (0.058 is typical for SSMF)"
+     "doc": "Slope dD/dlambda at the reference wavelength (0.058 is typical for SSMF)",
+     "group": "Dispersion"
     },
     "reference_wavelength": {
      "type": "float",
      "default": 1550.0,
      "unit": "nm",
      "min": 1.0,
-     "doc": "Wavelength the dispersion and its slope are quoted at"
+     "doc": "Wavelength the dispersion and its slope are quoted at. Typical: 1550 nm",
+     "group": "Dispersion"
     },
     "nonlinearity": {
      "type": "float",
      "default": 0.0,
      "unit": "1/W/km",
      "min": 0.0,
-     "doc": "Kerr coefficient gamma (0 disables, and is exact)"
+     "doc": "Kerr coefficient gamma (0 disables, and is exact)",
+     "group": "Nonlinear"
     },
     "max_nonlinear_phase": {
      "type": "float",
      "default": 0.005,
      "unit": "",
      "min": 1e-06,
-     "doc": "Largest nonlinear phase rotation allowed per split-step [rad]"
+     "doc": "Largest nonlinear phase rotation allowed per split-step [rad]. Typical: 0.005; smaller is slower and more exact",
+     "group": "Advanced"
     },
     "cross_phase_modulation": {
      "type": "bool",
      "default": true,
-     "doc": "Couple the bands: each is phase-modulated by the others' power"
+     "doc": "Couple the bands: each is phase-modulated by the others' power",
+     "group": "Nonlinear"
     },
     "cross_polarization": {
      "type": "bool",
      "default": false,
-     "doc": "Couple the two polarizations: orthogonal power modulates at two thirds"
+     "doc": "Couple the two polarizations: orthogonal power modulates at two thirds",
+     "group": "Polarization"
     },
     "coherent_polarization": {
      "type": "bool",
      "default": false,
-     "doc": "Keep the coherent A_x* A_y^2 term, which moves power between the axes"
+     "doc": "Keep the coherent A_x* A_y^2 term, which moves power between the axes",
+     "group": "Polarization"
     },
     "interleave_pmd": {
      "type": "bool",
      "default": false,
-     "doc": "Apply PMD along the span between Kerr steps, rather than after it"
+     "doc": "Apply PMD along the span between Kerr steps, rather than after it",
+     "group": "Polarization"
     },
     "max_walkoff_slip": {
      "type": "float",
      "default": 0.5,
      "unit": "",
      "min": 0.001,
-     "doc": "Largest relative slip between bands allowed per split-step [samples]"
+     "doc": "Largest relative slip between bands allowed per split-step [samples]. Typical: 0.5",
+     "group": "Advanced"
     },
     "carry_walkoff": {
      "type": "bool",
      "default": false,
-     "doc": "Carry each band's own group delay onward, so a detector sees the bands walk apart"
+     "doc": "Carry each band's own group delay onward, so a detector sees the bands walk apart",
+     "group": "Advanced"
     },
     "carry_carrier_phase": {
      "type": "bool",
      "default": false,
-     "doc": "Carry each band's carrier phase beta(omega) L, which a detector's beat between bands that took different paths depends on"
+     "doc": "Carry each band's carrier phase beta(omega) L, which a detector's beat between bands that took different paths depends on",
+     "group": "Advanced"
     },
     "phase_index": {
      "type": "float",
@@ -3818,8 +4028,9 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "Phase index of the guided mode at the reference wavelength",
-     "applies_when": "carry_carrier_phase"
+     "doc": "Phase index of the guided mode at the reference wavelength. Typical: 1.444 for SSMF at 1550 nm",
+     "applies_when": "carry_carrier_phase",
+     "group": "Advanced"
     },
     "group_index": {
      "type": "float",
@@ -3827,35 +4038,41 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "Group index at the reference wavelength: sets the phase's slope in frequency",
-     "applies_when": "carry_carrier_phase"
+     "doc": "Group index at the reference wavelength: sets the phase's slope in frequency. Typical: 1.468 for SSMF (G.652) at 1550 nm",
+     "applies_when": "carry_carrier_phase",
+     "group": "Advanced"
     },
     "four_wave_mixing": {
      "type": "bool",
      "default": true,
-     "doc": "Generate mixing products between bands"
+     "doc": "Generate mixing products between bands",
+     "group": "Four-wave mixing"
     },
     "pump_phase": {
      "type": "bool",
      "default": false,
-     "doc": "Let the pumps' own SPM and XPM phase shift the mixing, within and between spans"
+     "doc": "Let the pumps' own SPM and XPM phase shift the mixing, within and between spans",
+     "group": "Four-wave mixing"
     },
     "mixing_floor": {
      "type": "float",
      "default": 70.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Discard mixing products this far below the strongest band"
+     "doc": "Discard mixing products this far below the strongest band. Typical: 70 dB",
+     "group": "Four-wave mixing"
     },
     "carry_phase": {
      "type": "bool",
      "default": false,
-     "doc": "Mix a constant band or a product in the phase it has, not one drawn for its triplet"
+     "doc": "Mix a constant band or a product in the phase it has, not one drawn for its triplet",
+     "group": "Four-wave mixing"
     },
     "cascaded_fwm": {
      "type": "bool",
      "default": false,
-     "doc": "Let a first-order mixing product drive a second one within the same span"
+     "doc": "Let a first-order mixing product drive a second one within the same span",
+     "group": "Four-wave mixing"
     },
     "mixing_steps": {
      "type": "float",
@@ -3863,13 +4080,15 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 64.0,
-     "doc": "Cut the span into this many equal pieces, each mixed on its own",
-     "applies_when": "four_wave_mixing"
+     "doc": "Cut the span into this many equal pieces, each mixed on its own. Typical: 1; more when the bands walk off within the span",
+     "applies_when": "four_wave_mixing",
+     "group": "Four-wave mixing"
     },
     "tone_solver": {
      "type": "bool",
      "default": false,
-     "doc": "Integrate the coupled equations of every constant tone across the span, all orders"
+     "doc": "Integrate the coupled equations of every constant tone across the span, all orders",
+     "group": "Four-wave mixing"
     },
     "tone_order": {
      "type": "float",
@@ -3877,13 +4096,15 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 8.0,
-     "doc": "Highest order of mixing product the tone solver keeps, when it is above the floor",
-     "applies_when": "tone_solver"
+     "doc": "Highest order of mixing product the tone solver keeps, when it is above the floor. Typical: 3",
+     "applies_when": "tone_solver",
+     "group": "Four-wave mixing"
     },
     "composite_fwm": {
      "type": "bool",
      "default": false,
-     "doc": "Split-step every band on one wide grid, modulation and mixing included"
+     "doc": "Split-step every band on one wide grid, modulation and mixing included",
+     "group": "Four-wave mixing"
     },
     "composite_order": {
      "type": "float",
@@ -3891,29 +4112,33 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 3.0,
-     "doc": "Highest order of mixing product the composite grid has room for",
-     "applies_when": "composite_fwm"
+     "doc": "Highest order of mixing product the composite grid has room for. Typical: 1",
+     "applies_when": "composite_fwm",
+     "group": "Four-wave mixing"
     },
     "raman_gain_slope": {
      "type": "float",
      "default": 0.0,
      "unit": "1/W/km/THz",
      "min": 0.0,
-     "doc": "Raman gain slope C_R (0 disables; 0.028 is typical for SSMF at 1550 nm)"
+     "doc": "Raman gain slope C_R (0 disables; 0.028 is typical for SSMF at 1550 nm)",
+     "group": "Nonlinear"
     },
     "pmd_coefficient": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/sqrt(km)",
      "min": 0.0,
-     "doc": "PMD coefficient (0 disables)"
+     "doc": "PMD coefficient (0 disables)",
+     "group": "Polarization"
     },
     "pmd_sections": {
      "type": "float",
      "default": 60.0,
      "unit": "",
      "min": 1.0,
-     "doc": "Waveplates used to build the PMD realisation"
+     "doc": "Waveplates used to build the PMD realisation. Typical: 60",
+     "group": "Polarization"
     }
    },
    "structural": {},
@@ -3934,6 +4159,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A written grating in a fibre core: a mirror for one channel and a window for the rest",
    "parameters": {
     "length": {
      "type": "float",
@@ -3978,12 +4204,14 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 20000.0,
-     "doc": "Pieces the transfer-matrix model cuts the grating into"
+     "doc": "Pieces the transfer-matrix model cuts the grating into",
+     "group": "Advanced"
     },
     "dc_compensated": {
      "type": "bool",
      "default": true,
-     "doc": "The writing held the average index flat"
+     "doc": "The writing held the average index flat",
+     "group": "Advanced"
     },
     "fringe_visibility": {
      "type": "float",
@@ -3992,19 +4220,22 @@ verdict, and DESIGN.md
      "min": 0.01,
      "max": 1.0,
      "doc": "Fringe amplitude over the average index it sits on",
-     "applies_when": "!dc_compensated"
+     "applies_when": "!dc_compensated",
+     "group": "Advanced"
     },
     "phase_shifted": {
      "type": "bool",
      "default": false,
-     "doc": "Break the periodicity once, partway along"
+     "doc": "Break the periodicity once, partway along",
+     "group": "Phase shift"
     },
     "phase_shift": {
      "type": "float",
      "default": 3.141592653589793,
      "unit": "rad",
      "doc": "Size of the jump; pi puts the window on the Bragg wavelength",
-     "applies_when": "phase_shifted"
+     "applies_when": "phase_shifted",
+     "group": "Phase shift"
     },
     "phase_shift_position": {
      "type": "float",
@@ -4013,19 +4244,22 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 1.0,
      "doc": "Where along the length it happens, 0 at the input face",
-     "applies_when": "phase_shifted"
+     "applies_when": "phase_shifted",
+     "group": "Phase shift"
     },
     "strain": {
      "type": "float",
      "default": 0.0,
      "unit": "ustrain",
-     "doc": "Fractional elongation in millionths, positive in tension"
+     "doc": "Fractional elongation in millionths, positive in tension",
+     "group": "Strain and temperature"
     },
     "temperature_change": {
      "type": "float",
      "default": 0.0,
      "unit": "K",
-     "doc": "Departure from the temperature bragg_wavelength was quoted at"
+     "doc": "Departure from the temperature bragg_wavelength was quoted at",
+     "group": "Strain and temperature"
     },
     "photoelastic_constant": {
      "type": "float",
@@ -4033,19 +4267,22 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "p_e: how much the index change cancels the stretch"
+     "doc": "p_e: how much the index change cancels the stretch",
+     "group": "Strain and temperature"
     },
     "thermal_sensitivity": {
      "type": "float",
      "default": 7.22e-06,
      "unit": "1/K",
      "min": 0.0,
-     "doc": "alpha + xi; a coating raises it, often two- or threefold"
+     "doc": "alpha + xi; a coating raises it, often two- or threefold",
+     "group": "Strain and temperature"
     },
     "sampled": {
      "type": "bool",
      "default": false,
-     "doc": "Erase the grating periodically, for a comb of peaks"
+     "doc": "Erase the grating periodically, for a comb of peaks",
+     "group": "Sampling"
     },
     "sample_periods": {
      "type": "float",
@@ -4053,7 +4290,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "doc": "Sampling periods along the length; sets the comb spacing",
-     "applies_when": "sampled"
+     "applies_when": "sampled",
+     "group": "Sampling"
     },
     "sample_duty": {
      "type": "float",
@@ -4062,7 +4300,8 @@ verdict, and DESIGN.md
      "min": 0.01,
      "max": 1.0,
      "doc": "Written fraction of each period; 1 is not sampled at all",
-     "applies_when": "sampled"
+     "applies_when": "sampled",
+     "group": "Sampling"
     }
    },
    "structural": {
@@ -4085,6 +4324,7 @@ verdict, and DESIGN.md
    "category": "Free Space",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A free-space optical link: spreading, absorption and turbulence fading",
    "parameters": {
     "distance": {
      "type": "float",
@@ -4157,6 +4397,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Find the beat between the transmitter laser and the LO, and spin it out",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -4176,6 +4417,7 @@ verdict, and DESIGN.md
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A single chirped Gaussian pulse, centred in the time window",
    "parameters": {
     "peak_power": {
      "type": "float",
@@ -4202,7 +4444,7 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Vacuum wavelength"
+     "doc": "Vacuum wavelength. Typical: 1550 nm (C-band)"
     }
    },
    "structural": {},
@@ -4220,6 +4462,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A grating on the chip's surface, lifting TE light to a fibre held at an angle",
    "parameters": {
     "rotation": {
      "type": "float",
@@ -4235,7 +4478,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 100.0,
      "max": 2000.0,
-     "doc": "Grating period"
+     "doc": "Grating period",
+     "group": "Grating"
     },
     "effective_index": {
      "type": "float",
@@ -4243,7 +4487,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Guided mode's index in the grating region"
+     "doc": "Guided mode's index in the grating region",
+     "group": "Grating"
     },
     "group_index": {
      "type": "float",
@@ -4251,7 +4496,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 6.0,
-     "doc": "Guided mode's group index; sets the angle tuning"
+     "doc": "Guided mode's group index; sets the angle tuning",
+     "group": "Grating"
     },
     "reference_wavelength": {
      "type": "float",
@@ -4259,7 +4505,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the two indices are quoted at"
+     "doc": "Wavelength the two indices are quoted at",
+     "group": "Grating"
     },
     "fibre_angle": {
      "type": "float",
@@ -4275,7 +4522,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "What the fibre sits in above the chip"
+     "doc": "What the fibre sits in above the chip",
+     "group": "Grating"
     },
     "peak_loss": {
      "type": "float",
@@ -4283,7 +4531,8 @@ verdict, and DESIGN.md
      "unit": "dB",
      "min": 0.0,
      "max": 30.0,
-     "doc": "Loss at the centre wavelength"
+     "doc": "Loss at the centre wavelength",
+     "group": "Passband"
     },
     "bandwidth_1db": {
      "type": "float",
@@ -4291,7 +4540,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1.0,
      "max": 200.0,
-     "doc": "Full width at 1 dB below peak"
+     "doc": "Full width at 1 dB below peak",
+     "group": "Passband"
     },
     "back_reflection": {
      "type": "float",
@@ -4299,7 +4549,8 @@ verdict, and DESIGN.md
      "unit": "dB",
      "min": 0.0,
      "max": 80.0,
-     "doc": "Reflection below the input"
+     "doc": "Reflection below the input",
+     "group": "Passband"
     },
     "tm_extinction": {
      "type": "float",
@@ -4307,12 +4558,14 @@ verdict, and DESIGN.md
      "unit": "dB",
      "min": 0.0,
      "max": 80.0,
-     "doc": "How far below TE a TM input couples"
+     "doc": "How far below TE a TM input couples",
+     "group": "Passband"
     },
     "from_stack": {
      "type": "bool",
      "default": false,
-     "doc": "Compute the passband from the vertical stack instead of the two PDK numbers"
+     "doc": "Compute the passband from the vertical stack instead of the two PDK numbers",
+     "group": "Stack"
     },
     "silicon_thickness": {
      "type": "float",
@@ -4320,7 +4573,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 50.0,
      "max": 2000.0,
-     "doc": "Silicon layer"
+     "doc": "Silicon layer",
+     "group": "Stack"
     },
     "box_thickness": {
      "type": "float",
@@ -4328,7 +4582,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Buried oxide under it"
+     "doc": "Buried oxide under it",
+     "group": "Stack"
     },
     "silicon_index": {
      "type": "float",
@@ -4336,7 +4591,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.5,
-     "doc": "Silicon layer and substrate"
+     "doc": "Silicon layer and substrate",
+     "group": "Stack"
     },
     "box_index": {
      "type": "float",
@@ -4344,7 +4600,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 3.0,
-     "doc": "Buried oxide"
+     "doc": "Buried oxide",
+     "group": "Stack"
     },
     "grating_strength": {
      "type": "float",
@@ -4352,7 +4609,8 @@ verdict, and DESIGN.md
      "unit": "1/um",
      "min": 0.001,
      "max": 5.0,
-     "doc": "Field decay rate along the grating; the etch"
+     "doc": "Field decay rate along the grating; the etch",
+     "group": "Stack"
     },
     "grating_length": {
      "type": "float",
@@ -4360,7 +4618,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 1.0,
      "max": 500.0,
-     "doc": "Length of the grating"
+     "doc": "Length of the grating",
+     "group": "Stack"
     },
     "fibre_mfd": {
      "type": "float",
@@ -4368,7 +4627,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.5,
      "max": 100.0,
-     "doc": "Fibre mode field diameter"
+     "doc": "Fibre mode field diameter",
+     "group": "Stack"
     },
     "grating_width": {
      "type": "float",
@@ -4376,7 +4636,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.5,
      "max": 100.0,
-     "doc": "Mode field diameter across the grating"
+     "doc": "Mode field diameter across the grating",
+     "group": "Stack"
     },
     "grating_strength_end": {
      "type": "float",
@@ -4385,7 +4646,8 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 5.0,
      "doc": "Strength at the far end: apodization. 0 keeps it uniform",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "fibre_height": {
      "type": "float",
@@ -4394,7 +4656,8 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 1000.0,
      "doc": "Gap between the fibre's facet and the chip: widens the beam, and rings",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "etch_depth": {
      "type": "float",
@@ -4403,12 +4666,14 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 220.0,
      "doc": "How far the teeth are cut into the silicon: solves their own reflection in the gap. 0 keeps the bare stack's",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "finite_teeth": {
      "type": "bool",
      "default": false,
-     "doc": "Solve the etched teeth as the finite grating they are, the guided light absorbed down the waveguide: seconds a wavelength. Needs an etch depth"
+     "doc": "Solve the etched teeth as the finite grating they are, the guided light absorbed down the waveguide: seconds a wavelength. Needs an etch depth",
+     "group": "Stack"
     },
     "fibre_index": {
      "type": "float",
@@ -4416,7 +4681,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 2.0,
-     "doc": "The fibre's own index, for its facet's reflection"
+     "doc": "The fibre's own index, for its facet's reflection",
+     "group": "Stack"
     },
     "substrate_extinction": {
      "type": "float",
@@ -4425,12 +4691,14 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 60.0,
      "doc": "Imaginary index of what is under the oxide: 16 is an aluminium mirror",
-     "applies_when": "from_stack"
+     "applies_when": "from_stack",
+     "group": "Stack"
     },
     "from_teeth": {
      "type": "bool",
      "default": false,
-     "doc": "Compute the back reflection from the teeth's second order, not the quoted number"
+     "doc": "Compute the back reflection from the teeth's second order, not the quoted number",
+     "group": "Teeth"
     },
     "index_contrast": {
      "type": "float",
@@ -4439,7 +4707,8 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 3.0,
      "doc": "Index step between tooth and groove, as the guided mode sees it",
-     "applies_when": "from_teeth"
+     "applies_when": "from_teeth",
+     "group": "Teeth"
     },
     "duty": {
      "type": "float",
@@ -4448,7 +4717,8 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 1.0,
      "doc": "Fraction of each period that is tooth. Exactly half reflects nothing",
-     "applies_when": "from_teeth"
+     "applies_when": "from_teeth",
+     "group": "Teeth"
     }
    },
    "structural": {},
@@ -4468,6 +4738,7 @@ verdict, and DESIGN.md
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Turns complex symbols into the two drive waveforms an IQ modulator wants",
    "parameters": {
     "v_pi": {
      "type": "float",
@@ -4531,25 +4802,26 @@ verdict, and DESIGN.md
    "category": "Modulators",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Dual-parallel MZM: two child modulators combined in quadrature",
    "parameters": {
     "v_pi": {
      "type": "float",
      "default": 4.0,
      "unit": "V",
      "min": 0.0,
-     "doc": "Voltage for a pi phase shift in one arm"
+     "doc": "Voltage for a pi phase shift in one arm. Typical: 3 to 5 V for bulk lithium niobate, under 2 V for thin film"
     },
     "bias_i": {
      "type": "float",
      "default": 0.0,
      "unit": "V",
-     "doc": "I-arm bias error away from the null; leaks carrier"
+     "doc": "I-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias controller locked"
     },
     "bias_q": {
      "type": "float",
      "default": 0.0,
      "unit": "V",
-     "doc": "Q-arm bias error away from the null; leaks carrier"
+     "doc": "Q-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias controller locked"
     },
     "quadrature_error": {
      "type": "float",
@@ -4584,6 +4856,7 @@ verdict, and DESIGN.md
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Samples the two photocurrents once per symbol and rebuilds complex symbols",
    "parameters": {
     "sample_offset": {
      "type": "float",
@@ -4607,7 +4880,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 1.0,
-     "doc": "Must match the transmitter's",
+     "doc": "Must match the transmitter's. Typical: 0.1 to 0.2 for a coherent link",
      "applies_when": "matched_filter"
     },
     "filter_span": {
@@ -4616,7 +4889,7 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 2.0,
      "max": 64.0,
-     "doc": "RRC length in symbols",
+     "doc": "RRC length in symbols. Typical: 16 to 32",
      "applies_when": "matched_filter"
     }
    },
@@ -4639,6 +4912,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Couples the core mode to cladding modes, and transmits what is left",
    "parameters": {
     "period": {
      "type": "float",
@@ -4667,7 +4941,8 @@ verdict, and DESIGN.md
     "dc_compensated": {
      "type": "bool",
      "default": true,
-     "doc": "The writing held the average index flat"
+     "doc": "The writing held the average index flat",
+     "group": "Advanced"
     },
     "fringe_visibility": {
      "type": "float",
@@ -4676,7 +4951,8 @@ verdict, and DESIGN.md
      "min": 0.01,
      "max": 1.0,
      "doc": "Fringe amplitude over the average index it sits on",
-     "applies_when": "!dc_compensated"
+     "applies_when": "!dc_compensated",
+     "group": "Advanced"
     },
     "core_radius": {
      "type": "float",
@@ -4684,7 +4960,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.5,
      "max": 50.0,
-     "doc": "Core radius"
+     "doc": "Core radius",
+     "group": "Fibre"
     },
     "cladding_radius": {
      "type": "float",
@@ -4692,7 +4969,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 5.0,
      "max": 500.0,
-     "doc": "Cladding radius"
+     "doc": "Cladding radius",
+     "group": "Fibre"
     },
     "core_index": {
      "type": "float",
@@ -4700,7 +4978,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Core refractive index"
+     "doc": "Core refractive index",
+     "group": "Fibre"
     },
     "cladding_index": {
      "type": "float",
@@ -4708,7 +4987,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Cladding refractive index"
+     "doc": "Cladding refractive index",
+     "group": "Fibre"
     },
     "surrounding_index": {
      "type": "float",
@@ -4724,17 +5004,20 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 40.0,
-     "doc": "Cladding modes coupled, highest index first"
+     "doc": "Cladding modes coupled, highest index first",
+     "group": "Advanced"
     },
     "vector": {
      "type": "bool",
      "default": false,
-     "doc": "Solve the true HE and EH modes instead of the scalar LP ones. Slower"
+     "doc": "Solve the true HE and EH modes instead of the scalar LP ones. Slower",
+     "group": "Advanced"
     },
     "pair": {
      "type": "bool",
      "default": false,
-     "doc": "Write it twice, the cladding bare between: a Mach-Zehnder inside the fibre"
+     "doc": "Write it twice, the cladding bare between: a Mach-Zehnder inside the fibre",
+     "group": "Pair"
     },
     "separation": {
      "type": "float",
@@ -4743,7 +5026,8 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 1000.0,
      "doc": "From the end of one grating to the start of the next",
-     "applies_when": "pair"
+     "applies_when": "pair",
+     "group": "Pair"
     },
     "gap_loss": {
      "type": "float",
@@ -4752,12 +5036,14 @@ verdict, and DESIGN.md
      "min": 0.0,
      "max": 60.0,
      "doc": "Power the cladding modes lose between the two",
-     "applies_when": "pair"
+     "applies_when": "pair",
+     "group": "Pair"
     },
     "material_dispersion": {
      "type": "bool",
      "default": false,
-     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm"
+     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm",
+     "group": "Fibre"
     }
    },
    "structural": {},
@@ -4777,6 +5063,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A multimode interference coupler: the splitter a foundry actually ships",
    "parameters": {
     "excess_loss": {
      "type": "float",
@@ -4814,6 +5101,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Two couplers with two paths between them: the switch, the filter, the modulator",
    "parameters": {
     "reference_wavelength": {
      "type": "float",
@@ -4821,7 +5109,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the indices are quoted at"
+     "doc": "Wavelength the indices are quoted at",
+     "group": "Guided mode"
     },
     "n_eff": {
      "type": "float",
@@ -4829,7 +5118,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index: sets the phase"
+     "doc": "Effective index: sets the phase",
+     "group": "Guided mode"
     },
     "n_group": {
      "type": "float",
@@ -4837,25 +5127,29 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index: sets the delay, and a ring's free spectral range"
+     "doc": "Group index: sets the delay, and a ring's free spectral range",
+     "group": "Guided mode"
     },
     "propagation_loss": {
      "type": "float",
      "default": 2.0,
      "unit": "dB/cm",
      "min": 0.0,
-     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip"
+     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip",
+     "group": "Guided mode"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Waveguide dispersion D; negligible below a millimetre"
+     "doc": "Waveguide dispersion D; negligible below a millimetre",
+     "group": "Guided mode"
     },
     "birefringent": {
      "type": "bool",
      "default": false,
-     "doc": "Give TM its own indices instead of TE's"
+     "doc": "Give TM its own indices instead of TE's",
+     "group": "TM mode"
     },
     "n_eff_tm": {
      "type": "float",
@@ -4863,7 +5157,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index of the TM mode; ignored unless birefringent"
+     "doc": "Effective index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "n_group_tm": {
      "type": "float",
@@ -4871,7 +5166,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index of the TM mode; ignored unless birefringent"
+     "doc": "Group index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "arm_length": {
      "type": "float",
@@ -4937,33 +5233,34 @@ verdict, and DESIGN.md
    "category": "Modulators",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Push-pull Mach-Zehnder modulator, chirp-free",
    "parameters": {
     "v_pi": {
      "type": "float",
      "default": 4.0,
      "unit": "V",
      "min": 0.0,
-     "doc": "Voltage for a pi phase shift (drive to null)"
+     "doc": "Voltage for a pi phase shift (drive to null). Typical: 3 to 5 V for lithium niobate"
     },
     "v_bias": {
      "type": "float",
      "default": 0.0,
      "unit": "V",
-     "doc": "DC bias added to the drive voltage"
+     "doc": "DC bias added to the drive voltage. Typical: V_pi/2, quadrature, for on-off keying; 0 V is the peak"
     },
     "extinction_ratio": {
      "type": "float",
      "default": 30.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "On/off power ratio"
+     "doc": "On/off power ratio. Typical: 20 to 35 dB for lithium niobate, 10 to 25 for silicon"
     },
     "insertion_loss": {
      "type": "float",
      "default": 0.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Loss at peak transmission"
+     "doc": "Loss at peak transmission. Typical: 3 to 6 dB for lithium niobate"
     }
    },
    "structural": {},
@@ -4984,6 +5281,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "One channel into each port, one fibre out",
    "parameters": {
     "first_wavelength": {
      "type": "float",
@@ -4991,28 +5289,32 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength"
+     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength",
+     "group": "Channel grid"
     },
     "spacing": {
      "type": "float",
      "default": 100.0,
      "unit": "GHz",
      "min": 1.0,
-     "doc": "Channel spacing, in frequency because the grid is"
+     "doc": "Channel spacing, in frequency because the grid is",
+     "group": "Channel grid"
     },
     "wavelength_spacing": {
      "type": "float",
      "default": 0.0,
      "unit": "nm",
      "min": 0.0,
-     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off"
+     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off",
+     "group": "Channel grid"
     },
     "bandwidth": {
      "type": "float",
      "default": 50.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "3 dB full width of each channel's passband"
+     "doc": "3 dB full width of each channel's passband",
+     "group": "Passband"
     },
     "order": {
      "type": "float",
@@ -5020,7 +5322,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Super-Gaussian order; 3 to 5 is an AWG"
+     "doc": "Super-Gaussian order; 3 to 5 is an AWG",
+     "group": "Passband"
     },
     "insertion_loss": {
      "type": "float",
@@ -5034,7 +5337,8 @@ verdict, and DESIGN.md
      "default": 40.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Out-of-band rejection floor; 0 disables the floor"
+     "doc": "Out-of-band rejection floor; 0 disables the floor",
+     "group": "Passband"
     }
    },
    "structural": {
@@ -5059,6 +5363,7 @@ verdict, and DESIGN.md
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Non-return-to-zero driver: bits in, a rectangular voltage waveform out",
    "parameters": {
     "v_low": {
      "type": "float",
@@ -5090,6 +5395,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Measures optical signal-to-noise ratio in a reference bandwidth",
    "parameters": {
     "reference_bandwidth": {
      "type": "float",
@@ -5116,6 +5422,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Wavelength-selective band-pass: the demultiplexer, and the ASE gate",
    "parameters": {
     "center_wavelength": {
      "type": "float",
@@ -5172,6 +5479,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Power spectral density against wavelength \u2014 the OSA",
    "parameters": {
     "auto_span": {
      "type": "bool",
@@ -5228,6 +5536,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Optical power against time: one pulse, unfolded",
    "parameters": {
     "span": {
      "type": "float",
@@ -5278,6 +5587,7 @@ verdict, and DESIGN.md
    "category": "Electrical",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Two bits in, one of four voltages out, held for the symbol",
    "parameters": {
     "v_low": {
      "type": "float",
@@ -5322,6 +5632,7 @@ verdict, and DESIGN.md
    "category": "Modulation",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Probabilistically shaped QAM: the inner points sent more often than the outer",
    "parameters": {
     "alphabet": {
      "type": "float",
@@ -5358,51 +5669,57 @@ verdict, and DESIGN.md
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "PIN photodiode: square-law detection with shot and thermal noise",
    "parameters": {
     "responsivity": {
      "type": "float",
      "default": 0.8,
      "unit": "",
      "min": 0.0,
-     "doc": "Responsivity R [A/W]"
+     "doc": "Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm"
     },
     "dark_current": {
      "type": "float",
      "default": 0.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Dark current [A]"
+     "doc": "Dark current [A]. Typical: 1 to 10 nA for an InGaAs PIN"
     },
     "load_resistance": {
      "type": "float",
      "default": 50.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Load resistance [ohm]",
-     "applies_when": "thermal_noise"
+     "doc": "Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "temperature": {
      "type": "float",
      "default": 300.0,
      "unit": "",
      "min": 0.0,
-     "doc": "Receiver temperature [K]",
-     "applies_when": "thermal_noise"
+     "doc": "Receiver temperature [K]. Typical: 300 K, room temperature",
+     "applies_when": "thermal_noise",
+     "group": "Noise"
     },
     "shot_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add shot noise"
+     "doc": "Add shot noise",
+     "group": "Noise"
     },
     "thermal_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add thermal (Johnson) noise"
+     "doc": "Add thermal (Johnson) noise",
+     "group": "Noise"
     },
     "ase_beat_noise": {
      "type": "bool",
      "default": true,
-     "doc": "Add signal-ASE and ASE-ASE beat noise"
+     "doc": "Add signal-ASE and ASE-ASE beat noise",
+     "group": "Noise"
     }
    },
    "structural": {},
@@ -5422,6 +5739,7 @@ verdict, and DESIGN.md
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Pseudo-random binary sequence from a maximal-length LFSR",
    "parameters": {
     "order": {
      "type": "float",
@@ -5469,6 +5787,7 @@ verdict, and DESIGN.md
    "category": "Modulation",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Overwrite every ``spacing``-th symbol with one the receiver already knows",
    "parameters": {
     "spacing": {
      "type": "float",
@@ -5495,6 +5814,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Resolve the quarter-turn ambiguity from the pilots, without slicing",
    "parameters": {
     "spacing": {
      "type": "float",
@@ -5523,6 +5843,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Polarization beam combiner: two co-frequency signals onto orthogonal states",
    "parameters": {
     "insertion_loss": {
      "type": "float",
@@ -5550,6 +5871,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Rotates the Jones vector by a fixed angle, with an optional phase between axes",
    "parameters": {
     "angle": {
      "type": "float",
@@ -5581,6 +5903,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal optical power meter",
    "parameters": {},
    "structural": {},
    "ports": {
@@ -5599,6 +5922,7 @@ verdict, and DESIGN.md
    "category": "Modulation",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Groups bits into Gray-coded QAM symbols",
    "parameters": {
     "bits_per_symbol": {
      "type": "float",
@@ -5639,6 +5963,7 @@ verdict, and DESIGN.md
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "One or two sine waves on a DC level: a signal generator",
    "parameters": {
     "frequency": {
      "type": "float",
@@ -5683,6 +6008,7 @@ verdict, and DESIGN.md
    "category": "Amplifiers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A span of fibre with a Raman pump: loss, distributed gain, and the noise that comes with it",
    "parameters": {
     "length": {
      "type": "float",
@@ -5690,7 +6016,7 @@ verdict, and DESIGN.md
      "unit": "km",
      "min": 0.0,
      "max": 500.0,
-     "doc": "Span length"
+     "doc": "Span length. Typical: 80 to 100 km"
     },
     "attenuation": {
      "type": "float",
@@ -5698,7 +6024,7 @@ verdict, and DESIGN.md
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Loss at the signal"
+     "doc": "Loss at the signal. Typical: 0.2 dB/km at 1550 nm"
     },
     "pump_power": {
      "type": "float",
@@ -5706,7 +6032,7 @@ verdict, and DESIGN.md
      "unit": "mW",
      "min": 0.0,
      "max": 5000.0,
-     "doc": "Pump power launched"
+     "doc": "Pump power launched. Typical: 300 to 600 mW"
     },
     "pump_wavelength": {
      "type": "float",
@@ -5714,7 +6040,7 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1300.0,
      "max": 1550.0,
-     "doc": "Pump wavelength"
+     "doc": "Pump wavelength. Typical: 1450 nm, 13 THz above a 1550 nm signal, at the gain peak"
     },
     "pump_attenuation": {
      "type": "float",
@@ -5722,7 +6048,7 @@ verdict, and DESIGN.md
      "unit": "dB/km",
      "min": 0.0,
      "max": 10.0,
-     "doc": "Loss at the pump"
+     "doc": "Loss at the pump. Typical: 0.25 dB/km at 1450 nm"
     },
     "counter_pumped": {
      "type": "bool",
@@ -5741,7 +6067,7 @@ verdict, and DESIGN.md
      "default": 300.0,
      "unit": "K",
      "min": 1.0,
-     "doc": "Sets the phonons' share of the noise"
+     "doc": "Sets the phonons' share of the noise. Typical: 300 K"
     }
    },
    "structural": {},
@@ -5761,6 +6087,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A loop of waveguide coupled to a bus: the filter, the delay, the modulator",
    "parameters": {
     "reference_wavelength": {
      "type": "float",
@@ -5768,7 +6095,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the indices are quoted at"
+     "doc": "Wavelength the indices are quoted at",
+     "group": "Guided mode"
     },
     "n_eff": {
      "type": "float",
@@ -5776,7 +6104,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index: sets the phase"
+     "doc": "Effective index: sets the phase",
+     "group": "Guided mode"
     },
     "n_group": {
      "type": "float",
@@ -5784,25 +6113,29 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index: sets the delay, and a ring's free spectral range"
+     "doc": "Group index: sets the delay, and a ring's free spectral range",
+     "group": "Guided mode"
     },
     "propagation_loss": {
      "type": "float",
      "default": 2.0,
      "unit": "dB/cm",
      "min": 0.0,
-     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip"
+     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip",
+     "group": "Guided mode"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Waveguide dispersion D; negligible below a millimetre"
+     "doc": "Waveguide dispersion D; negligible below a millimetre",
+     "group": "Guided mode"
     },
     "birefringent": {
      "type": "bool",
      "default": false,
-     "doc": "Give TM its own indices instead of TE's"
+     "doc": "Give TM its own indices instead of TE's",
+     "group": "TM mode"
     },
     "n_eff_tm": {
      "type": "float",
@@ -5810,7 +6143,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index of the TM mode; ignored unless birefringent"
+     "doc": "Effective index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "n_group_tm": {
      "type": "float",
@@ -5818,7 +6152,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index of the TM mode; ignored unless birefringent"
+     "doc": "Group index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "length": {
      "type": "float",
@@ -5864,6 +6199,7 @@ verdict, and DESIGN.md
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A hyperbolic-secant pulse, centred in the time window",
    "parameters": {
     "peak_power": {
      "type": "float",
@@ -5884,7 +6220,7 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Vacuum wavelength"
+     "doc": "Vacuum wavelength. Typical: 1550 nm (C-band)"
     }
    },
    "structural": {},
@@ -5902,6 +6238,7 @@ verdict, and DESIGN.md
    "category": "Receivers",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Decision circuit: a received waveform in, one bit per symbol out",
    "parameters": {
     "sample_offset": {
      "type": "float",
@@ -5913,7 +6250,7 @@ verdict, and DESIGN.md
      "type": "float",
      "default": -1.0,
      "unit": "",
-     "doc": "Decision level [A]; negative finds it blind from the samples"
+     "doc": "Decision level [A]; negative finds it blind from the samples. Typical: -1, blind"
     }
    },
    "structural": {},
@@ -5933,6 +6270,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Symbols in, log-likelihood ratios out: the boundary a soft decoder needs",
    "parameters": {
     "pilot_spacing": {
      "type": "float",
@@ -5959,6 +6297,7 @@ verdict, and DESIGN.md
    "category": "Measurements",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Iterative staircase decoding, on log-likelihood ratios",
    "parameters": {
     "iterations": {
      "type": "float",
@@ -5996,6 +6335,7 @@ verdict, and DESIGN.md
    "category": "Electrical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "PRBS payload, staircase-coded, filling the line window",
    "parameters": {
     "order": {
      "type": "float",
@@ -6044,6 +6384,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Ideal 1-to-N optical power splitter",
    "parameters": {
     "excess_loss": {
      "type": "float",
@@ -6073,12 +6414,13 @@ verdict, and DESIGN.md
    "category": "Optical Sources",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A laser whose frequency ramps linearly across the window, then starts again",
    "parameters": {
     "power": {
      "type": "float",
      "default": 0.0,
      "unit": "dBm",
-     "doc": "Average output power"
+     "doc": "Average output power. Typical: 0 to 10 dBm"
     },
     "wavelength": {
      "type": "float",
@@ -6086,14 +6428,14 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Centre of the sweep"
+     "doc": "Centre of the sweep. Typical: 1550 nm (C-band)"
     },
     "sweep": {
      "type": "float",
      "default": 1.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "Optical frequency covered in one window"
+     "doc": "Optical frequency covered in one window. Typical: 1 to 10 GHz for FMCW LiDAR"
     }
    },
    "structural": {},
@@ -6111,6 +6453,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "Reflects the core mode into the cladding, mode by mode, and into itself",
    "parameters": {
     "period": {
      "type": "float",
@@ -6147,7 +6490,8 @@ verdict, and DESIGN.md
     "dc_compensated": {
      "type": "bool",
      "default": true,
-     "doc": "The writing held the average index flat"
+     "doc": "The writing held the average index flat",
+     "group": "Advanced"
     },
     "fringe_visibility": {
      "type": "float",
@@ -6156,7 +6500,8 @@ verdict, and DESIGN.md
      "min": 0.01,
      "max": 1.0,
      "doc": "Fringe amplitude over the average index it sits on",
-     "applies_when": "!dc_compensated"
+     "applies_when": "!dc_compensated",
+     "group": "Advanced"
     },
     "core_radius": {
      "type": "float",
@@ -6164,7 +6509,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 0.5,
      "max": 50.0,
-     "doc": "Core radius"
+     "doc": "Core radius",
+     "group": "Fibre"
     },
     "cladding_radius": {
      "type": "float",
@@ -6172,7 +6518,8 @@ verdict, and DESIGN.md
      "unit": "um",
      "min": 5.0,
      "max": 500.0,
-     "doc": "Cladding radius"
+     "doc": "Cladding radius",
+     "group": "Fibre"
     },
     "core_index": {
      "type": "float",
@@ -6180,7 +6527,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Core refractive index"
+     "doc": "Core refractive index",
+     "group": "Fibre"
     },
     "cladding_index": {
      "type": "float",
@@ -6188,7 +6536,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 4.0,
-     "doc": "Cladding refractive index"
+     "doc": "Cladding refractive index",
+     "group": "Fibre"
     },
     "surrounding_index": {
      "type": "float",
@@ -6201,12 +6550,14 @@ verdict, and DESIGN.md
     "material_dispersion": {
      "type": "bool",
      "default": false,
-     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm"
+     "doc": "Let the glass disperse: silica cladding, germania-doped core, the indices above holding at 1550 nm",
+     "group": "Fibre"
     },
     "vector": {
      "type": "bool",
      "default": false,
-     "doc": "Solve the true HE, EH, TE and TM modes: each polarization sees its own comb"
+     "doc": "Solve the true HE, EH, TE and TM modes: each polarization sees its own comb",
+     "group": "Advanced"
     },
     "azimuthal_orders": {
      "type": "float",
@@ -6214,7 +6565,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 0.0,
      "max": 20.0,
-     "doc": "Highest azimuthal order of cladding mode coupled"
+     "doc": "Highest azimuthal order of cladding mode coupled",
+     "group": "Advanced"
     }
    },
    "structural": {},
@@ -6235,6 +6587,7 @@ verdict, and DESIGN.md
    "category": "DSP",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "Find the sampling instant in the signal, instead of assuming it",
    "parameters": {
     "target": {
      "type": "float",
@@ -6265,6 +6618,7 @@ verdict, and DESIGN.md
    "category": "Photonic IC",
    "version": "0.1.0",
    "spectral": true,
+   "summary": "A length of on-chip waveguide: delay, phase and loss",
    "parameters": {
     "reference_wavelength": {
      "type": "float",
@@ -6272,7 +6626,8 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Wavelength the indices are quoted at"
+     "doc": "Wavelength the indices are quoted at",
+     "group": "Guided mode"
     },
     "n_eff": {
      "type": "float",
@@ -6280,7 +6635,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index: sets the phase"
+     "doc": "Effective index: sets the phase",
+     "group": "Guided mode"
     },
     "n_group": {
      "type": "float",
@@ -6288,25 +6644,29 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index: sets the delay, and a ring's free spectral range"
+     "doc": "Group index: sets the delay, and a ring's free spectral range",
+     "group": "Guided mode"
     },
     "propagation_loss": {
      "type": "float",
      "default": 2.0,
      "unit": "dB/cm",
      "min": 0.0,
-     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip"
+     "doc": "Waveguide loss; 2 dB/cm is a typical silicon strip",
+     "group": "Guided mode"
     },
     "dispersion": {
      "type": "float",
      "default": 0.0,
      "unit": "ps/nm/km",
-     "doc": "Waveguide dispersion D; negligible below a millimetre"
+     "doc": "Waveguide dispersion D; negligible below a millimetre",
+     "group": "Guided mode"
     },
     "birefringent": {
      "type": "bool",
      "default": false,
-     "doc": "Give TM its own indices instead of TE's"
+     "doc": "Give TM its own indices instead of TE's",
+     "group": "TM mode"
     },
     "n_eff_tm": {
      "type": "float",
@@ -6314,7 +6674,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 5.0,
-     "doc": "Effective index of the TM mode; ignored unless birefringent"
+     "doc": "Effective index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "n_group_tm": {
      "type": "float",
@@ -6322,7 +6683,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Group index of the TM mode; ignored unless birefringent"
+     "doc": "Group index of the TM mode; ignored unless birefringent",
+     "group": "TM mode"
     },
     "length": {
      "type": "float",
@@ -6349,6 +6711,7 @@ verdict, and DESIGN.md
    "category": "Passive",
    "version": "0.1.0",
    "spectral": false,
+   "summary": "A ROADM's add/drop degree: one channel off the line, a new one on in its place",
    "parameters": {
     "first_wavelength": {
      "type": "float",
@@ -6356,28 +6719,32 @@ verdict, and DESIGN.md
      "unit": "nm",
      "min": 1200.0,
      "max": 1700.0,
-     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength"
+     "doc": "Channel 0. The rest are stepped from it up in frequency, down in wavelength",
+     "group": "Channel grid"
     },
     "spacing": {
      "type": "float",
      "default": 100.0,
      "unit": "GHz",
      "min": 1.0,
-     "doc": "Channel spacing, in frequency because the grid is"
+     "doc": "Channel spacing, in frequency because the grid is",
+     "group": "Channel grid"
     },
     "wavelength_spacing": {
      "type": "float",
      "default": 0.0,
      "unit": "nm",
      "min": 0.0,
-     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off"
+     "doc": "A coarse grid's step in wavelength (CWDM: 20 nm), replacing `spacing`; 0 is off",
+     "group": "Channel grid"
     },
     "bandwidth": {
      "type": "float",
      "default": 50.0,
      "unit": "GHz",
      "min": 0.0,
-     "doc": "3 dB full width of each channel's passband"
+     "doc": "3 dB full width of each channel's passband",
+     "group": "Passband"
     },
     "order": {
      "type": "float",
@@ -6385,7 +6752,8 @@ verdict, and DESIGN.md
      "unit": "",
      "min": 1.0,
      "max": 10.0,
-     "doc": "Super-Gaussian order; 3 to 5 is an AWG"
+     "doc": "Super-Gaussian order; 3 to 5 is an AWG",
+     "group": "Passband"
     },
     "insertion_loss": {
      "type": "float",
@@ -6399,21 +6767,24 @@ verdict, and DESIGN.md
      "default": 40.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "Out-of-band rejection floor; 0 disables the floor"
+     "doc": "Out-of-band rejection floor; 0 disables the floor",
+     "group": "Passband"
     },
     "dropped": {
      "type": "float",
      "default": 1.0,
      "unit": "",
      "min": 0.0,
-     "doc": "The channel dropped and re-added, counted from 0"
+     "doc": "The channel dropped and re-added, counted from 0",
+     "group": "Add/drop"
     },
     "isolation": {
      "type": "float",
      "default": 35.0,
      "unit": "dB",
      "min": 0.0,
-     "doc": "How far below its arrival the dropped channel still leaks to `out`"
+     "doc": "How far below its arrival the dropped channel still leaks to `out`",
+     "group": "Add/drop"
     }
    },
    "structural": {
@@ -41699,6 +42070,16 @@ verdict, and DESIGN.md
      while the legend beside it promised amber. The legend is drawn from this
      list now, so the two cannot disagree again. */
   const PORT_TYPES = ["optical", "electrical", "binary", "symbol", "soft", "metric"];
+  /* What travels down each kind of port, in a phrase, for tooltips. Beside the
+     list of types so a new type cannot arrive without one. */
+  const PORT_DESCRIPTION = {
+    optical: "an optical field: both polarizations, every band",
+    electrical: "a sampled electrical waveform",
+    binary: "a stream of bits",
+    symbol: "complex symbols, one per symbol period",
+    soft: "soft decisions: a log-likelihood ratio per bit",
+    metric: "a measurement; no block takes one as an input"
+  };
   const portVar = (t) => `var(--${PORT_TYPES.includes(t) ? t : "binary"})`;
 
   const CATEGORY_ORDER = [
@@ -41898,8 +42279,7 @@ verdict, and DESIGN.md
     let shown = 0;
 
     for (const [key, m] of Object.entries(DATA.manifests)) {
-      if (q && !(m.name.toLowerCase().includes(q) || key.toLowerCase().includes(q)
-                 || m.category.toLowerCase().includes(q))) continue;
+      if (q && !paletteWords(key, m).includes(q)) continue;
       if (!byCat.has(m.category)) byCat.set(m.category, []);
       byCat.get(m.category).push([key, m]);
       shown++;
@@ -41916,9 +42296,18 @@ verdict, and DESIGN.md
 
     const cats = [...byCat.keys()].sort(
       (a, b) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b));
+    /* What was added lately, first, while nothing is being searched for: the
+       loop of add, wire, tune tends to want the same few blocks again. Not
+       shown at all until there is something in it. */
+    const recent = q ? [] : recentTypes().filter((key) => DATA.manifests[key]);
+    if (recent.length) {
+      byCat.set(RECENT, recent.map((key) => [key, DATA.manifests[key]]));
+      cats.unshift(RECENT);
+    }
 
     for (const cat of cats) {
-      const items = byCat.get(cat).sort((a, b) => a[1].name.localeCompare(b[1].name));
+      const items = cat === RECENT ? byCat.get(cat)
+        : byCat.get(cat).sort((a, b) => a[1].name.localeCompare(b[1].name));
       const wrap = document.createElement("div");
       wrap.className = "cat";
       wrap.innerHTML =
@@ -41936,7 +42325,7 @@ verdict, and DESIGN.md
         b.draggable = true;
         b.dataset.type = key;
         b.innerHTML =
-          `<span class="swatch" style="background:${portVar(CATEGORY_PORT[cat])}"></span>
+          `<span class="swatch" style="background:${portVar(CATEGORY_PORT[m.category])}"></span>
            <span class="nm">${escapeHtml(m.name)}</span>`;
         /* A palette in an editor is for adding, not for browsing. Clicking one
            puts a block on the canvas and selects it, so the inspector shows the
@@ -41953,6 +42342,85 @@ verdict, and DESIGN.md
   }
 
   $("#palette-search").addEventListener("input", (e) => buildPalette(e.target.value));
+
+  /* What a search matches: the name, the class, the category, and the kinds of
+     port -- so "optical" finds every block with an optical port and "soft"
+     the soft-decision ones. */
+  function paletteWords(key, m) {
+    const ports = [...Object.values(m.ports.inputs), ...Object.values(m.ports.outputs)];
+    return [m.name, key, m.category, ...ports].join(" ").toLowerCase();
+  }
+
+  const RECENT = "Recent";
+  const RECENT_KEY = "maiman-recent-types";
+  const RECENT_LIMIT = 6;
+
+  function recentTypes() {
+    try {
+      const list = JSON.parse(sessionStorage.getItem(RECENT_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch { return []; }
+  }
+
+  function rememberRecent(type) {
+    const list = [type, ...recentTypes().filter((t) => t !== type)].slice(0, RECENT_LIMIT);
+    try { sessionStorage.setItem(RECENT_KEY, JSON.stringify(list)); }
+    catch { /* private browsing: no Recent section, nothing else lost */ }
+    buildPalette($("#palette-search").value);
+  }
+
+  /* A palette row says what the block is before it is on the canvas: its first
+     docstring sentence (the manifest's `summary`) and what its ports carry,
+     after a short wait so running the pointer down the list stays quiet. */
+  const paletteTip = $("#palette-tip");
+  const TIP_DELAY = 400;
+  let tipTimer = null;
+
+  function showPaletteTip(row) {
+    const m = DATA.manifests[row.dataset.type];
+    if (!m) return;
+    const chips = (dir, ports) => Object.values(ports).length
+      ? `<span class="tip-dir">${dir}:</span> ` + [...new Set(Object.values(ports))].map((t) =>
+          `<span class="tip-port"><i style="background:${portVar(t)}"></i>${escapeHtml(t)}</span>`)
+          .join(" ")
+      : "";
+    const ports = [chips("in", m.ports.inputs), chips("out", m.ports.outputs)]
+      .filter(Boolean).join('<span class="tip-sep"> · </span>');
+    paletteTip.innerHTML =
+      `<p class="tip-name">${escapeHtml(m.name)}</p>
+       <p class="tip-cat">${escapeHtml(m.category)}</p>
+       ${m.summary ? `<p class="tip-doc">${escapeHtml(m.summary)}.</p>` : ""}
+       ${ports ? `<p class="tip-ports">${ports}</p>` : ""}`;
+    const box = row.getBoundingClientRect();
+    paletteTip.hidden = false;
+    const height = paletteTip.offsetHeight;
+    paletteTip.style.left = `${Math.round(box.right + 8)}px`;
+    paletteTip.style.top =
+      `${Math.round(Math.max(4, Math.min(box.top, window.innerHeight - height - 4)))}px`;
+  }
+
+  function hidePaletteTip() {
+    clearTimeout(tipTimer);
+    tipTimer = null;
+    paletteTip.hidden = true;
+  }
+
+  function armPaletteTip(event) {
+    const row = event.target.closest && event.target.closest(".comp");
+    if (!row) return;
+    hidePaletteTip();
+    tipTimer = setTimeout(() => showPaletteTip(row), TIP_DELAY);
+  }
+
+  paletteList.addEventListener("mouseover", armPaletteTip);
+  paletteList.addEventListener("focusin", armPaletteTip);
+  paletteList.addEventListener("mouseout", (event) => {
+    if (!event.relatedTarget || !event.relatedTarget.closest
+        || event.relatedTarget.closest(".comp") !== event.target.closest(".comp")) hidePaletteTip();
+  });
+  paletteList.addEventListener("focusout", hidePaletteTip);
+  paletteList.addEventListener("click", hidePaletteTip);
+  paletteList.addEventListener("scroll", hidePaletteTip);
 
   /* ---------- Canvas ----------------------------------------------------- */
   const svg = $("#graph");
@@ -42230,6 +42698,7 @@ verdict, and DESIGN.md
     selectedEdge = null;
     afterEdit();
     flashHint(manifest.name + " added as " + id);
+    rememberRecent(type);
   }
 
   /* ---------- Removing -------------------------------------------------- */
@@ -42405,7 +42874,7 @@ verdict, and DESIGN.md
         const c = el("circle", { cx: n.x, cy: y, r: 4, style: `fill:${portVar(type)}`,
                                  class: "port" + (wired(name) ? "" : " open"),
                                  "data-port": name, "data-node": n.id, "data-dir": "in" }, g);
-        el("title", {}, c).textContent = `${name} · ${type}` +
+        el("title", {}, c).textContent = portTitle(name, type, "in") +
           (wired(name) ? "" : " · not connected");
       });
       outputs.forEach(([name, type], i) => {
@@ -42413,7 +42882,7 @@ verdict, and DESIGN.md
         const c = el("circle", { cx: n.x + NODE_W, cy: y, r: 4, style: `fill:${portVar(type)}`,
                                  class: "port out", "data-port": name, "data-node": n.id,
                                  "data-dir": "out" }, g);
-        el("title", {}, c).textContent = `${name} · ${type} — drag to connect`;
+        el("title", {}, c).textContent = `${portTitle(name, type, "out")} · drag to connect`;
       });
 
     }
@@ -42504,49 +42973,111 @@ verdict, and DESIGN.md
     const gate = manifest.parameters[flag];
     if (!gate) return true;
     const set = values && values[flag] !== undefined ? values[flag] : gate.default;
+    /* Several blocks that disagree on the flag: some of them read the box. */
+    if (set === MIXED) return true;
     return negated ? !set : Boolean(set);
   }
 
-  function fieldFor(name, spec, value, live = true, because = "") {
+  /* A value that differs across the blocks being edited together. A symbol, so
+     no number a block could hold is ever mistaken for it. */
+  const MIXED = Symbol("mixed");
+
+  const sameValue = (spec, a, b) =>
+    spec.type === "bool" ? Boolean(a) === Boolean(b) : Number(a) === Number(b);
+
+  const valueOf = (values, name, spec) =>
+    values && values[name] !== undefined ? values[name] : spec.default;
+
+  /* Changed from the default the engine declares. A mixed value counts: two
+     blocks that disagree cannot both be at the default. */
+  function isChanged(spec, value) {
+    if (value === MIXED) return true;
+    return !sameValue(spec, value === undefined ? spec.default : value, spec.default);
+  }
+
+  /* The doc line, unless it only repeats the box's own name: "attenuation" over
+     "Attenuation" is a line of panel spent saying nothing. */
+  function docLine(name, spec) {
+    const doc = (spec.doc || "").trim();
+    const squash = (s) => s.toLowerCase().replace(/[\s_]+/g, "");
+    return !doc || squash(doc) === squash(name) ? "" : doc;
+  }
+
+  /* A bound is worth a line only when it says something. Most quantities
+     cannot go negative and nothing else, and "range 0 … ∞" under every one of
+     them was a line of noise per field; that case is a "≥ 0" beside the unit. */
+  function rangeText(spec) {
+    if (spec.choices) return { line: "", inline: "" };
+    const finite = (v) => v !== undefined && v !== null && Number.isFinite(Number(v));
+    const lo = spec.min, hi = spec.max;
+    if (!finite(lo) && !finite(hi)) return { line: "", inline: "" };
+    if (Number(lo) === 0 && !finite(hi)) return { line: "", inline: "≥ 0" };
+    return { line: `${finite(lo) ? lo : "−∞"} … ${finite(hi) ? hi : "∞"}`, inline: "" };
+  }
+
+  function defaultText(spec) {
+    if (spec.type === "bool") return spec.default ? "on" : "off";
+    return `${fmt(spec.default)}${spec.unit ? " " + spec.unit : ""}`;
+  }
+
+  function fieldFor(name, spec, value, live = true, because = "", opts = {}) {
     const isBool = spec.type === "bool";
-    const shown = value === undefined ? spec.default : value;
+    const mixed = value === MIXED;
+    const shown = mixed ? undefined : value === undefined ? spec.default : value;
     /* No range line under a list: the options *are* the range, and printing
        "1 … 8" beside a list containing 1, 2, 4, 6, 8 states something false. */
-    const range = spec.choices
-      ? ""
-      : (spec.min !== undefined || spec.max !== undefined)
-      ? `${spec.min !== undefined ? spec.min : "−∞"} … ${spec.max !== undefined ? spec.max : "∞"}`
-      : "";
+    const range = rangeText(spec);
+    const unit = escapeHtml(spec.unit || "") +
+      (range.inline ? `<span class="bound">${range.inline}</span>` : "");
     /* Three kinds of control for three kinds of parameter. A flag is a switch.
        A parameter whose legal values are a *set* is a list — offering a text box
        for one is an invitation to type a value that will be refused, which is
        what "range 1 … 8" did to anyone who tried 3. Everything else is a
-       quantity on an interval, and a box is the only thing that can be. */
+       quantity on an interval, and a box is the only thing that can be.
+
+       The box stays a text box rather than type=number, which refuses "1e-3"
+       in some locales and drops trailing zeros; the arrows, the wheel and the
+       clamp are added in bindFields instead. */
     const off = live ? "" : " disabled";
     const control = isBool
       ? `<input class="toggle" type="checkbox" ${shown ? "checked" : ""}${off}
-                aria-label="${escapeHtml(name)}">`
+                ${mixed ? "data-mixed" : ""} aria-label="${escapeHtml(name)}">`
       : spec.choices
       ? `<span class="field-input">
            <select aria-label="${escapeHtml(name)}"${off}>
+             ${mixed ? `<option value="" selected disabled>mixed</option>` : ""}
              ${spec.choices.map((c) =>
-               `<option value="${c}"${Number(c) === Number(shown) ? " selected" : ""}>` +
+               `<option value="${c}"${!mixed && Number(c) === Number(shown) ? " selected" : ""}>` +
                `${escapeHtml(choiceLabel(name, c))}</option>`).join("")}
            </select>
-           <span class="unit">${escapeHtml(spec.unit || "")}</span>
+           <span class="unit">${unit}</span>
          </span>`
       : `<span class="field-input">
-           <input type="text" value="${fmt(shown)}" aria-label="${escapeHtml(name)}"${off}>
-           <span class="unit">${escapeHtml(spec.unit || "")}</span>
+           <input type="text" inputmode="decimal" value="${mixed ? "" : fmt(shown)}"
+                  ${mixed ? 'placeholder="mixed"' : ""} aria-label="${escapeHtml(name)}"${off}>
+           <span class="unit">${unit}</span>
          </span>`;
+    /* The dot and the reset say the same thing two ways: this is not what the
+       block ships with, and here is the way back. The reset keeps its slot when
+       idle so the box beside it does not jump as a value crosses the default. */
+    const changed = isChanged(spec, mixed ? MIXED : shown);
+    const reset = `<button type="button" class="field-btn field-reset${changed ? "" : " idle"}"
+        title="Reset to default (${escapeHtml(defaultText(spec))})"
+        aria-label="Reset ${escapeHtml(name)} to default">↺</button>`;
+    const sweep = opts.sweep && !isBool && !spec.choices
+      ? `<button type="button" class="field-btn field-sweep" title="Sweep ${escapeHtml(name)}"
+           aria-label="Sweep ${escapeHtml(name)}">⇅</button>`
+      : "";
+    const doc = docLine(name, spec);
     /* Greyed rather than hidden, and with the reason rather than only the
        state. A box that disappears takes the knowledge that it exists with it;
        a box that is simply grey leaves you guessing which switch owns it. */
-    return `<div class="field${live ? "" : " inert"}">
-        <div class="field-row"><label>${escapeHtml(name)}</label>${control}</div>
+    return `<div class="field${live ? "" : " inert"}${changed ? " changed" : ""}"
+                 data-param="${escapeHtml(name)}">
+        <div class="field-row"><label title="${escapeHtml(name)}">${escapeHtml(name)}</label>${sweep}${reset}${control}</div>
         ${!live ? `<p class="field-inert">no effect while ${escapeHtml(because)}</p>` : ""}
-        ${spec.doc ? `<p class="field-doc">${escapeHtml(spec.doc)}</p>` : ""}
-        ${range ? `<p class="field-range">range ${range}</p>` : ""}
+        ${doc ? `<p class="field-doc">${escapeHtml(doc)}</p>` : ""}
+        ${range.line ? `<p class="field-range">range ${range.line}</p>` : ""}
       </div>`;
   }
 
@@ -42559,30 +43090,103 @@ verdict, and DESIGN.md
     return `${flag} is ${negated ? "on" : "off"}`;
   }
 
-  function renderInspector(key, label, values) {
+  /* ---------- Groups -----------------------------------------------------
+     A long parameter list is filed under headings, and the headings are the
+     engine's: `group` on the Param, carried by the manifest. The page keeps no
+     table of which parameter goes where. Ungrouped parameters come first --
+     they are the ones changed every day -- then each group in the order it is
+     first declared, and `Advanced` last and folded, because that is what the
+     name means: set once per project and then out of the way. Which groups are
+     open is remembered per component type for the session. */
+  const GROUPS_KEY = "maiman-groups";
+  const GROUP_STATE = (() => {
+    try { return JSON.parse(sessionStorage.getItem(GROUPS_KEY) || "{}") || {}; }
+    catch { return {}; }
+  })();
+
+  function groupOpen(type, group) {
+    const saved = GROUP_STATE[`${type}|${group}`];
+    return saved === undefined ? group !== "Advanced" : saved === "open";
+  }
+
+  function setGroupOpen(type, group, open) {
+    GROUP_STATE[`${type}|${group}`] = open ? "open" : "closed";
+    try { sessionStorage.setItem(GROUPS_KEY, JSON.stringify(GROUP_STATE)); }
+    catch { /* private browsing: the choice lasts until the panel is rebuilt */ }
+  }
+
+  function groupedFields(m, values, opts) {
+    const order = [];
+    const members = new Map();
+    for (const [name, spec] of Object.entries(m.parameters)) {
+      const group = spec.group || "";
+      if (!members.has(group)) { members.set(group, []); order.push(group); }
+      members.get(group).push([name, spec]);
+    }
+    const rank = (g) => (g === "" ? 0 : g === "Advanced" ? 2 : 1);
+    order.sort((a, b) => rank(a) - rank(b));
+    const field = ([name, spec]) => fieldFor(name, spec, values && values[name],
+      applies(spec, m, values), conditionText(spec), opts);
+    return order.map((group) => {
+      const rows = members.get(group).map(field).join("");
+      if (!group) return rows;
+      const open = groupOpen(m.type, group);
+      /* A folded group still says when it hides an edit, so a changed value is
+         never invisible -- the count is only shown while it is folded, since an
+         open group shows the dots themselves. */
+      const changed = members.get(group)
+        .filter(([name, spec]) => isChanged(spec, values && values[name])).length;
+      return `<section class="insp-group" data-group="${escapeHtml(group)}"
+                 ${open ? "" : 'data-closed="true"'}>
+          <h3 class="side-title insp-group-head">
+            <button type="button" aria-expanded="${open}">
+              <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6"/></svg>
+              ${escapeHtml(group)}<span class="group-changed">${changed ? ` · ${changed} changed` : ""}</span>
+            </button>
+          </h3>
+          <div class="insp-group-body">${rows}</div>
+        </section>`;
+    }).join("");
+  }
+
+  /* What each kind of port carries, for the tooltip on a port row and a port
+     circle. One sentence per type, kept with the port types it describes. */
+  function portTitle(name, type, dir) {
+    const what = PORT_DESCRIPTION[type] || "a signal";
+    return `${name} · ${dir} · ${type} — ${dir === "in" ? "accepts" : "carries"} ${what}`;
+  }
+
+  function renderInspector(key, label, values, opts = {}) {
     const m = DATA.manifests[key];
+    const many = opts.nodes && opts.nodes.length > 1 ? opts.nodes : null;
     const ports = [
       ...Object.entries(m.ports.inputs).map(([n, t]) => [n, t, "in"]),
       ...Object.entries(m.ports.outputs).map(([n, t]) => [n, t, "out"])
     ];
+    const changed = Object.entries(m.parameters)
+      .filter(([name, spec]) => isChanged(spec, values && values[name])).length;
+    const chip = many ? `${many.length} blocks` : label;
+    const docs = `${DOCS_URL}/components/${encodeURIComponent(key)}`;
     inspector.innerHTML =
       `<div class="insp-title">
          <h2>${escapeHtml(m.name)}</h2>
          <div class="insp-meta">
-           ${label ? `<span class="chip">${escapeHtml(label)}</span>` : ""}
+           ${chip ? `<span class="chip" title="${escapeHtml(m.class + (many ? " · " + many.join(", ") : ""))}">${escapeHtml(chip)}</span>` : ""}
            <span>${escapeHtml(m.category)}</span>
            <span style="color:var(--ink-4)">v${escapeHtml(m.version)}</span>
+           <span class="insp-changed" id="insp-changed">${changed ? `${changed} changed` : ""}</span>
+           <a class="insp-docs" href="${escapeHtml(docs)}" title="The reference page for ${escapeHtml(m.name)}">Docs ↗</a>
          </div>
-         ${m.spectral && label ? `<button class="sweep-go insp-spectrum" type="button"
+         ${m.spectral && label && !many ? `<button class="sweep-go insp-spectrum" type="button"
              data-node="${escapeHtml(label)}">Show its S-matrix spectrum</button>` : ""}
        </div>
-       ${Object.entries(m.parameters)
-          .map(([n, s]) => fieldFor(n, s, values && values[n],
-                                    applies(s, m, values), conditionText(s))).join("")}
+       ${groupedFields(m, values, { sweep: Boolean(label) && !many })}
        <div class="field" style="border-bottom:0">
          <p class="side-title" style="margin-bottom:5px">Ports</p>
          ${ports.map(([n, t, dir]) => `
-           <div class="stat">
+           <div class="stat" title="${escapeHtml(portTitle(n, t, dir))}">
              <dt style="display:flex;align-items:center;gap:6px">
                <span style="width:6px;height:6px;border-radius:50%;background:${portVar(t)};
                             display:inline-block"></span>${escapeHtml(n)}
@@ -42590,7 +43194,22 @@ verdict, and DESIGN.md
              <dd style="color:var(--ink-4)">${dir} · ${escapeHtml(t)}</dd>
            </div>`).join("")}
        </div>`;
-    $("#sb-sel").textContent = `${m.name}${label ? " · " + label : ""} selected`;
+    $("#sb-sel").textContent = many
+      ? `${many.length} ${m.name} blocks selected`
+      : `${m.name}${label ? " · " + label : ""} selected`;
+    inspector.querySelector(".insp-docs").addEventListener("click", (event) => {
+      event.preventDefault();
+      openExternal(docs);
+    });
+    inspector.querySelectorAll(".insp-group").forEach((section) => {
+      const button = section.querySelector(".insp-group-head button");
+      button.addEventListener("click", () => {
+        const open = section.dataset.closed === "true";
+        if (open) delete section.dataset.closed; else section.dataset.closed = "true";
+        button.setAttribute("aria-expanded", String(open));
+        setGroupOpen(key, section.dataset.group, open);
+      });
+    });
     const spectrumButton = inspector.querySelector(".insp-spectrum");
     if (spectrumButton) {
       spectrumButton.addEventListener("click", () => {
@@ -42599,6 +43218,62 @@ verdict, and DESIGN.md
         runSmatrix();
       });
     }
+  }
+
+  /* After an edit, the dot, the reset, and the two counts follow the value
+     without rebuilding the panel -- a rebuild would take the focus out of the
+     box being stepped with the arrows. */
+  function refreshChanged(field, spec, value) {
+    const changed = isChanged(spec, value);
+    field.classList.toggle("changed", changed);
+    const reset = field.querySelector(".field-reset");
+    if (reset) reset.classList.toggle("idle", !changed);
+    const total = inspector.querySelectorAll(".field.changed").length;
+    const head = $("#insp-changed");
+    if (head) head.textContent = total ? `${total} changed` : "";
+    inspector.querySelectorAll(".insp-group").forEach((section) => {
+      const n = section.querySelectorAll(".field.changed").length;
+      section.querySelector(".group-changed").textContent = n ? ` · ${n} changed` : "";
+    });
+  }
+
+  const ALIGN_WORDS = {
+    left: "Left", centre: "Centre", right: "Right", top: "Top", middle: "Middle",
+    bottom: "Bottom", "dist-h": "Space across", "dist-v": "Space down"
+  };
+
+  /* Several blocks of different types have no form in common. What they share
+     is what can be done to any selection: delete it, duplicate it, line it up. */
+  function renderMixedSelection(nodes) {
+    const counts = new Map();
+    for (const n of nodes) {
+      const name = DATA.manifests[n.type].name;
+      counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    const summary = [...counts].map(([name, n]) => `${n} ${name}`).join(", ");
+    inspector.innerHTML =
+      `<div class="insp-title"><h2>${nodes.length} blocks selected</h2>
+         <div class="insp-meta"><span>${escapeHtml(summary)}</span></div></div>
+       <div class="field insp-actions">
+         <p class="field-doc">Different kinds of block have no parameters in common.
+         Select blocks of one kind to edit them together.</p>
+         <div class="insp-buttons">
+           <button type="button" class="sweep-go" data-act="duplicate">Duplicate</button>
+           <button type="button" class="sweep-go" data-act="delete">Delete</button>
+         </div>
+         <p class="side-title" style="margin:10px 0 5px">Align</p>
+         <div class="insp-buttons">
+           ${ALIGN_OPS.map((op) => `<button type="button" class="insp-align" data-align="${op}"${
+             alignAllowed(op) ? "" : " disabled"}>${
+             escapeHtml(ALIGN_WORDS[op])}</button>`).join("")}
+         </div>
+       </div>`;
+    $("#sb-sel").textContent = `${nodes.length} blocks selected — ${summary}`;
+    inspector.querySelector('[data-act="duplicate"]').addEventListener("click", duplicateWithWires);
+    inspector.querySelector('[data-act="delete"]').addEventListener("click", deleteSelection);
+    inspector.querySelectorAll(".insp-align").forEach((button) => {
+      button.addEventListener("click", () => alignSelection(button.dataset.align));
+    });
   }
 
   /* ---------- Editing a parameter -------------------------------------------
@@ -42661,39 +43336,126 @@ verdict, and DESIGN.md
     });
   }
 
-  function bindFields(nodeId) {
-    if (!nodeId) return;
-    const node = nodeById(nodeId);
-    if (!node) return;
-    const specs = DATA.manifests[node.type].parameters;
-    inspector.querySelectorAll(".field").forEach((field) => {
-      const label = field.querySelector("label");
-      const input = field.querySelector("input, select");
-      if (!label || !input) return;
-      const name = label.textContent;
-      const spec = specs[name];
-      if (!spec) return;
+  /* ---------- Stepping a number ---------------------------------------------
+     The step is derived from the value, never declared: one unit in the
+     second significant digit, `10^floor(log10|v|) / 10`. 80 km steps by 1,
+     0.2 dB/km by 0.01, 1550 nm by 100 -- coarse, which is what shift and alt
+     are for: ten steps and a tenth of one. Zero has no magnitude to read, so it
+     steps by 1. */
+  function stepFor(value) {
+    const v = Math.abs(Number(value));
+    if (!Number.isFinite(v) || v === 0) return 1;
+    return Math.pow(10, Math.floor(Math.log10(v))) / 10;
+  }
 
-      const commit = () => {
+  /* 0.1 + 0.2 is not 0.3 in binary, and a box that reads 0.30000000000000004
+     after one press of an arrow is a box nobody trusts again. */
+  const tidy = (x) => Number(x.toPrecision(12));
+
+  /* Inputs the keyboard can step, and how. Filled by bindFields, read by the
+     shortcut rows for the arrow keys, so the keys stay in SHORTCUTS. */
+  const FIELD_ACTIONS = new WeakMap();
+
+  function stepField(event, factor) {
+    const actions = FIELD_ACTIONS.get(event.target);
+    if (actions) actions.step(event.key === "ArrowUp" ? 1 : -1, factor);
+  }
+
+  /* Enter has already committed the box (the browser raises change on it);
+     this moves on to the next one, the way a form in a spreadsheet does. */
+  function nextField(event) {
+    const boxes = [...inspector.querySelectorAll(
+      ".field input:not(:disabled), .field select:not(:disabled)")]
+      .filter((box) => box.offsetParent !== null);
+    const at = boxes.indexOf(event.target);
+    const next = boxes[(at + 1) % boxes.length];
+    if (next && next !== event.target) {
+      event.target.blur();
+      next.focus();
+      if (next.select) next.select();
+    }
+  }
+
+  /* ---------- Run after each edit -------------------------------------------
+     For the loop of change one number, look at the eye, change it again: with
+     this on, a committed parameter edit starts a run 300 ms later. Edits inside
+     that time are one run, not several. A run already going is never
+     interrupted -- the next one waits for it, and only one ever waits, since a
+     second queued run would only compute the same graph twice. Structural edits
+     (a block added, a wire drawn) do not trigger it: a half-built graph is not
+     worth running and is usually one the engine would refuse. */
+  const AUTORUN_KEY = "maiman-autorun";
+  const AUTORUN_DELAY = 300;
+  const AUTORUN = {
+    on: (() => { try { return sessionStorage.getItem(AUTORUN_KEY) === "on"; } catch { return false; } })(),
+    timer: null,
+    queued: false
+  };
+
+  function showAutorun() {
+    $("#run-auto").hidden = !AUTORUN.on;
+  }
+
+  function toggleAutorun() {
+    AUTORUN.on = !AUTORUN.on;
+    try { sessionStorage.setItem(AUTORUN_KEY, AUTORUN.on ? "on" : "off"); }
+    catch { /* private browsing: on for this page only */ }
+    if (!AUTORUN.on) { clearTimeout(AUTORUN.timer); AUTORUN.timer = null; AUTORUN.queued = false; }
+    showAutorun();
+    flashHint(AUTORUN.on ? "each parameter edit now starts a run" : "run after edit is off");
+  }
+
+  function scheduleAutorun() {
+    if (!AUTORUN.on || !SESSION.api) return;
+    clearTimeout(AUTORUN.timer);
+    AUTORUN.timer = setTimeout(autorunNow, AUTORUN_DELAY);
+  }
+
+  function autorunNow() {
+    AUTORUN.timer = null;
+    if (SESSION.running) { AUTORUN.queued = true; return; }
+    runBtn.click();
+  }
+
+  /* Called when a run ends, however it ends. */
+  function autorunAfterRun() {
+    if (!AUTORUN.queued) return;
+    AUTORUN.queued = false;
+    scheduleAutorun();
+  }
+
+  function bindFields(nodeIds) {
+    if (!nodeIds) return;
+    const ids = Array.isArray(nodeIds) ? nodeIds : [nodeIds];
+    const nodes = ids.map(nodeById).filter(Boolean);
+    if (!nodes.length) return;
+    const node = nodes[0];
+    const specs = DATA.manifests[node.type].parameters;
+    inspector.querySelectorAll(".field[data-param]").forEach((field) => {
+      const name = field.dataset.param;
+      const spec = specs[name];
+      const input = field.querySelector("input, select");
+      if (!spec || !input) return;
+      if ("mixed" in input.dataset) input.indeterminate = true;
+      /* A run of arrow presses is one undo step, not twenty. */
+      let burst = false;
+
+      const commit = ({ stepping = false, value: given } = {}) => {
         let shared = [];
         let applied = null;   // declared out here: the hint below needs it
-        if (spec.type === "bool") {
-          node.params[name] = input.checked;
-          /* A flag may be the condition another parameter applies under, so the
-             panel is rebuilt rather than patched: the boxes it owns have to
-             grey or wake with it, and working out which ones here would be a
-             second copy of a rule the manifest already carries. */
-          if (gatesSomething(node.type, name)) {
-            SESSION.captions = {};
-            SESSION.live = false;
-            markDirty();
-            markProvenance();
-            drawGraph();
-            showNode(NODES.find((n) => n.id === node.id));
-            return;
+        let value = given;
+        if (value === undefined) {
+          if (spec.type === "bool") {
+            value = input.checked;
+          } else {
+            /* An untouched "mixed" box is not an edit; an emptied single box
+               is not a zero. */
+            const typed = input.value.trim();
+            if (typed === "" && input.placeholder === "mixed") return;
+            value = typed === "" ? NaN : Number(typed);
           }
-        } else {
-          const value = Number(input.value);
+        }
+        if (spec.type !== "bool") {
           applied = value;
           const bad = !Number.isFinite(value)
             || (spec.choices && !spec.choices.some((c) => Number(c) === value))
@@ -42701,32 +43463,118 @@ verdict, and DESIGN.md
             || (spec.max !== undefined && value > spec.max);
           field.classList.toggle("invalid", bad);
           if (bad) return;          // leave the last good value in the document
-          node.params[name] = value;
           input.value = spec.choices ? String(value) : fmt(value);
-          shared = spreadLinkWide(name, value, node.id);
+        } else {
+          input.checked = Boolean(value);
+          input.indeterminate = false;
         }
+        if (!nodes.some((n) => !sameValue(spec, valueOf(n.params, name, spec), value))) return;
+        /* An edit is undoable like any other. Every block being edited
+           together changes inside the one snapshot, so ctrl+Z takes back the
+           whole edit. */
+        if (!(stepping && burst)) snapshot();
+        burst = stepping;
+        for (const each of nodes) {
+          each.params[name] = value;
+          if (spec.type !== "bool") shared.push(...spreadLinkWide(name, value, each.id));
+        }
+        shared = [...new Set(shared)].filter((id) => !ids.includes(id));
         /* The canvas caption is drawn from these values, so it changes as they
            do — and a result on screen is now older than the graph that
            produced it, which the badge has to stop claiming otherwise. */
         SESSION.captions = {};
         SESSION.live = false;
-        /* A parameter edit takes no snapshot, so it says so itself. */
         markDirty();
         markProvenance();
         drawGraph();
+        scheduleAutorun();
+        /* A flag may be the condition another parameter applies under, so the
+           panel is rebuilt rather than patched: the boxes it owns have to grey
+           or wake with it, and working out which ones here would be a second
+           copy of a rule the manifest already carries. */
+        if (spec.type === "bool") {
+          if (gatesSomething(node.type, name)) {
+            showNode(NODES.find((n) => n.id === node.id));
+            return;
+          }
+        }
+        refreshChanged(field, spec, value);
         if (shared.length) {
           flashHint(`${name} = ${applied} applied to ${shared.join(", ")} as well`);
         }
       };
 
-      input.addEventListener("change", commit);
-      if (spec.type !== "bool") input.addEventListener("blur", commit);
+      input.addEventListener("change", () => commit());
+      if (spec.type !== "bool") {
+        input.addEventListener("blur", () => { burst = false; commit(); });
+      }
+
+      const reset = field.querySelector(".field-reset");
+      if (reset) reset.addEventListener("click", () => commit({ value: spec.default }));
+
+      const sweep = field.querySelector(".field-sweep");
+      if (sweep) sweep.addEventListener("click", () => sweepParameter(node.id, name));
+
+      if (spec.type === "bool" || spec.choices || input.tagName !== "INPUT") return;
+      FIELD_ACTIONS.set(input, {
+        step(direction, factor) {
+          if (input.disabled) return;
+          const typed = Number(input.value);
+          const base = input.value.trim() !== "" && Number.isFinite(typed)
+            ? typed : Number(valueOf(node.params, name, spec));
+          let next = tidy(base + direction * factor * stepFor(base));
+          /* Clamped to the declared bounds, and said: a box that silently
+             stops moving reads as a broken key. */
+          let limit = "";
+          if (spec.min !== undefined && next < spec.min) { next = spec.min; limit = "below"; }
+          if (spec.max !== undefined && next > spec.max) { next = spec.max; limit = "above"; }
+          if (limit) {
+            field.classList.add("clamped");
+            setTimeout(() => field.classList.remove("clamped"), 300);
+            flashHint(`${name} cannot go ${limit} ${fmt(next)}${spec.unit ? " " + spec.unit : ""}`);
+          }
+          commit({ stepping: true, value: next });
+        }
+      });
+      /* The wheel steps only a box that has the focus. Over any box it would
+         hijack the panel's own scrolling, which is the far commoner intent. */
+      input.addEventListener("wheel", (event) => {
+        if (document.activeElement !== input) return;
+        event.preventDefault();
+        const factor = event.shiftKey ? 10 : event.altKey ? 0.1 : 1;
+        FIELD_ACTIONS.get(input).step(event.deltaY < 0 ? 1 : -1, factor);
+      }, { passive: false });
     });
   }
 
+  /* The inspector shows one block, or every selected block of one type as one
+     form, or -- for a mixed selection -- the few things any selection can do.
+     A rebuild of the same blocks keeps the panel where it was scrolled to. */
+  let inspectorShowing = "";
   const showNode = (n) => {
-    renderInspector(n.type, n.label, VALUES[n.id]);
-    bindFields(n.id);
+    if (!n) return;
+    const picked = [...selection].map(nodeById).filter(Boolean);
+    const many = picked.length > 1 && picked.some((p) => p.id === n.id) ? picked : null;
+    const showing = many ? many.map((p) => p.id).join("|") : n.id;
+    const scroll = showing === inspectorShowing ? inspector.scrollTop : 0;
+    inspectorShowing = showing;
+    if (many && many.some((p) => p.type !== many[0].type)) {
+      renderMixedSelection(many);
+    } else if (many) {
+      const manifest = DATA.manifests[n.type];
+      const values = {};
+      for (const [name, spec] of Object.entries(manifest.parameters)) {
+        const first = valueOf(many[0].params, name, spec);
+        values[name] = many.every((p) => sameValue(spec, valueOf(p.params, name, spec), first))
+          ? first : MIXED;
+      }
+      renderInspector(n.type, null, values, { nodes: many.map((p) => p.id) });
+      bindFields(many.map((p) => p.id));
+    } else {
+      renderInspector(n.type, n.label, VALUES[n.id]);
+      bindFields(n.id);
+    }
+    inspector.scrollTop = scroll;
   };
 
   /* ---------- Plot colours ------------------------------------------------
@@ -44694,8 +45542,8 @@ verdict, and DESIGN.md
     [`${MOD}+shift+D`, "Duplicate the selection with the wires inside it",
       { mod: true, shift: true, key: "d", run: () => duplicateWithWires() }],
     ["delete", "Delete the selected block, wire or annotation", { key: "delete", run: () => deleteSelection() }],
-    [`${MOD}+enter`, "Run", { mod: true, key: "enter",
-      run: () => { if (!SESSION.running) runBtn.click(); } }],
+    [`${MOD}+enter`, "Run (in a parameter box: commit it, then run)", { mod: true, key: "enter",
+      inField: true, run: (event) => runFromKeys(event) }],
     [`${MOD}+=`, "Zoom in", { mod: true, key: "=", run: () => setZoom(zoom + 20) }],
     [`${MOD}+-`, "Zoom out", { mod: true, key: "-", run: () => setZoom(zoom - 20) }],
     [`${MOD}+0`, "Reset view (zoom and position)", { mod: true, key: "0", run: resetView }],
@@ -44720,6 +45568,18 @@ verdict, and DESIGN.md
         run: () => cycleSelection(-1) }],
     ["enter", "Edit the selected block's first parameter",
       { key: "enter", when: () => canvasFocused() && Boolean(selected), run: editFirstField }],
+    ["↑ / ↓", "Step the number in a parameter box",
+      { keys: ["arrowup", "arrowdown"], alt: false, inField: true,
+        when: (event) => FIELD_ACTIONS.has(event.target), run: (event) => stepField(event, 1) }],
+    ["shift+↑ / ↓", "Step it by ten",
+      { shift: true, keys: ["arrowup", "arrowdown"], inField: true,
+        when: (event) => FIELD_ACTIONS.has(event.target), run: (event) => stepField(event, 10) }],
+    ["alt+↑ / ↓", "Step it by a tenth",
+      { alt: true, keys: ["arrowup", "arrowdown"], inField: true,
+        when: (event) => FIELD_ACTIONS.has(event.target), run: (event) => stepField(event, 0.1) }],
+    ["enter", "In a parameter box: commit it and go to the next",
+      { key: "enter", inField: true, when: (event) => inspector.contains(event.target),
+        run: (event) => nextField(event) }],
     ["shift+F10", "Open the canvas menu (or the menu key)",
       { shift: true, key: "f10", run: () => openContextMenuFromKeys() }],
     ["V", "Select tool", { key: "v", run: () => setTool("select") }],
@@ -44732,6 +45592,18 @@ verdict, and DESIGN.md
     ["?", "Keyboard shortcuts", { key: "?", run: () => showShortcuts() }],
     ["esc", "Close a menu, cancel a wire, or stop a run", { key: "escape", run: onEscape }],
   ];
+
+  /* ctrl+Enter in a parameter box commits the box first: the run should be of
+     the number on screen, not the one before it. With Run after edit on, the
+     commit already starts one, so a second would only queue the same graph. */
+  function runFromKeys(event) {
+    const box = event && event.target;
+    if (box && inspector.contains(box) && /^(INPUT|SELECT)$/.test(box.tagName)) {
+      box.blur();
+      if (AUTORUN.on && SESSION.api) return;
+    }
+    if (!SESSION.running) runBtn.click();
+  }
 
   function onEscape() {
     if (helpDialog.open) { helpDialog.close(); return; }
@@ -44749,8 +45621,11 @@ verdict, and DESIGN.md
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
     /* Escape still works while typing — it is how you get out of a field — and
        nothing else does, or ctrl+S in the middle of a parameter would save
-       rather than commit. */
-    if (typing && event.key !== "Escape") return;
+       rather than commit. The exception is a parameter box in the inspector,
+       which answers to the rows marked `inField`: its arrows, Enter, and
+       ctrl+Enter. */
+    const inField = typing && inspector.contains(document.activeElement);
+    if (typing && event.key !== "Escape" && !inField) return;
     /* A menu that is open owns its own arrows and Enter. */
     if (openMenu && event.key !== "Escape" && !(event.ctrlKey || event.metaKey)) return;
     if (!ctxMenu.hidden && event.key !== "Escape") return;
@@ -44763,8 +45638,12 @@ verdict, and DESIGN.md
     const shift = menuKey || event.shiftKey;
     const mod = event.ctrlKey || event.metaKey;
     for (const [, , binding] of SHORTCUTS) {
+      if (typing && event.key !== "Escape" && !binding.inField) continue;
       if (Boolean(binding.mod) !== mod) continue;
       if (Boolean(binding.shift) !== shift) continue;
+      /* Only rows that name alt care about it, so a layout that needs alt to
+         type a character does not lose every other shortcut. */
+      if (binding.alt !== undefined && binding.alt !== event.altKey) continue;
       /* Backspace deletes too. It is not in the printed list because `delete`
          is the name of the action and offering two spellings of one row makes
          the panel longer without making it clearer. */
@@ -46864,6 +47743,8 @@ verdict, and DESIGN.md
     } else if (menu.name === "sim") {
       setRow("sim-run", { enabled: !SESSION.running });
       setRow("sim-stop", { enabled: SESSION.running });
+      /* Off disk there is no engine to run, so the switch would do nothing. */
+      setRow("sim-autorun", { enabled: Boolean(SESSION.api), ticked: AUTORUN.on });
     } else if (menu.name === "view") {
       setRow("view-zoom-in", { enabled: zoom < ZOOM_MAX });
       setRow("view-zoom-out", { enabled: zoom > ZOOM_MIN });
@@ -46950,6 +47831,7 @@ verdict, and DESIGN.md
   /* ---- Simulate ---- */
   onMenu("sim-run", () => { if (!SESSION.running) runBtn.click(); });
   onMenu("sim-stop", () => { if (SESSION.running) stopBtn.click(); });
+  onMenu("sim-autorun", toggleAutorun);
   onMenu("sim-sweep", () => $("#sweep-btn").click());
 
   /* ---- View ---- */
@@ -47021,10 +47903,10 @@ verdict, and DESIGN.md
       .map(([name]) => name);
   }
 
-  function fillSweepForm() {
+  function fillSweepForm(preferNode, preferParam) {
     const nodeSelect = $("#sw-node"), paramSelect = $("#sw-param");
     if (!nodeSelect) return;
-    const previous = nodeSelect.value;
+    const previous = preferNode || nodeSelect.value;
     nodeSelect.innerHTML = PROJECT.nodes
       .filter((n) => numericParams(n.type).length)
       .map((n) => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.id)} · ` +
@@ -47035,11 +47917,13 @@ verdict, and DESIGN.md
     } else if (selected && [...nodeSelect.options].some((o) => o.value === selected)) {
       nodeSelect.value = selected;
     }
-    fillSweepParams();
-    function fillSweepParams() {
+    fillSweepParams(preferParam);
+    /* Called with the parameter to land on, or as the block list's change
+       handler -- when what it is handed is the event, not a name. */
+    function fillSweepParams(prefer) {
       const node = nodeById(nodeSelect.value);
       if (!node) { paramSelect.innerHTML = ""; return; }
-      const before = paramSelect.value;
+      const before = (typeof prefer === "string" && prefer) || paramSelect.value;
       paramSelect.innerHTML = numericParams(node.type)
         .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
         .join("");
@@ -47273,21 +48157,38 @@ verdict, and DESIGN.md
   $("#smx-y").addEventListener("change", drawSmatrix);
 
   /* Start the range somewhere sensible: around the value the block already has,
-     inside whatever bounds the parameter declares. Someone sweeping launch
-     power does not want to type -30 and 0 every time, and a range that starts
-     outside the allowed one is a refusal waiting to happen. */
-  function seedSweepRange() {
+     inside whatever bounds the parameter declares. Half to twice the value,
+     because a sweep is usually asked "what if it were a lot less, or a lot
+     more"; from zero to ten steps when the value is zero and has no scale to
+     halve. A range that starts outside the allowed one is a refusal waiting to
+     happen, so the bounds win. */
+  function seedSweepRange({ steps = false } = {}) {
     const node = nodeById($("#sw-node").value);
     const name = $("#sw-param").value;
     if (!node || !name) return;
     const spec = DATA.manifests[node.type].parameters[name];
-    const current = Number(param(node.id, name));
-    const base = Number.isFinite(current) && current !== 0 ? Math.abs(current) : 1;
-    let from = current - base, to = current + base;
-    if (spec.min !== undefined) from = Math.max(from, spec.min);
-    if (spec.max !== undefined) to = Math.min(to, spec.max);
-    $("#sw-from").value = fmt(from);
-    $("#sw-to").value = fmt(to);
+    const v = Number(param(node.id, name));
+    let from = 0, to = 10 * stepFor(0);
+    if (Number.isFinite(v) && v !== 0) {
+      from = Math.min(v / 2, 2 * v);
+      to = Math.max(v / 2, 2 * v);
+    }
+    if (spec.min !== undefined) { from = Math.max(from, spec.min); to = Math.max(to, spec.min); }
+    if (spec.max !== undefined) { from = Math.min(from, spec.max); to = Math.min(to, spec.max); }
+    $("#sw-from").value = fmt(tidy(from));
+    $("#sw-to").value = fmt(tidy(to));
+    if (steps) $("#sw-steps").value = "9";
+  }
+
+  /* The ⇅ beside a number in the inspector: the sweep of that parameter of
+     that block, set up and waiting for its range to be checked. */
+  function sweepParameter(id, name) {
+    showTab("sens");
+    fillSweepForm(id, name);
+    seedSweepRange({ steps: true });
+    const from = $("#sw-from");
+    from.focus();
+    from.select();
   }
 
   function sweepValues() {
@@ -47434,7 +48335,52 @@ verdict, and DESIGN.md
     return [parts.slice(0, 2).join("."), ...parts.slice(2)];
   }
 
+  /* The numbers behind the curve, under it: one row per point, and the spread
+     across repeats when there were any. Copy puts the same rows on the
+     clipboard as CSV, for a spreadsheet or a report. */
+  function sweepRows() {
+    const series = sweepSeries(SWEEP.metric);
+    if (!SWEEP.axis || !series.length) return null;
+    const axis = `${SWEEP.axis.node}.${SWEEP.axis.parameter}`;
+    const head = SWEEP.runs > 1
+      ? [axis, `${SWEEP.metric} mean`, "min", "max"] : [axis, SWEEP.metric];
+    const cell = (v) => (v === null || v === undefined ? "" : String(Number(v.toPrecision(6))));
+    const rows = series.map((p) => SWEEP.runs > 1
+      ? [cell(p.x), cell(p.y), cell(p.lo), cell(p.hi)] : [cell(p.x), cell(p.y)]);
+    return { head, rows };
+  }
+
+  function fillSweepTable() {
+    const wrap = $("#sw-table-wrap"), copy = $("#sw-copy");
+    const table = sweepRows();
+    wrap.hidden = copy.hidden = !table;
+    if (!table) { $("#sw-table").innerHTML = ""; return; }
+    $("#sw-table").innerHTML =
+      `<thead><tr>${table.head.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>` +
+      `<tbody>${table.rows.map((r) =>
+        `<tr>${r.map((v) => `<td>${escapeHtml(v || "—")}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  }
+
+  function sweepCsv() {
+    const table = sweepRows();
+    if (!table) return "";
+    const quote = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+    return [table.head, ...table.rows].map((r) => r.map(quote).join(",")).join("\n") + "\n";
+  }
+
+  $("#sw-copy").addEventListener("click", async () => {
+    const text = sweepCsv();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      flashHint(`${sweepRows().rows.length} rows copied as CSV`);
+    } catch {
+      flashHint("the clipboard refused; select the table and copy it instead");
+    }
+  });
+
   function fillSweepSummary() {
+    fillSweepTable();
     const series = sweepSeries(SWEEP.metric).filter((p) => p.y !== null);
     const box = $("#s-summary");
     if (!box) return;
@@ -47572,7 +48518,10 @@ verdict, and DESIGN.md
     $("#kernel-dot").classList.toggle("busy", busy);
     $("#run-bar").dataset.on = String(busy);
     $("#run-bar").setAttribute("aria-hidden", String(!busy));
-    if (!busy) $("#run-fill").style.width = "0%";
+    if (!busy) {
+      $("#run-fill").style.width = "0%";
+      autorunAfterRun();
+    }
   }
 
   /* What the engine last said about where it had got to. The fraction is the
@@ -47977,6 +48926,7 @@ verdict, and DESIGN.md
   buildLegend();
   applyPanels();
   showTitle();
+  showAutorun();
   /* Before the first draw, so the schematic appears where it was left rather
      than appearing at the origin and jumping. */
   restoreView();

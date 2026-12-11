@@ -33,6 +33,6 @@ with no phase noise, so the beat is as narrow as the window allows.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `power` | `0.0` | dBm |  | Average output power |
-| `wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Centre of the sweep |
-| `sweep` | `1.0` | GHz | 0.0 …  | Optical frequency covered in one window |
+| `power` | `0.0` | dBm |  | Average output power. Typical: 0 to 10 dBm |
+| `wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Centre of the sweep. Typical: 1550 nm (C-band) |
+| `sweep` | `1.0` | GHz | 0.0 …  | Optical frequency covered in one window. Typical: 1 to 10 GHz for FMCW LiDAR |

@@ -98,14 +98,30 @@ class BackscatterFiber(Component):
     display_name = "Fiber with Backscatter"
     category = "Fiber"
 
-    length = Param(25.0, unit="km", min=0.0, max=500.0, doc="Length of glass the light can reach")
-    attenuation = Param(0.2, unit="dB/km", min=0.0, max=10.0, doc="Total loss, one way")
+    length = Param(
+        25.0,
+        unit="km",
+        min=0.0,
+        max=500.0,
+        doc="Length of glass the light can reach. Typical: 1 to 100 km for an OTDR trace",
+    )
+    attenuation = Param(
+        0.2,
+        unit="dB/km",
+        min=0.0,
+        max=10.0,
+        doc="Total loss, one way. Typical: 0.2 dB/km at 1550 nm, 0.35 at 1310 nm",
+    )
     scattering = Param(
         0.17,
         unit="dB/km",
         min=0.0,
         max=10.0,
-        doc="The part of the loss that is Rayleigh scattering",
+        doc=(
+            "The part of the loss that is Rayleigh scattering. Typical: 0.17 dB/km at 1550 nm, "
+            "0.31 at 1310 nm"
+        ),
+        group="Scattering",
     )
     capture = Param(
         0.0017,
@@ -113,24 +129,53 @@ class BackscatterFiber(Component):
         min=0.0,
         max=1.0,
         doc="Fraction of the scattered light the core guides back: (NA / n)^2 / 4.55",
+        group="Scattering",
     )
-    group_index = Param(1.468, unit="", min=1.0, max=4.0, doc="Sets how far a microsecond is")
-    splice_at = Param(0.0, unit="km", min=0.0, max=500.0, doc="Where a splice sits; 0 for none")
-    splice_loss = Param(0.0, unit="dB", min=0.0, max=20.0, doc="Loss of the splice, one way")
+    group_index = Param(
+        1.468,
+        unit="",
+        min=1.0,
+        max=4.0,
+        doc=(
+            "Sets how far a microsecond is. Typical: 1.468 for SSMF at 1550 nm, about 102 m per "
+            "microsecond of round trip"
+        ),
+    )
+    splice_at = Param(
+        0.0, unit="km", min=0.0, max=500.0, doc="Where a splice sits; 0 for none", group="Events"
+    )
+    splice_loss = Param(
+        0.0,
+        unit="dB",
+        min=0.0,
+        max=20.0,
+        doc="Loss of the splice, one way. Typical: 0.02 to 0.1 dB for a fusion splice",
+        group="Events",
+    )
     end_reflectance = Param(
         -14.7,
         unit="dB",
         max=0.0,
         doc="Fresnel reflection where the glass ends: -14.7 dB is a clean cleave in air",
+        group="Events",
     )
     break_at = Param(
-        0.0, unit="km", min=0.0, max=500.0, doc="Where the fibre is broken; 0 if it is whole"
+        0.0,
+        unit="km",
+        min=0.0,
+        max=500.0,
+        doc="Where the fibre is broken; 0 if it is whole",
+        group="Events",
     )
     break_reflectance = Param(
         -30.0,
         unit="dB",
         max=0.0,
-        doc="What a broken face reflects, if `break_at` is set: rougher than a cleave",
+        doc=(
+            "What a broken face reflects, if `break_at` is set: rougher than a cleave. Typical: "
+            "-20 to -50 dB"
+        ),
+        group="Events",
     )
 
     inputs = {"in": PortType.OPTICAL}

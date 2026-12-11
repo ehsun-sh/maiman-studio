@@ -59,22 +59,52 @@ class AmplifiedLine(Component):
     display_name = "Amplified Line"
     category = "Amplifiers"
 
-    spans = Param(10.0, unit="", min=1.0, max=1000.0, doc="Number of span-and-repeater pairs")
-    span_length = Param(80.0, unit="km", min=0.0, max=500.0, doc="Fibre between repeaters")
-    attenuation = Param(0.2, unit="dB/km", min=0.0, max=10.0, doc="Fibre loss")
-    noise_figure = Param(5.0, unit="dB", min=0.0, doc="Each repeater's noise figure")
+    spans = Param(
+        10.0,
+        unit="",
+        min=1.0,
+        max=1000.0,
+        doc="Number of span-and-repeater pairs. Typical: 5 to 30 on land, over 100 undersea",
+    )
+    span_length = Param(
+        80.0,
+        unit="km",
+        min=0.0,
+        max=500.0,
+        doc="Fibre between repeaters. Typical: 80 km on land, 50 to 70 km undersea",
+    )
+    attenuation = Param(
+        0.2,
+        unit="dB/km",
+        min=0.0,
+        max=10.0,
+        doc="Fibre loss. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.16 for pure-silica core",
+    )
+    noise_figure = Param(
+        5.0,
+        unit="dB",
+        min=0.0,
+        doc="Each repeater's noise figure. Typical: 4.5 to 6 dB for an EDFA",
+    )
     tilt = Param(
         0.05,
         unit="dB/THz",
-        doc="Each repeater's gain slope: how much more gain one terahertz lower down",
+        doc=(
+            "Each repeater's gain slope: how much more gain one terahertz lower down. Typical: 0 "
+            "for a flattened line"
+        ),
     )
-    centre = Param(1550.0, unit="nm", doc="Where the gain is exactly the span loss")
+    centre = Param(
+        1550.0,
+        unit="nm",
+        doc="Where the gain is exactly the span loss. Typical: 1550 nm, mid C-band",
+    )
     flatten = BoolParam(False, doc="A gain-flattening filter in every repeater")
     filter_loss = Param(
         1.0,
         unit="dB",
         min=0.0,
-        doc="Loss of each flattening filter, made up by its amplifier",
+        doc="Loss of each flattening filter, made up by its amplifier. Typical: 1 to 3 dB",
         applies_when="flatten",
     )
 

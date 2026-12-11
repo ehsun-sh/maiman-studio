@@ -54,8 +54,8 @@ what an automatic bias controller exists to null out.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `v_pi` | `4.0` | V | 0.0 …  | Voltage for a pi phase shift in one arm |
-| `bias_i` | `0.0` | V |  | I-arm bias error away from the null; leaks carrier |
-| `bias_q` | `0.0` | V |  | Q-arm bias error away from the null; leaks carrier |
+| `v_pi` | `4.0` | V | 0.0 …  | Voltage for a pi phase shift in one arm. Typical: 3 to 5 V for bulk lithium niobate, under 2 V for thin film |
+| `bias_i` | `0.0` | V |  | I-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias controller locked |
+| `bias_q` | `0.0` | V |  | Q-arm bias error away from the null; leaks carrier. Typical: 0 V with the bias controller locked |
 | `quadrature_error` | `0.0` | deg |  | Departure of the I/Q phase relationship from 90 degrees |
 | `insertion_loss` | `0.0` | dB | 0.0 …  | Excess loss, on top of the intrinsic 3 dB |

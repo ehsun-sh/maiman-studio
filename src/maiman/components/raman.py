@@ -60,11 +60,31 @@ class RamanAmplifiedSpan(Component):
     display_name = "Raman-Amplified Span"
     category = "Amplifiers"
 
-    length = Param(100.0, unit="km", min=0.0, max=500.0, doc="Span length")
-    attenuation = Param(0.2, unit="dB/km", min=0.0, max=10.0, doc="Loss at the signal")
-    pump_power = Param(500.0, unit="mW", min=0.0, max=5000.0, doc="Pump power launched")
-    pump_wavelength = Param(1450.0, unit="nm", min=1300.0, max=1550.0, doc="Pump wavelength")
-    pump_attenuation = Param(0.25, unit="dB/km", min=0.0, max=10.0, doc="Loss at the pump")
+    length = Param(100.0, unit="km", min=0.0, max=500.0, doc="Span length. Typical: 80 to 100 km")
+    attenuation = Param(
+        0.2,
+        unit="dB/km",
+        min=0.0,
+        max=10.0,
+        doc="Loss at the signal. Typical: 0.2 dB/km at 1550 nm",
+    )
+    pump_power = Param(
+        500.0, unit="mW", min=0.0, max=5000.0, doc="Pump power launched. Typical: 300 to 600 mW"
+    )
+    pump_wavelength = Param(
+        1450.0,
+        unit="nm",
+        min=1300.0,
+        max=1550.0,
+        doc="Pump wavelength. Typical: 1450 nm, 13 THz above a 1550 nm signal, at the gain peak",
+    )
+    pump_attenuation = Param(
+        0.25,
+        unit="dB/km",
+        min=0.0,
+        max=10.0,
+        doc="Loss at the pump. Typical: 0.25 dB/km at 1450 nm",
+    )
     counter_pumped = BoolParam(
         True, doc="Pump launched at the far end, against the signal; off is co-pumped"
     )
@@ -74,7 +94,9 @@ class RamanAmplifiedSpan(Component):
         min=0.0,
         doc="Raman gain slope C_R: 0.028 is SSMF, about 0.37 /W/km at the peak",
     )
-    temperature = Param(300.0, unit="K", min=1.0, doc="Sets the phonons' share of the noise")
+    temperature = Param(
+        300.0, unit="K", min=1.0, doc="Sets the phonons' share of the noise. Typical: 300 K"
+    )
 
     inputs = {"in": PortType.OPTICAL}
     outputs = {"out": PortType.OPTICAL}

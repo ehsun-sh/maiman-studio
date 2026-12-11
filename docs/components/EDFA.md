@@ -118,10 +118,10 @@ will not show.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `gain` | `20.0` | dB | 0.0 …  | Small-signal power gain |
-| `noise_figure` | `5.0` | dB | 0.0 …  | Noise figure |
+| `gain` | `20.0` | dB | 0.0 …  | Small-signal power gain. Typical: 15 to 30 dB for a line amplifier |
+| `noise_figure` | `5.0` | dB | 0.0 …  | Noise figure. Typical: 4.5 to 6 dB; 3 dB is the quantum limit |
 | `saturate` | `False` | flag |  | Compress the gain as the inversion depletes |
 | `saturation_power` | `17.0` | dBm |  | Output power at 3 dB gain compression, as a datasheet quotes it (only when `saturate` is on) |
 | `self_saturation` | `False` | flag |  | Let the amplifier's own ASE, forwards and backwards, deplete its inversion |
-| `center_wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Centre of the ASE band |
-| `bandwidth` | `4.0` | THz | 0.0 …  | Optical bandwidth over which ASE is emitted |
+| `center_wavelength` | `1550.0` | nm | 1200.0 … 1700.0 | Centre of the ASE band. Typical: 1550 nm (C-band) |
+| `bandwidth` | `4.0` | THz | 0.0 …  | Optical bandwidth over which ASE is emitted. Typical: 4 THz, about 32 nm, the C-band |

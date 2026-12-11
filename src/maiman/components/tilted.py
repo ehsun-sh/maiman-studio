@@ -82,7 +82,9 @@ class TiltedFiberBraggGrating(ScatteringDevice):
     index_modulation = Param(
         5e-4, unit="", min=0.0, max=1e-2, doc="Index modulation of the core, as for a Bragg grating"
     )
-    dc_compensated = BoolParam(True, doc="The writing held the average index flat")
+    dc_compensated = BoolParam(
+        True, doc="The writing held the average index flat", group="Advanced"
+    )
     fringe_visibility = Param(
         1.0,
         unit="",
@@ -90,11 +92,18 @@ class TiltedFiberBraggGrating(ScatteringDevice):
         max=1.0,
         doc="Fringe amplitude over the average index it sits on",
         applies_when="!dc_compensated",
+        group="Advanced",
     )
-    core_radius = Param(4.1, unit="um", min=0.5, max=50.0, doc="Core radius")
-    cladding_radius = Param(62.5, unit="um", min=5.0, max=500.0, doc="Cladding radius")
-    core_index = Param(1.4492, unit="", min=1.0, max=4.0, doc="Core refractive index")
-    cladding_index = Param(1.4440, unit="", min=1.0, max=4.0, doc="Cladding refractive index")
+    core_radius = Param(4.1, unit="um", min=0.5, max=50.0, doc="Core radius", group="Fibre")
+    cladding_radius = Param(
+        62.5, unit="um", min=5.0, max=500.0, doc="Cladding radius", group="Fibre"
+    )
+    core_index = Param(
+        1.4492, unit="", min=1.0, max=4.0, doc="Core refractive index", group="Fibre"
+    )
+    cladding_index = Param(
+        1.4440, unit="", min=1.0, max=4.0, doc="Cladding refractive index", group="Fibre"
+    )
     surrounding_index = Param(
         1.0,
         unit="",
@@ -106,13 +115,20 @@ class TiltedFiberBraggGrating(ScatteringDevice):
         False,
         doc="Let the glass disperse: silica cladding, germania-doped core, "
         "the indices above holding at 1550 nm",
+        group="Fibre",
     )
     vector = BoolParam(
         False,
         doc="Solve the true HE, EH, TE and TM modes: each polarization sees its own comb",
+        group="Advanced",
     )
     azimuthal_orders = Param(
-        6.0, unit="", min=0.0, max=20.0, doc="Highest azimuthal order of cladding mode coupled"
+        6.0,
+        unit="",
+        min=0.0,
+        max=20.0,
+        doc="Highest azimuthal order of cladding mode coupled",
+        group="Advanced",
     )
 
     inputs = {"in": PortType.OPTICAL}

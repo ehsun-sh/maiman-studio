@@ -87,12 +87,25 @@ class CoherentReceiver(Component):
     display_name = "Coherent Receiver"
     category = "Receivers"
 
-    responsivity = Param(0.8, unit="", min=0.0, doc="Responsivity R [A/W]")
+    responsivity = Param(
+        0.8,
+        unit="",
+        min=0.0,
+        doc="Responsivity R [A/W]. Typical: 0.8 to 1.0 A/W for InGaAs at 1550 nm",
+    )
     load_resistance = Param(
-        50.0, unit="", min=0.0, doc="Load resistance [ohm]", applies_when="thermal_noise"
+        50.0,
+        unit="",
+        min=0.0,
+        doc="Load resistance [ohm]. Typical: 50 ohm, or a TIA's transimpedance of a few kilohms",
+        applies_when="thermal_noise",
     )
     temperature = Param(
-        300.0, unit="", min=0.0, doc="Receiver temperature [K]", applies_when="thermal_noise"
+        300.0,
+        unit="",
+        min=0.0,
+        doc="Receiver temperature [K]. Typical: 300 K, room temperature",
+        applies_when="thermal_noise",
     )
     shot_noise = BoolParam(True, doc="Add LO-dominated shot noise")
     thermal_noise = BoolParam(True, doc="Add thermal (Johnson) noise")
@@ -457,7 +470,7 @@ class IQSampler(Component):
         unit="",
         min=0.0,
         max=1.0,
-        doc="Must match the transmitter's",
+        doc="Must match the transmitter's. Typical: 0.1 to 0.2 for a coherent link",
         applies_when="matched_filter",
     )
     filter_span = Param(
@@ -465,7 +478,7 @@ class IQSampler(Component):
         unit="",
         min=2.0,
         max=64.0,
-        doc="RRC length in symbols",
+        doc="RRC length in symbols. Typical: 16 to 32",
         applies_when="matched_filter",
     )
 

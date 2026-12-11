@@ -47,5 +47,5 @@ path rather than hidden inside a sampler.
 | `sample_offset` | `-1.0` |  |  | Sample instant within the symbol; -1 selects the midpoint |
 | `agc` | `True` | flag |  | Normalise the sampled symbols to unit mean power |
 | `matched_filter` | `False` | flag |  | Apply the receiver's root-raised-cosine half of the pulse shaping |
-| `roll_off` | `0.2` |  | 0.0 … 1.0 | Must match the transmitter's (only when `matched_filter` is on) |
-| `filter_span` | `16.0` |  | 2.0 … 64.0 | RRC length in symbols (only when `matched_filter` is on) |
+| `roll_off` | `0.2` |  | 0.0 … 1.0 | Must match the transmitter's. Typical: 0.1 to 0.2 for a coherent link (only when `matched_filter` is on) |
+| `filter_span` | `16.0` |  | 2.0 … 64.0 | RRC length in symbols. Typical: 16 to 32 (only when `matched_filter` is on) |

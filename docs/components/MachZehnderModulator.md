@@ -46,7 +46,7 @@ sample. That refinement lives entirely in this block.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `v_pi` | `4.0` | V | 0.0 …  | Voltage for a pi phase shift (drive to null) |
-| `v_bias` | `0.0` | V |  | DC bias added to the drive voltage |
-| `extinction_ratio` | `30.0` | dB | 0.0 …  | On/off power ratio |
-| `insertion_loss` | `0.0` | dB | 0.0 …  | Loss at peak transmission |
+| `v_pi` | `4.0` | V | 0.0 …  | Voltage for a pi phase shift (drive to null). Typical: 3 to 5 V for lithium niobate |
+| `v_bias` | `0.0` | V |  | DC bias added to the drive voltage. Typical: V_pi/2, quadrature, for on-off keying; 0 V is the peak |
+| `extinction_ratio` | `30.0` | dB | 0.0 …  | On/off power ratio. Typical: 20 to 35 dB for lithium niobate, 10 to 25 for silicon |
+| `insertion_loss` | `0.0` | dB | 0.0 …  | Loss at peak transmission. Typical: 3 to 6 dB for lithium niobate |

@@ -1350,7 +1350,7 @@ def function_body(name: str) -> str:
     return f"function {name}({rest}{chr(10)}  }}"
 
 
-def run_js(names: list[str], expression: str, **globals_: Any) -> Any:
+def run_js(names: list[str], expression: str, prelude: str = "", **globals_: Any) -> Any:
     """Evaluate the page's own functions under Node, with the globals they read.
 
     Pure functions only: a rule such as "copy keeps only the wires inside the
@@ -1364,6 +1364,7 @@ def run_js(names: list[str], expression: str, **globals_: Any) -> Any:
     if node is None:
         pytest.skip("needs Node to run the page's functions")
     lines = [f"const {key} = {json.dumps(value)};" for key, value in globals_.items()]
+    lines += [prelude]
     lines += [function_body(name) for name in names]
     lines.append(f"process.stdout.write(JSON.stringify({expression}));")
     done = subprocess.run(
@@ -1691,3 +1692,229 @@ def test_the_sensitivity_readouts_are_cleared_with_the_reference_they_describe()
     for name in ("newProject", "loadProject"):
         body = function_body(name)
         assert body.index("SWEEP.points = null;") < body.index("clearReadouts();"), name
+
+
+# --------------------------------------------------------------------------
+# Phase 2: the inspector and the parameter loop
+# --------------------------------------------------------------------------
+
+#: The page's own definitions these tests run, which are arrows rather than
+#: functions and so cannot be sliced out by name.
+INSPECTOR_PRELUDE = """
+const MIXED = Symbol("mixed");
+const sameValue = (spec, a, b) =>
+  spec.type === "bool" ? Boolean(a) === Boolean(b) : Number(a) === Number(b);
+"""
+
+
+def test_the_inspector_groups_what_the_manifest_groups() -> None:
+    """Headings come from `group` on the Param, never from a table in the page."""
+    text = studio_text()
+    body = function_body("groupedFields")
+    assert "spec.group" in body
+    assert 'g === "Advanced" ? 2' in body, "Advanced is not sorted last"
+    assert 'group !== "Advanced"' in function_body("groupOpen"), "Advanced does not start folded"
+    assert 'GROUPS_KEY = "maiman-groups"' in text
+    assert "sessionStorage.setItem(GROUPS_KEY" in function_body("setGroupOpen")
+    assert "groupedFields(m, values" in function_body("renderInspector")
+    # The page and the manifest agree that groups exist at all.
+    assert embedded()["manifests"]["Fiber"]["parameters"]["dispersion"]["group"] == "Dispersion"
+
+
+def test_the_page_keeps_no_table_of_parameter_groups() -> None:
+    """The same rot as a table of gated parameters, closed off the same way.
+
+    `Advanced` is named because it means something to the page (folded, last);
+    any other group name in the script would be a copy of the engine's filing.
+    """
+    text = studio_text()
+    script = re.sub(r'<script id="maiman-data".*?</script>', "", text, flags=re.S).split(
+        "<script>", 1
+    )[1]
+    groups = {
+        spec["group"]
+        for manifest in embedded()["manifests"].values()
+        for spec in manifest["parameters"].values()
+        if spec.get("group")
+    }
+    named = sorted(g for g in groups - {"Advanced"} if f'"{g}"' in script)
+    assert not named, f"the page names parameter groups itself: {named}"
+
+
+def test_a_collapsed_group_says_when_it_hides_an_edit() -> None:
+    """A folded group with a changed value in it counts them on its header."""
+    text = studio_text()
+    body = function_body("groupedFields")
+    assert "changed" in body and "group-changed" in body
+    assert '.insp-group:not([data-closed="true"]) .group-changed { display: none; }' in text
+    assert ".group-changed" in function_body("refreshChanged"), "the count goes stale after an edit"
+    # The rebuild after a flag keeps the panel where it was scrolled to.
+    assert "inspector.scrollTop = scroll" in text
+
+
+def test_a_parameter_can_be_stepped_from_the_keyboard() -> None:
+    """Arrows step, shift by ten, alt by a tenth; the wheel only on a focused box."""
+    steps = run_js(["stepFor"], "[80, 0.2, 1550, 0, -3, 0.005].map(stepFor)")
+    assert steps == pytest.approx([1, 0.01, 100, 1, 0.1, 0.0001])
+
+    text = studio_text()
+    shortcuts = text.split("const SHORTCUTS = [", 1)[1].split("\n  ];", 1)[0]
+    assert "stepField(event, 1)" in shortcuts
+    assert "stepField(event, 10)" in shortcuts
+    assert "stepField(event, 0.1)" in shortcuts
+    assert "nextField(event)" in shortcuts, "Enter does not move to the next field"
+    bind = function_body("bindFields")
+    assert "FIELD_ACTIONS.set(input" in bind
+    assert "document.activeElement !== input" in bind, "the wheel steps a box it is only over"
+    assert "cannot go ${limit}" in bind, "a clamp is silent"
+    assert 'inputmode="decimal"' in function_body("fieldFor")
+    # The keydown handler lets the inspector's own rows through while typing.
+    assert 'if (typing && event.key !== "Escape" && !binding.inField) continue;' in text
+
+
+def test_an_edited_parameter_shows_that_it_was_edited() -> None:
+    """A dot, a reset to the declared default, and a count in the header."""
+    changed = run_js(
+        ["isChanged"],
+        "[isChanged(S, 0.2), isChanged(S, 0.3), isChanged(S, undefined), isChanged(S, MIXED),"
+        " isChanged(B, true), isChanged(B, false)]",
+        prelude=INSPECTOR_PRELUDE,
+        S={"type": "float", "default": 0.2},
+        B={"type": "bool", "default": True},
+    )
+    assert changed == [False, True, False, True, False, True]
+    field = function_body("fieldFor")
+    assert 'changed ? " changed" : ""' in field
+    assert "Reset to default (" in field
+    assert "insp-changed" in function_body("renderInspector")
+    bind = function_body("bindFields")
+    assert "commit({ value: spec.default })" in bind, "reset bypasses the edit path"
+    assert "snapshot()" in bind, "a parameter edit is not undoable"
+
+
+def test_run_after_edit_coalesces_and_never_stacks_runs() -> None:
+    """Five quick edits are one run; edits during a run queue one more, never two."""
+    prelude = """
+let clock = 0, nextId = 1, clicks = 0;
+const timers = new Map();
+const setTimeout = (fn, ms) => {
+  const id = nextId++;
+  timers.set(id, { fn, at: clock + ms });
+  return id;
+};
+const clearTimeout = (id) => { timers.delete(id); };
+function advance(ms) {
+  clock += ms;
+  for (const [id, t] of [...timers]) if (t.at <= clock) { timers.delete(id); t.fn(); }
+}
+const AUTORUN = { on: true, timer: null, queued: false };
+const AUTORUN_DELAY = 300;
+const SESSION = { api: true, running: false };
+const runBtn = { click() { clicks += 1; SESSION.running = true; } };
+"""
+    result = run_js(
+        ["scheduleAutorun", "autorunNow", "autorunAfterRun"],
+        """(() => {
+          for (let i = 0; i < 5; i += 1) { scheduleAutorun(); advance(100); }
+          advance(300);
+          const first = clicks;
+          scheduleAutorun(); advance(300); scheduleAutorun(); advance(300);
+          const during = clicks;
+          SESSION.running = false; autorunAfterRun(); advance(300);
+          return [first, during, clicks, AUTORUN.queued];
+        })()""",
+        prelude=prelude,
+    )
+    assert result == [1, 1, 2, False]
+    text = studio_text()
+    assert "autorunAfterRun()" in function_body("setBusy"), "a queued run is never started"
+    assert 'id="sim-autorun"' in text and 'onMenu("sim-autorun", toggleAutorun)' in text
+    assert 'AUTORUN_KEY = "maiman-autorun"' in text
+    assert 'id="run-auto"' in text
+    # Structural edits never start one: only the parameter paths schedule it.
+    assert "scheduleAutorun()" not in function_body("addComponent")
+    assert "scheduleAutorun()" not in function_body("afterEdit")
+
+
+def test_the_field_text_says_only_what_it_needs_to() -> None:
+    """No doc that repeats the name, no "range 0 … ∞" line under every box."""
+    doc = run_js(
+        ["docLine"],
+        '[docLine("attenuation", {doc: "Attenuation"}), docLine("length", {doc: ""}),'
+        ' docLine("gain", {doc: "Small-signal power gain"})]',
+    )
+    assert doc == ["", "", "Small-signal power gain"]
+    ranges = run_js(
+        ["rangeText"],
+        "[rangeText({min: 0}), rangeText({min: 0, max: 1}), rangeText({}),"
+        " rangeText({min: 1, choices: [1, 2]})]",
+    )
+    assert ranges[0] == {"line": "", "inline": "≥ 0"}
+    assert ranges[1] == {"line": "0 … 1", "inline": ""}
+    assert ranges[2] == {"line": "", "inline": ""}
+    assert ranges[3] == {"line": "", "inline": ""}
+
+
+def test_the_inspector_links_to_the_reference_and_explains_ports() -> None:
+    """A Docs link per block and a sentence per port type, both from one place."""
+    text = studio_text()
+    render = function_body("renderInspector")
+    assert "${DOCS_URL}/components/" in render
+    assert "openExternal(docs)" in render
+    assert "m.class" in render, "the chip does not carry the class path"
+    nav = (ROOT / "docs" / "nav.yml").read_text(encoding="utf-8")
+    assert "components/<Class>.md at /docs/components/<Class>" in nav
+    for name in embedded()["manifests"]:
+        assert (ROOT / "docs" / "components" / f"{name}.md").exists(), f"no reference page {name}"
+    declared = re.search(r"const PORT_TYPES = \[([^\]]*)\]", text)
+    assert declared
+    described = text.split("const PORT_DESCRIPTION = {", 1)[1].split("};", 1)[0]
+    for port in re.findall(r'"(\w+)"', declared.group(1)):
+        assert f"{port}:" in described, f"no description for {port} ports"
+    assert "portTitle(name, type" in text, "the canvas ports do not use it"
+
+
+def test_a_sweep_can_be_started_from_the_parameter_it_varies() -> None:
+    """⇅ beside a number opens the sweep of that parameter, seeded from its value."""
+    text = studio_text()
+    assert "field-sweep" in function_body("fieldFor")
+    assert "sweepParameter(node.id, name)" in function_body("bindFields")
+    sweep = function_body("sweepParameter")
+    assert "fillSweepForm(id, name)" in sweep
+    assert "seedSweepRange({ steps: true })" in sweep
+    assert '$("#sw-from")' in sweep
+    seed = function_body("seedSweepRange")
+    assert "v / 2" in seed and "2 * v" in seed and "10 * stepFor(0)" in seed
+    # The form is a row across the top of the pane, with a table under the plot.
+    assert 'class="sweep-form sweep-bar"' in text
+    assert 'id="sw-table"' in text and 'id="sw-copy"' in text
+    assert "fillSweepTable()" in function_body("fillSweepSummary")
+
+
+def test_blocks_of_one_type_can_be_edited_together() -> None:
+    """One form for several blocks of one type; one undo step for the edit."""
+    text = studio_text()
+    show = text.split("const showNode = (n) => {", 1)[1].split("\n  };", 1)[0]
+    assert "MIXED" in show and "renderMixedSelection(many)" in show
+    bind = function_body("bindFields")
+    assert bind.count("snapshot()") == 1, "an edit of several blocks takes several snapshots"
+    assert "for (const each of nodes)" in bind
+    assert 'placeholder="mixed"' in function_body("fieldFor")
+    mixed = function_body("renderMixedSelection")
+    for action in ("duplicateWithWires", "deleteSelection", "alignSelection"):
+        assert action in mixed, f"a mixed selection cannot {action}"
+
+
+def test_the_palette_explains_a_block_before_it_is_added() -> None:
+    """A tooltip from the docstring, a Recent section, and search by port type."""
+    from maiman import manifests
+
+    for name, manifest in manifests().items():
+        assert manifest["summary"], f"{name} has no docstring sentence for its tooltip"
+        assert "\n" not in manifest["summary"]
+    text = studio_text()
+    assert "m.summary" in function_body("showPaletteTip")
+    assert "TIP_DELAY = 400" in text
+    assert 'RECENT_KEY = "maiman-recent-types"' in text
+    assert "rememberRecent(type)" in function_body("addComponent")
+    assert "m.ports.inputs" in function_body("paletteWords")

@@ -41,4 +41,4 @@ studied rather than merely described.
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `sample_offset` | `-1.0` |  |  | Instant within the symbol; -1 finds it from the eye opening |
-| `threshold` | `-1.0` |  |  | Decision level [A]; negative finds it blind from the samples |
+| `threshold` | `-1.0` |  |  | Decision level [A]; negative finds it blind from the samples. Typical: -1, blind |

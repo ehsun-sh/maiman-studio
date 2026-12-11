@@ -137,6 +137,7 @@ class FiberBraggGrating(ScatteringDevice):
         min=1.0,
         max=20000.0,
         doc="Pieces the transfer-matrix model cuts the grating into",
+        group="Advanced",
     )
 
     #: Writing a fringe raises the average index under it too. A compensated
@@ -144,7 +145,9 @@ class FiberBraggGrating(ScatteringDevice):
     #: grating reflects; an uncompensated one reflects ``dn_avg / n_eff`` of it
     #: higher, with ``dn_avg = index_modulation / fringe_visibility`` -- 0.107 nm
     #: at 1e-4 and full visibility -- and an apodized one chirps itself.
-    dc_compensated = BoolParam(True, doc="The writing held the average index flat")
+    dc_compensated = BoolParam(
+        True, doc="The writing held the average index flat", group="Advanced"
+    )
     fringe_visibility = Param(
         1.0,
         unit="",
@@ -152,6 +155,7 @@ class FiberBraggGrating(ScatteringDevice):
         max=1.0,
         doc="Fringe amplitude over the average index it sits on",
         applies_when="!dc_compensated",
+        group="Advanced",
     )
 
     #: A break in the periodicity, which puts a transmission window in the middle
@@ -160,12 +164,15 @@ class FiberBraggGrating(ScatteringDevice):
     #: window is 0.7 pm wide and reaches full transmission; moving it off centre
     #: makes the two halves unequal mirrors and the resonance dies, measured at
     #: 1.000, 0.705 and 0.099 for positions 0.5, 0.45 and 0.35.
-    phase_shifted = BoolParam(False, doc="Break the periodicity once, partway along")
+    phase_shifted = BoolParam(
+        False, doc="Break the periodicity once, partway along", group="Phase shift"
+    )
     phase_shift = Param(
         math.pi,
         unit="rad",
         doc="Size of the jump; pi puts the window on the Bragg wavelength",
         applies_when="phase_shifted",
+        group="Phase shift",
     )
     phase_shift_position = Param(
         0.5,
@@ -174,6 +181,7 @@ class FiberBraggGrating(ScatteringDevice):
         max=1.0,
         doc="Where along the length it happens, 0 at the input face",
         applies_when="phase_shifted",
+        group="Phase shift",
     )
 
     #: **What makes it a sensor.** A grating's period is a length, a length
@@ -182,10 +190,16 @@ class FiberBraggGrating(ScatteringDevice):
     #: thermometer, with nothing added to the fibre. See
     #: :func:`maiman.photonics.bragg_shift`.
     strain = Param(
-        0.0, unit="ustrain", doc="Fractional elongation in millionths, positive in tension"
+        0.0,
+        unit="ustrain",
+        doc="Fractional elongation in millionths, positive in tension",
+        group="Strain and temperature",
     )
     temperature_change = Param(
-        0.0, unit="K", doc="Departure from the temperature bragg_wavelength was quoted at"
+        0.0,
+        unit="K",
+        doc="Departure from the temperature bragg_wavelength was quoted at",
+        group="Strain and temperature",
     )
     photoelastic_constant = Param(
         SILICA_PHOTOELASTIC,
@@ -193,24 +207,29 @@ class FiberBraggGrating(ScatteringDevice):
         min=0.0,
         max=1.0,
         doc="p_e: how much the index change cancels the stretch",
+        group="Strain and temperature",
     )
     thermal_sensitivity = Param(
         SILICA_THERMAL_SENSITIVITY,
         unit="1/K",
         min=0.0,
         doc="alpha + xi; a coating raises it, often two- or threefold",
+        group="Strain and temperature",
     )
 
     #: Writing switched on and off along the length, which turns the one peak
     #: into a comb of them spaced by ``lambda**2 / (2 n_eff * sampling period)``.
     #: The superstructure grating: one device addressing a whole band.
-    sampled = BoolParam(False, doc="Erase the grating periodically, for a comb of peaks")
+    sampled = BoolParam(
+        False, doc="Erase the grating periodically, for a comb of peaks", group="Sampling"
+    )
     sample_periods = Param(
         10.0,
         unit="",
         min=1.0,
         doc="Sampling periods along the length; sets the comb spacing",
         applies_when="sampled",
+        group="Sampling",
     )
     sample_duty = Param(
         0.5,
@@ -219,6 +238,7 @@ class FiberBraggGrating(ScatteringDevice):
         max=1.0,
         doc="Written fraction of each period; 1 is not sampled at all",
         applies_when="sampled",
+        group="Sampling",
     )
 
     inputs = {"in": PortType.OPTICAL}

@@ -53,71 +53,151 @@ class DirectlyModulatedLaser(Component):
     display_name = "Directly Modulated Laser"
     category = "Optical Sources"
 
-    bias_current = Param(35.0, unit="mA", min=0.0, doc="Current with no drive applied")
+    bias_current = Param(
+        35.0,
+        unit="mA",
+        min=0.0,
+        doc="Current with no drive applied. Typical: 30 to 60 mA, well above threshold",
+    )
     transconductance = Param(
-        25.0, unit="mA/V", min=0.0, doc="Drive current per volt of input waveform"
+        25.0,
+        unit="mA/V",
+        min=0.0,
+        doc="Drive current per volt of input waveform. Typical: 20 mA/V, a 50 ohm load",
     )
-    wavelength = Param(1310.0, unit="nm", min=1200.0, max=1700.0, doc="Emission wavelength")
+    wavelength = Param(
+        1310.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Emission wavelength. Typical: 1310 nm (O-band), or 1550 nm",
+    )
     linewidth_enhancement = Param(
-        4.0, unit="", min=0.0, max=10.0, doc="alpha: how far the index moves with the gain"
+        4.0,
+        unit="",
+        min=0.0,
+        max=10.0,
+        doc="alpha: how far the index moves with the gain. Typical: 3 to 6 for a DFB",
+        group="Rate equations",
     )
-    confinement = Param(0.3, unit="", min=0.01, max=1.0, doc="Mode overlap with the active region")
-    gain_slope = Param(2.1e-12, unit="", min=1e-14, max=1e-10, doc="g0 = v_g dg/dN [m^3/s]")
+    confinement = Param(
+        0.3,
+        unit="",
+        min=0.01,
+        max=1.0,
+        doc="Mode overlap with the active region. Typical: 0.1 to 0.4 for a quantum-well laser",
+        group="Rate equations",
+    )
+    gain_slope = Param(
+        2.1e-12, unit="", min=1e-14, max=1e-10, doc="g0 = v_g dg/dN [m^3/s]", group="Rate equations"
+    )
     transparency_density = Param(
-        1.0e24, unit="", min=1e22, max=1e26, doc="N_t [1/m^3]: where absorption stops"
+        1.0e24,
+        unit="",
+        min=1e22,
+        max=1e26,
+        doc="N_t [1/m^3]: where absorption stops",
+        group="Rate equations",
     )
-    carrier_lifetime = Param(1.0, unit="ns", min=0.01, max=100.0, doc="tau_n")
-    photon_lifetime = Param(2.5, unit="ps", min=0.1, max=100.0, doc="tau_p: the cavity's loss")
+    carrier_lifetime = Param(
+        1.0, unit="ns", min=0.01, max=100.0, doc="tau_n. Typical: 1 to 3 ns", group="Rate equations"
+    )
+    photon_lifetime = Param(
+        2.5,
+        unit="ps",
+        min=0.1,
+        max=100.0,
+        doc="tau_p: the cavity's loss. Typical: 1 to 3 ps",
+        group="Rate equations",
+    )
     gain_compression = Param(
-        1.5e-23, unit="", min=0.0, max=1e-20, doc="epsilon [m^3]: damps the ringing"
+        1.5e-23,
+        unit="",
+        min=0.0,
+        max=1e-20,
+        doc="epsilon [m^3]: damps the ringing",
+        group="Rate equations",
     )
     spontaneous_coupling = Param(
-        1e-4, unit="", min=0.0, max=1e-2, doc="beta: spontaneous emission into the mode"
+        1e-4,
+        unit="",
+        min=0.0,
+        max=1e-2,
+        doc="beta: spontaneous emission into the mode. Typical: 1e-5 to 1e-4",
+        group="Rate equations",
     )
-    active_volume = Param(9.0e-17, unit="", min=1e-19, max=1e-14, doc="V [m^3]")
+    active_volume = Param(
+        9.0e-17, unit="", min=1e-19, max=1e-14, doc="V [m^3]", group="Rate equations"
+    )
     output_coupling = Param(
-        0.2, unit="", min=0.001, max=1.0, doc="Photons out of the facet that reach the fibre"
+        0.2,
+        unit="",
+        min=0.001,
+        max=1.0,
+        doc="Photons out of the facet that reach the fibre. Typical: 0.2 to 0.5",
+        group="Rate equations",
     )
     substeps = Param(
         16.0,
         unit="",
         min=1.0,
         max=1024.0,
-        doc="Integration steps per sample; the ringing needs them",
+        doc=(
+            "Integration steps per sample; the ringing needs them. Typical: 16; raise it if "
+            "doubling it changes the output"
+        ),
+        group="Rate equations",
     )
     thermal = BoolParam(
-        False,
-        doc="Let the junction warm and the line drift with it",
+        False, doc="Let the junction warm and the line drift with it", group="Thermal"
     )
     thermal_resistance = Param(
-        45.0, unit="K/W", min=0.0, max=1000.0, doc="Junction to case", applies_when="thermal"
+        45.0,
+        unit="K/W",
+        min=0.0,
+        max=1000.0,
+        doc="Junction to case. Typical: 30 to 100 K/W for a DFB chip on a submount",
+        applies_when="thermal",
+        group="Thermal",
     )
     thermal_time_constant = Param(
         1.0,
         unit="us",
         min=0.001,
         max=1e4,
-        doc="How fast the junction follows",
+        doc="How fast the junction follows. Typical: 0.1 to 10 us",
         applies_when="thermal",
+        group="Thermal",
     )
     wavelength_drift = Param(
         0.09,
         unit="nm/K",
         min=0.0,
         max=1.0,
-        doc="How far the line moves per kelvin: a DFB's grating",
+        doc=(
+            "How far the line moves per kelvin: a DFB's grating. Typical: 0.08 to 0.1 nm/K for a "
+            "DFB, 0.3 to 0.5 for a Fabry-Perot"
+        ),
         applies_when="thermal",
+        group="Thermal",
     )
     junction_voltage = Param(
-        0.9, unit="V", min=0.0, max=5.0, doc="The diode's forward drop", applies_when="thermal"
+        0.9,
+        unit="V",
+        min=0.0,
+        max=5.0,
+        doc="The diode's forward drop. Typical: 0.8 to 1.0 V for InP lasers",
+        applies_when="thermal",
+        group="Thermal",
     )
     series_resistance = Param(
         5.0,
         unit="ohm",
         min=0.0,
         max=100.0,
-        doc="In series with the junction",
+        doc="In series with the junction. Typical: 3 to 10 ohm",
         applies_when="thermal",
+        group="Thermal",
     )
     #: The stage behind the junction's own, summed with it as a Foster network.
     #: Zero, the default, is no second stage: the rise is then above the case.
@@ -128,14 +208,16 @@ class DirectlyModulatedLaser(Component):
         max=1000.0,
         doc="Case to heatsink, behind the junction's own stage; 0 leaves the case fixed",
         applies_when="thermal",
+        group="Thermal",
     )
     package_time_constant = Param(
         100.0,
         unit="us",
         min=0.001,
         max=1e6,
-        doc="How fast the package follows",
+        doc="How fast the package follows. Typical: 100 us to a few ms",
         applies_when="thermal",
+        group="Thermal",
     )
     noise = BoolParam(
         False, doc="Spontaneous emission noise: the laser's linewidth and intensity noise"

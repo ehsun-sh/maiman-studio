@@ -63,7 +63,9 @@ and inspector need.
    block with a diagnostics port.
 2. **Declare parameters** with `Param` or `BoolParam`, each with its real unit and a `doc` that
    says what it does. Use `choices` for a parameter whose legal values are a set, not an interval,
-   and `applies_when` for one that only takes effect under a flag.
+   and `applies_when` for one that only takes effect under a flag. A `doc` for a quantity a link
+   engineer sets by hand ends with a typical value: `"Attenuation coefficient. Typical: 0.2 dB/km
+   for SSMF (G.652) at 1550 nm, 0.35 at 1310 nm"`.
 3. **Implement `run(ctx, inputs)`**, returning one signal per output port. Never mutate an input;
    return new signals, sharing buffers where only metadata changes.
 4. **Export it** from `src/maiman/components/__init__.py`, if it belongs in the library.
@@ -73,6 +75,14 @@ and inspector need.
    `src/maiman/studio/index.html`.
 7. **Regenerate the reference** with `python tools/gen_reference_docs.py`, which writes its page
    under `docs/components/`. The drift guards tell you if you forget either.
+
+**Groups.** A component with more than eight parameters files them under headings with
+`group="Dispersion"`, `group="Nonlinear"` and so on: short, Title Case. The studio's inspector
+shows ungrouped parameters first, then one section per group in the order the groups first appear,
+and folds the group named `Advanced` away until it is opened, so put solver tolerances and anything
+set once per project there. A group is a heading and nothing else: it never changes a result and
+never reaches a saved project. `tests/test_parameter_groups.py` refuses a long list that is less
+than half grouped, and a group with one member.
 
 If the component emits a new kind of measurement, it also needs an encoder in
 `src/maiman/encoding.py` and a case in the studio's log, so the log prints a fact rather than the

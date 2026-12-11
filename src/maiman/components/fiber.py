@@ -208,135 +208,209 @@ class Fiber(Component):
     display_name = "Optical Fiber"
     category = "Fiber"
 
-    length = Param(80.0, unit="km", min=0.0, doc="Fiber span length")
-    attenuation = Param(0.2, unit="dB/km", min=0.0, doc="Attenuation coefficient")
+    length = Param(
+        80.0,
+        unit="km",
+        min=0.0,
+        doc="Fiber span length. Typical: 80 km between amplifiers on land, 50 to 70 km undersea",
+    )
+    attenuation = Param(
+        0.2,
+        unit="dB/km",
+        min=0.0,
+        doc=(
+            "Attenuation coefficient. Typical: 0.2 dB/km for SSMF (G.652) at 1550 nm, 0.35 at "
+            "1310 nm"
+        ),
+    )
     dispersion = Param(
-        0.0, unit="ps/nm/km", doc="Dispersion parameter D at the reference wavelength (0 disables)"
+        0.0,
+        unit="ps/nm/km",
+        doc="Dispersion parameter D at the reference wavelength (0 disables)",
+        group="Dispersion",
     )
     dispersion_slope = Param(
         0.0,
         unit="ps/nm^2/km",
         doc="Slope dD/dlambda at the reference wavelength (0.058 is typical for SSMF)",
+        group="Dispersion",
     )
     reference_wavelength = Param(
-        1550.0, unit="nm", min=1.0, doc="Wavelength the dispersion and its slope are quoted at"
+        1550.0,
+        unit="nm",
+        min=1.0,
+        doc="Wavelength the dispersion and its slope are quoted at. Typical: 1550 nm",
+        group="Dispersion",
     )
     nonlinearity = Param(
-        0.0, unit="1/W/km", min=0.0, doc="Kerr coefficient gamma (0 disables, and is exact)"
+        0.0,
+        unit="1/W/km",
+        min=0.0,
+        doc="Kerr coefficient gamma (0 disables, and is exact)",
+        group="Nonlinear",
     )
     max_nonlinear_phase = Param(
         0.005,
         unit="",
         min=1e-6,
-        doc="Largest nonlinear phase rotation allowed per split-step [rad]",
+        doc=(
+            "Largest nonlinear phase rotation allowed per split-step [rad]. Typical: 0.005; "
+            "smaller is slower and more exact"
+        ),
+        group="Advanced",
     )
     cross_phase_modulation = BoolParam(
-        True, doc="Couple the bands: each is phase-modulated by the others' power"
+        True,
+        doc="Couple the bands: each is phase-modulated by the others' power",
+        group="Nonlinear",
     )
     cross_polarization = BoolParam(
-        False, doc="Couple the two polarizations: orthogonal power modulates at two thirds"
+        False,
+        doc="Couple the two polarizations: orthogonal power modulates at two thirds",
+        group="Polarization",
     )
     coherent_polarization = BoolParam(
-        False, doc="Keep the coherent A_x* A_y^2 term, which moves power between the axes"
+        False,
+        doc="Keep the coherent A_x* A_y^2 term, which moves power between the axes",
+        group="Polarization",
     )
     interleave_pmd = BoolParam(
-        False, doc="Apply PMD along the span between Kerr steps, rather than after it"
+        False,
+        doc="Apply PMD along the span between Kerr steps, rather than after it",
+        group="Polarization",
     )
     max_walkoff_slip = Param(
         0.5,
         unit="",
         min=1e-3,
-        doc="Largest relative slip between bands allowed per split-step [samples]",
+        doc="Largest relative slip between bands allowed per split-step [samples]. Typical: 0.5",
+        group="Advanced",
     )
     carry_walkoff = BoolParam(
         False,
         doc="Carry each band's own group delay onward, so a detector sees the bands walk apart",
+        group="Advanced",
     )
     carry_carrier_phase = BoolParam(
         False,
         doc="Carry each band's carrier phase beta(omega) L, which a detector's beat between "
         "bands that took different paths depends on",
+        group="Advanced",
     )
     phase_index = Param(
         1.444,
         unit="",
         min=1.0,
         max=2.0,
-        doc="Phase index of the guided mode at the reference wavelength",
+        doc=(
+            "Phase index of the guided mode at the reference wavelength. Typical: 1.444 for SSMF "
+            "at 1550 nm"
+        ),
         applies_when="carry_carrier_phase",
+        group="Advanced",
     )
     group_index = Param(
         1.468,
         unit="",
         min=1.0,
         max=2.0,
-        doc="Group index at the reference wavelength: sets the phase's slope in frequency",
+        doc=(
+            "Group index at the reference wavelength: sets the phase's slope in frequency. "
+            "Typical: 1.468 for SSMF (G.652) at 1550 nm"
+        ),
         applies_when="carry_carrier_phase",
+        group="Advanced",
     )
-    four_wave_mixing = BoolParam(True, doc="Generate mixing products between bands")
+    four_wave_mixing = BoolParam(
+        True, doc="Generate mixing products between bands", group="Four-wave mixing"
+    )
     pump_phase = BoolParam(
         False,
         doc="Let the pumps' own SPM and XPM phase shift the mixing, within and between spans",
         applies_when="four_wave_mixing",
+        group="Four-wave mixing",
     )
     mixing_floor = Param(
         70.0,
         unit="dB",
         min=0.0,
-        doc="Discard mixing products this far below the strongest band",
+        doc="Discard mixing products this far below the strongest band. Typical: 70 dB",
+        group="Four-wave mixing",
     )
     carry_phase = BoolParam(
         False,
         doc="Mix a constant band or a product in the phase it has, not one drawn for its triplet",
         applies_when="cascaded_fwm",
+        group="Four-wave mixing",
     )
     cascaded_fwm = BoolParam(
         False,
         doc="Let a first-order mixing product drive a second one within the same span",
         applies_when="four_wave_mixing",
+        group="Four-wave mixing",
     )
     mixing_steps = Param(
         1.0,
         unit="",
         min=1.0,
         max=64.0,
-        doc="Cut the span into this many equal pieces, each mixed on its own",
+        doc=(
+            "Cut the span into this many equal pieces, each mixed on its own. Typical: 1; more "
+            "when the bands walk off within the span"
+        ),
         applies_when="four_wave_mixing",
+        group="Four-wave mixing",
     )
     tone_solver = BoolParam(
         False,
         doc="Integrate the coupled equations of every constant tone across the span, all orders",
         applies_when="four_wave_mixing",
+        group="Four-wave mixing",
     )
     tone_order = Param(
         3.0,
         unit="",
         min=1.0,
         max=8.0,
-        doc="Highest order of mixing product the tone solver keeps, when it is above the floor",
+        doc=(
+            "Highest order of mixing product the tone solver keeps, when it is above the floor. "
+            "Typical: 3"
+        ),
         applies_when="tone_solver",
+        group="Four-wave mixing",
     )
     composite_fwm = BoolParam(
         False,
         doc="Split-step every band on one wide grid, modulation and mixing included",
         applies_when="four_wave_mixing",
+        group="Four-wave mixing",
     )
     composite_order = Param(
         1.0,
         unit="",
         min=1.0,
         max=3.0,
-        doc="Highest order of mixing product the composite grid has room for",
+        doc="Highest order of mixing product the composite grid has room for. Typical: 1",
         applies_when="composite_fwm",
+        group="Four-wave mixing",
     )
     raman_gain_slope = Param(
         0.0,
         unit="1/W/km/THz",
         min=0.0,
         doc="Raman gain slope C_R (0 disables; 0.028 is typical for SSMF at 1550 nm)",
+        group="Nonlinear",
     )
-    pmd_coefficient = Param(0.0, unit="ps/sqrt(km)", min=0.0, doc="PMD coefficient (0 disables)")
-    pmd_sections = Param(60.0, unit="", min=1.0, doc="Waveplates used to build the PMD realisation")
+    pmd_coefficient = Param(
+        0.0, unit="ps/sqrt(km)", min=0.0, doc="PMD coefficient (0 disables)", group="Polarization"
+    )
+    pmd_sections = Param(
+        60.0,
+        unit="",
+        min=1.0,
+        doc="Waveplates used to build the PMD realisation. Typical: 60",
+        group="Polarization",
+    )
 
     inputs = {"in": PortType.OPTICAL}
     outputs = {"out": PortType.OPTICAL, "diagnostics": PortType.METRIC}

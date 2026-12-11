@@ -125,8 +125,15 @@ class EDFA(Component):
     display_name = "EDFA"
     category = "Amplifiers"
 
-    gain = Param(20.0, unit="dB", min=0.0, doc="Small-signal power gain")
-    noise_figure = Param(5.0, unit="dB", min=0.0, doc="Noise figure")
+    gain = Param(
+        20.0,
+        unit="dB",
+        min=0.0,
+        doc="Small-signal power gain. Typical: 15 to 30 dB for a line amplifier",
+    )
+    noise_figure = Param(
+        5.0, unit="dB", min=0.0, doc="Noise figure. Typical: 4.5 to 6 dB; 3 dB is the quantum limit"
+    )
     #: The clamp this replaces was declared, in this class's own docstring, to be
     #: "a clamp, not a model" — an output ceiling with a kink in it, below which
     #: the amplifier was perfectly ideal and above which the gain fell as 1/P_in.
@@ -150,9 +157,18 @@ class EDFA(Component):
         applies_when="saturate",
     )
     center_wavelength = Param(
-        1550.0, unit="nm", min=1200.0, max=1700.0, doc="Centre of the ASE band"
+        1550.0,
+        unit="nm",
+        min=1200.0,
+        max=1700.0,
+        doc="Centre of the ASE band. Typical: 1550 nm (C-band)",
     )
-    bandwidth = Param(4.0, unit="THz", min=0.0, doc="Optical bandwidth over which ASE is emitted")
+    bandwidth = Param(
+        4.0,
+        unit="THz",
+        min=0.0,
+        doc="Optical bandwidth over which ASE is emitted. Typical: 4 THz, about 32 nm, the C-band",
+    )
 
     inputs = {"in": PortType.OPTICAL}
     outputs = {"out": PortType.OPTICAL}

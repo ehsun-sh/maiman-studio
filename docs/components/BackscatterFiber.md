@@ -44,13 +44,13 @@ is shown. Lengthen the sequence or lower the symbol rate to see further.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `length` | `25.0` | km | 0.0 … 500.0 | Length of glass the light can reach |
-| `attenuation` | `0.2` | dB/km | 0.0 … 10.0 | Total loss, one way |
-| `scattering` | `0.17` | dB/km | 0.0 … 10.0 | The part of the loss that is Rayleigh scattering |
+| `length` | `25.0` | km | 0.0 … 500.0 | Length of glass the light can reach. Typical: 1 to 100 km for an OTDR trace |
+| `attenuation` | `0.2` | dB/km | 0.0 … 10.0 | Total loss, one way. Typical: 0.2 dB/km at 1550 nm, 0.35 at 1310 nm |
+| `scattering` | `0.17` | dB/km | 0.0 … 10.0 | The part of the loss that is Rayleigh scattering. Typical: 0.17 dB/km at 1550 nm, 0.31 at 1310 nm |
 | `capture` | `0.0017` |  | 0.0 … 1.0 | Fraction of the scattered light the core guides back: (NA / n)^2 / 4.55 |
-| `group_index` | `1.468` |  | 1.0 … 4.0 | Sets how far a microsecond is |
+| `group_index` | `1.468` |  | 1.0 … 4.0 | Sets how far a microsecond is. Typical: 1.468 for SSMF at 1550 nm, about 102 m per microsecond of round trip |
 | `splice_at` | `0.0` | km | 0.0 … 500.0 | Where a splice sits; 0 for none |
-| `splice_loss` | `0.0` | dB | 0.0 … 20.0 | Loss of the splice, one way |
+| `splice_loss` | `0.0` | dB | 0.0 … 20.0 | Loss of the splice, one way. Typical: 0.02 to 0.1 dB for a fusion splice |
 | `end_reflectance` | `-14.7` | dB |  … 0.0 | Fresnel reflection where the glass ends: -14.7 dB is a clean cleave in air |
 | `break_at` | `0.0` | km | 0.0 … 500.0 | Where the fibre is broken; 0 if it is whole |
-| `break_reflectance` | `-30.0` | dB |  … 0.0 | What a broken face reflects, if `break_at` is set: rougher than a cleave |
+| `break_reflectance` | `-30.0` | dB |  … 0.0 | What a broken face reflects, if `break_at` is set: rougher than a cleave. Typical: -20 to -50 dB |

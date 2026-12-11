@@ -34,7 +34,7 @@ two or three decoy levels get somewhat less.
 
 | Parameter | Default | Unit | Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `efficiency` | `0.1` |  | 0.0 … 1.0 | Detector efficiency |
-| `dark_count` | `1e-06` |  | 0.0 … 0.1 | Probability of a click with no photon, per gate |
-| `misalignment` | `0.015` |  | 0.0 … 0.5 | Share of photons the optics send to the wrong detector |
-| `correction` | `1.16` |  | 1.0 … 3.0 | Error correction over the Shannon limit |
+| `efficiency` | `0.1` |  | 0.0 … 1.0 | Detector efficiency. Typical: 0.1 to 0.25 for an InGaAs SPAD, above 0.8 for a superconducting nanowire |
+| `dark_count` | `1e-06` |  | 0.0 … 0.1 | Probability of a click with no photon, per gate. Typical: 1e-6 to 1e-5 for a gated InGaAs SPAD |
+| `misalignment` | `0.015` |  | 0.0 … 0.5 | Share of photons the optics send to the wrong detector. Typical: 0.01 to 0.03 in fibre |
+| `correction` | `1.16` |  | 1.0 … 3.0 | Error correction over the Shannon limit. Typical: 1.1 to 1.2 for LDPC codes |

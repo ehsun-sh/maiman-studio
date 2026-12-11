@@ -120,6 +120,13 @@ class Param:
     the parameter is three files away from the code that draws the box, and a
     table of these maintained beside the editor is a table that goes stale the
     first time a flag is renamed.
+
+    ``group`` files the parameter under a heading in an editor: ``"Dispersion"``,
+    ``"Nonlinear"``. A component with a long list declares them so that the
+    handful of numbers changed every day are not buried among the ones set once.
+    Ungrouped parameters come first. The group ``"Advanced"`` is the one an
+    editor may fold away. Like ``applies_when``, it changes nothing about what
+    the parameter does.
     """
 
     def __init__(
@@ -132,6 +139,7 @@ class Param:
         choices: Sequence[float] | None = None,
         doc: str = "",
         applies_when: str | None = None,
+        group: str = "",
     ) -> None:
         if unit not in known_units():
             raise ValueError(f"unknown unit {unit!r}; known units: {sorted(known_units())}")
@@ -142,6 +150,7 @@ class Param:
         self.choices = tuple(choices) if choices is not None else None
         self.doc = doc
         self.applies_when = applies_when
+        self.group = group
         self.name = "<unbound>"
         if self.choices is not None and default not in self.choices:
             raise ValueError(
@@ -191,6 +200,8 @@ class Param:
             d["doc"] = self.doc
         if self.applies_when:
             d["applies_when"] = self.applies_when
+        if self.group:
+            d["group"] = self.group
         return d
 
 
@@ -203,8 +214,15 @@ class BoolParam(Param):
     an SI unit is meaningless and asking for it means something is confused.
     """
 
-    def __init__(self, default: bool, *, doc: str = "", applies_when: str | None = None) -> None:
-        super().__init__(0.0, doc=doc, applies_when=applies_when)
+    def __init__(
+        self,
+        default: bool,
+        *,
+        doc: str = "",
+        applies_when: str | None = None,
+        group: str = "",
+    ) -> None:
+        super().__init__(0.0, doc=doc, applies_when=applies_when, group=group)
         self.default = default
 
     @overload
@@ -227,6 +245,8 @@ class BoolParam(Param):
         d: dict[str, Any] = {"type": "bool", "default": self.default}
         if self.doc:
             d["doc"] = self.doc
+        if self.group:
+            d["group"] = self.group
         return d
 
 
@@ -361,6 +381,16 @@ class Component:
         return specs
 
     @classmethod
+    def summary(cls) -> str:
+        """The first sentence of the class docstring, on one line."""
+        text = " ".join((cls.__doc__ or "").split())
+        # A sentence ends at a full stop followed by a space, so "2.5 Gb/s" and
+        # "e.g." inside a word do not cut it short.
+        end = text.find(". ")
+        sentence = text if end < 0 else text[: end + 1]
+        return sentence.rstrip(".")
+
+    @classmethod
     def manifest(cls) -> dict[str, Any]:
         """The component description consumed by the GUI.
 
@@ -385,6 +415,10 @@ class Component:
         arguments still gets a manifest, described from its class as before,
         because a palette missing an entry is worse than one describing it
         incompletely.
+
+        ``summary`` is the first sentence of the class docstring, for a palette
+        tooltip: the same words ``help()`` opens with, rather than a second
+        description kept beside the editor.
         """
         try:
             probe: Component | None = cls()
@@ -400,6 +434,7 @@ class Component:
             "category": cls.category,
             "version": cls.version,
             "spectral": cls.spectral,
+            "summary": cls.summary(),
             "parameters": {name: spec.to_dict() for name, spec in cls.param_specs().items()},
             "structural": probe.structural_config() if probe is not None else {},
             "ports": {
