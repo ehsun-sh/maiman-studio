@@ -660,7 +660,7 @@
     }
   ],
   "notes": {
-    "title": "4.6 800ZR over one span",
+    "title": "4.6b 800ZR over one span",
     "body": "The same link as 400ZR, at twice the symbol rate: 119.68 GBd dual-polarisation 16-QAM from\n[[tx]] through [[mod_x]], [[mod_y]] and [[pbc]], one 80 km span [[fib]] [[edfa]], and the same\nreceiver [[rx]] and DSP [[eq]].\n\n$$R = 119.68 \\times 4 \\times 2 = 957.44\\ \\text{Gb/s}$$\n\n## What doubling the rate costs\n\nTwice the symbol rate means twice the receiver bandwidth, so twice the noise for the same\nOSNR. The required OSNR rises by $10\\log_{10}2 = 3.01$ dB:\n\n$$\\mathrm{OSNR}_\\text{req} = 22.48\\ \\text{dB}$$\n\nThe span gives the same 23.19 dB on [[osnr]] as for 400ZR, so the margin is down to 0.7 dB.\n[[vsa_x]] and [[vsa_y]] measure EVM 23.3 % and 22.8 % and a BER of $2.1\\times10^{-2}$ and\n$2.0\\times10^{-2}$: right on the threshold.\n\nThe other way to 800 Gb/s is a denser format at a lower symbol rate, such as DP-64QAM at\n79.8 GBd. It needs less spectrum and even more OSNR.\n\n## Try this\n\n- Lower [[fib]] to 60 km and [[edfa]]'s gain to 12 dB, and watch the BER fall."
   },
   "annotations": [
