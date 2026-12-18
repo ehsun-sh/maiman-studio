@@ -1029,8 +1029,13 @@ def test_spectra_share_one_pair_of_axes() -> None:
     # The range runs over every trace, not the one being drawn.
     body = text.split("function drawSpectrumOverlay(", 1)[1].split(chr(10) + "  }", 1)[0]
     assert "for (const trace of traces) {" in body
-    assert "drawTiles(ctx, w, h, shown, drawEyeInto)" in text, "the eye stopped tiling"
-    assert "drawTiles(ctx, w, h, shown, drawConstellationInto)" in text
+    assert 'drawTiles(ctx, w, h, [...shown, ...pinnedTiles("eye")], drawEyeInto)' in text, (
+        "the eye stopped tiling"
+    )
+    assert (
+        'drawTiles(ctx, w, h, [...shown, ...pinnedTiles("constellation")], drawConstellationInto)'
+        in text
+    )
 
 
 def test_the_wavelength_window_can_be_set_by_hand() -> None:
@@ -1883,7 +1888,8 @@ def test_a_sweep_can_be_started_from_the_parameter_it_varies() -> None:
     assert "fillSweepForm(id, name)" in sweep
     assert "seedSweepRange({ steps: true })" in sweep
     assert '$("#sw-from")' in sweep
-    seed = function_body("seedSweepRange")
+    assert "rangeFor(" in function_body("seedSweepRange")
+    seed = function_body("rangeFor")
     assert "v / 2" in seed and "2 * v" in seed and "10 * stepFor(0)" in seed
     # The form is a row across the top of the pane, with a table under the plot.
     assert 'class="sweep-form sweep-bar"' in text
@@ -1918,3 +1924,322 @@ def test_the_palette_explains_a_block_before_it_is_added() -> None:
     assert 'RECENT_KEY = "maiman-recent-types"' in text
     assert "rememberRecent(type)" in function_body("addComponent")
     assert "m.ports.inputs" in function_body("paletteWords")
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: results you can keep, compare and take away
+# ---------------------------------------------------------------------------
+
+
+def test_every_run_is_kept_and_can_be_told_from_the_next() -> None:
+    """History keeps twenty runs, never the pinned one's place, each with a name.
+
+    ``recordRun`` is run here as the page runs it, over twenty-five runs with
+    the first one pinned: the oldest unpinned runs go, the pinned one stays, and
+    every entry carries its own document and a label saying which run it was.
+    """
+    prelude = (
+        "const SESSION = { history: [], runCount: 0, pinned: 1, captions: {},"
+        " plots: { constellation: [], eye: [], spectrum: [], scope: [] } };"
+        "const HISTORY_RUNS = 20;"
+        "const HISTORY_CHARS = 16e6;"
+        "let edits = 0;"
+        "function currentDocument() { edits += 1; return { nodes: [], n: edits }; }"
+        "function paneOpen() { return false; }"
+        "function renderHistory() {}"
+    )
+    kept = run_js(
+        ["recordRun"],
+        "(() => { for (let i = 0; i < 25; i += 1) recordRun({ results: {}, context: {} }, 0.5);"
+        " return SESSION.history.map((e) => [e.id, e.label, e.document.n]); })()",
+        prelude,
+    )
+    assert len(kept) == 20
+    assert kept[0][0] == 1, "the pinned run was dropped to make room"
+    assert [entry[0] for entry in kept[1:]] == list(range(7, 26))
+    assert kept[-1][1] == "run 25 · 0.50 s"
+    assert len({entry[2] for entry in kept}) == 20, "two runs share one document snapshot"
+
+    # And a budget: runs too large to keep twenty of keep as many as fit, never
+    # the pinned one's place or the run just made.
+    big = run_js(
+        ["recordRun"],
+        "(() => { for (let i = 0; i < 6; i += 1) recordRun({ results: { x: 'y'.repeat(5e6) },"
+        " context: {} }, 1); return SESSION.history.map((e) => e.id); })()",
+        prelude,
+    )
+    assert big == [1, 5, 6], big
+
+    text = studio_text()
+    assert 'data-pane="hist"' in text and 'id="view-pane-hist"' in text
+    assert "recordRun(payload, seconds)" in text, "a run is not recorded"
+    assert "history — run ${SESSION.viewing}" in function_body("markProvenance")
+    restore = function_body("restoreRun")
+    assert "snapshot()" in restore, "restoring a run cannot be undone"
+    assert "resetView" not in restore, "restoring a run must not move the view"
+    new = function_body("newProject")
+    assert "window.confirm(" in new and "clearHistory()" in new
+
+
+def test_a_document_diff_names_what_changed() -> None:
+    """The pure diff behind History's Diff, run on fixtures."""
+    manifests = {
+        "Fiber": {"parameters": {"length": {"default": 80.0, "unit": "km"}}},
+        "PowerMeter": {"parameters": {}},
+    }
+    before = {
+        "context": {"sequence_length": 4096},
+        "nodes": [
+            {"id": "fib", "type": "Fiber", "params": {"length": 80.0}},
+            {"id": "pm", "type": "PowerMeter", "params": {}},
+            {"id": "old", "type": "PowerMeter", "params": {}},
+        ],
+        "edges": [{"from": ["fib", "out"], "to": ["pm", "in"]}],
+    }
+    after = {
+        "context": {"sequence_length": 8192},
+        "nodes": [
+            {"id": "fib", "type": "Fiber", "params": {"length": 120.0}},
+            {"id": "pm", "type": "PowerMeter", "params": {}},
+            {"id": "pm2", "type": "PowerMeter", "params": {}},
+        ],
+        "edges": [{"from": ["fib", "out"], "to": ["pm2", "in"]}],
+    }
+    changes = run_js(
+        ["diffDocuments"],
+        "diffDocuments(before, after, manifests).map((c) => c.text)",
+        before=before,
+        after=after,
+        manifests=manifests,
+    )
+    assert "fib.length: 80 → 120 km" in changes
+    assert "context.sequence_length: 4096 → 8192" in changes
+    minus = "\u2212"
+    assert "+ pm2 (PowerMeter)" in changes and f"{minus} old (PowerMeter)" in changes
+    assert "+ wire fib.out → pm2.in" in changes and f"{minus} wire fib.out → pm.in" in changes
+
+    # Setting a parameter to its default is no change: a missing one means it.
+    same = run_js(
+        ["diffDocuments"],
+        "diffDocuments({nodes: [{id: 'f', type: 'Fiber', params: {}}], edges: []},"
+        " {nodes: [{id: 'f', type: 'Fiber', params: {length: 80}}], edges: []}, manifests)",
+        manifests=manifests,
+    )
+    assert same == []
+
+
+def test_a_pinned_run_is_drawn_beside_or_under_the_live_one_but_never_mixed() -> None:
+    """Lines overlay, densities tile (§8e); the strip shows each figure's change."""
+    text = studio_text()
+    # Histograms: the pinned run is a tile of its own, passed through drawTiles.
+    assert '[...shown, ...pinnedTiles("eye")]' in function_body("drawEye")
+    assert '[...shown, ...pinnedTiles("constellation")]' in function_body("drawConstellation")
+    assert "pinnedTiles" not in function_body("drawEyeInto")
+    assert "pinnedTiles" not in function_body("drawConstellationInto")
+    # Curves: under the live traces, dashed, in the quietest ink.
+    spectrum = function_body("drawSpectrum")
+    assert 'pinnedTiles("spectrum")' in spectrum and 'tok("--ink-4")' in spectrum
+    assert "[...pinned, ...traces]" in spectrum, "the pinned trace must be drawn first, under"
+    assert "trace.pinned ? [4, 3] : []" in function_body("drawSpectrumOverlay")
+    scope = function_body("drawScope")
+    assert "[...pinnedScope, ...shown]" in scope and "s_.pinned ? [4, 3] : []" in scope
+    assert "trace-pinned" in function_body("traceBar")
+    assert 'id="view-compare"' in text and "setCompare(!SESSION.compare)" in text
+
+    assert 'const LOWER_IS_BETTER = new Set(["EVM", "BER", "SYM ERR", "BIT ERR"]);' in text
+    deltas = run_js(
+        ["metricDelta", "fmt"],
+        "[metricDelta({label: 'EVM', value: '7.39 %', num: 7.39}, {label: 'EVM', num: 7.18}),"
+        " metricDelta({label: 'Q', value: '6.50', num: 6.5}, {label: 'Q', num: 7.0}),"
+        " metricDelta({label: 'SNR', value: '22.6 dB', num: 22.6},"
+        " {label: 'SNR', num: 22.6000001}),"
+        " metricDelta({label: 'POWER', num: -3}, {label: 'POWER', num: null})]",
+        "const LOWER_IS_BETTER = new Set(['EVM', 'BER', 'SYM ERR', 'BIT ERR']);",
+    )
+    assert deltas[0] == {"text": "+0.21", "verdict": "worse"}
+    assert deltas[1] == {"text": "\u22120.5", "verdict": "worse"}
+    assert deltas[2]["verdict"] == "same"
+    assert deltas[3] is None
+
+
+def ctx_calls(name: str) -> set[str]:
+    """Every ``ctx.<member>`` a draw function uses."""
+    return set(re.findall(r"\bctx\.([A-Za-z]+)", function_body(name)))
+
+
+def test_the_plots_use_only_what_the_svg_writer_implements() -> None:
+    """The SVG export draws with the same functions as the screen.
+
+    So every member of the 2-D context a plot touches must exist on the SVG
+    writer, or an export silently loses part of the plot. Listed from the draw
+    functions themselves, so a new call in a plot fails here first.
+    """
+    drawers = [
+        "drawTiles",
+        "drawNothing",
+        "drawNotRun",
+        "drawNoEye",
+        "drawEye",
+        "drawEyeInto",
+        "drawConstellation",
+        "drawConstellationInto",
+        "drawScope",
+        "drawNoSpectrum",
+        "drawSpectrum",
+        "drawSpectrumOverlay",
+        "drawSens",
+        "drawSmatrix",
+        "drawSweep",
+        "drawHeatmap",
+        "drawGoalPath",
+    ]
+    used = set().union(*(ctx_calls(name) for name in drawers))
+    writer = function_body("svgContext")
+    implemented = set(re.findall(r"^      (?:get |set )?([A-Za-z]+)\(", writer, re.MULTILINE))
+    missing = sorted(used - implemented)
+    assert not missing, f"the plots call {missing}, which the SVG writer does not implement"
+    assert {"fillRect", "lineTo", "fillText", "clip", "arc", "setLineDash"} <= used
+
+    svg = run_js(
+        ["svgContext"],
+        "(() => { const c = svgContext(100, 50); c.fillStyle = '#ffffff';"
+        " c.fillRect(0, 0, 100, 50);"
+        " c.save(); c.beginPath(); c.rect(5, 5, 90, 40); c.clip(); c.strokeStyle = '#000000';"
+        " c.setLineDash([4, 3]); c.beginPath(); c.moveTo(0, 0); c.lineTo(10, 10); c.stroke();"
+        " c.restore(); c.save(); c.translate(11, 25); c.rotate(-Math.PI / 2);"
+        " c.textAlign = 'center';"
+        " c.fillText('a < b', 0, 0); c.restore(); return c.toSVG('project · osa'); })()",
+    )
+    assert svg.startswith('<?xml version="1.0" encoding="UTF-8"?>')
+    assert "<desc>project · osa</desc>" in svg
+    assert svg.count("<g ") == svg.count("</g>") == 1
+    assert 'stroke-dasharray="4 3"' in svg and "a &lt; b" in svg
+    assert 'transform="matrix(0 -1 1 0 11 25)"' in svg
+    # Paper unless asked: the export switches the ground and puts it back.
+    onto = function_body("drawPaneOnto")
+    assert '"light"' in onto and "export-ground" in onto and "finally" in onto
+    name = run_js(
+        ["exportName"],
+        "exportName('wdm osa', 'osa', 'osa/1', new Date(2026, 11, 18, 9, 5), 'svg')",
+    )
+    assert name == "wdm_osa-osa-osa_1-20261218-0905.svg"
+
+
+def test_every_pane_can_leave_as_a_file() -> None:
+    """Each plot pane has Export, and each kind of pane has a writer."""
+    text = studio_text()
+    for pane in ("con", "eye", "osa", "scope", "sens", "smx"):
+        assert f'data-export="{pane}"' in text, f"the {pane} pane has no Export"
+    for row in ("export-svg", "export-png", "export-copy-png", "export-csv", "export-json"):
+        assert f'id="{row}"' in text and f'onMenu("{row}"' in text
+    table = function_body("paneTable")
+    for pane in ("osa", "scope", "smx", "sens", "eye"):
+        assert f'pane === "{pane}"' in table
+    assert "power_dbm_per_" in table, "a spectrum's column must name its resolution bandwidth"
+    assert "SWEEP.points" in function_body("paneJson") and "SMX.data" in function_body("paneJson")
+    # The whole run, the script, and the strip.
+    assert 'onMenu("file-export-results", exportRunResults)' in text
+    results = function_body("exportRunResults")
+    for key in ("document", "context", "results", "engine_version", "at"):
+        assert f"{key}:" in results
+    assert 'onMenu("file-export-python", exportPython)' in text
+    python = function_body("exportPython")
+    assert '"/api/export/python"' in python and "py-download" in python and "py-copy" in python
+    assert 'setRow("file-export-python", { enabled: Boolean(SESSION.api) })' in text
+    assert 'id="metric-copy"' in text and "copied ${cells.length} metrics" in text
+    csv = run_js(
+        ["tableCsv"],
+        "tableCsv({head: ['x', 'a, b'], rows: [['1', '2']]})",
+    )
+    assert csv == 'x,"a, b"\n1,2\n'
+
+
+def test_the_dock_can_be_resized_and_maximised() -> None:
+    text = studio_text()
+    assert 'id="dock-grip"' in text and 'role="separator"' in text
+    assert "height: var(--dock-h, 292px);" in text
+    resize = function_body("setDockHeight")
+    assert "DOCK_MIN" in resize and '"--dock-h"' in resize and '"maiman-dock"' in resize
+    assert "window.innerHeight * 0.7" in text and "const DOCK_MIN = 160;" in text
+    assert "new ResizeObserver(" in text, "the plots do not follow the dock's size"
+    assert '.body[data-dock="max"] .dock { grid-row: 1 / -1; height: auto; }' in text
+    assert "`${MOD}+shift+M`" in text and "setDockMax(!DOCK.max)" in text
+    assert "if (DOCK.max) { setDockMax(false); return; }" in function_body("onEscape")
+    assert 'id="view-dock-max"' in text
+
+
+def test_a_plot_readout_is_the_engine_s_sample_not_an_interpolation() -> None:
+    """The readout and the markers name a sample the engine sent, by index."""
+    reading = run_js(
+        ["nearestSample", "readoutAt"],
+        "[readoutAt({xs: [1550.4, 1550.3, 1550.2], ys: [-3.5, -20.25, -40.125]}, 1550.27),"
+        " nearestSample([0, null, 2, NaN, 4], 2.9), nearestSample([], 1)]",
+    )
+    assert reading[0] == {"index": 1, "x": 1550.3, "y": -20.25}
+    assert reading[1] == 2
+    assert reading[2] == -1
+    overlay = function_body("drawOverlay")
+    assert "readoutAt(series" in overlay
+    for name in ("drawOverlay", "readoutAt", "nearestSample", "fillMarkerBox"):
+        body = function_body(name)
+        assert "interpolat" not in body.replace("never an interpolation", "")
+    # The keys live in the one table.
+    assert '"Move the active plot marker one sample (plot focused)"' in text_of_shortcuts()
+    for pane in ("spectrum", "scope", "smatrix", "sweep"):
+        name = {
+            "spectrum": "drawSpectrumOverlay",
+            "scope": "drawScope",
+            "smatrix": "drawSmatrix",
+            "sweep": "drawSweep",
+        }[pane]
+        assert "recordPlot(" in function_body(name), f"the {pane} plot records no readout map"
+
+
+def text_of_shortcuts() -> str:
+    text = studio_text()
+    return text.split("const SHORTCUTS = [", 1)[1].split("\n  ];", 1)[0]
+
+
+def test_the_eye_panel_reads_the_engine_s_opening() -> None:
+    """Height and width come from the BER analyser's own result fields."""
+    body = function_body("fillEyeEngine")
+    assert "hard.eye_height" in body and "hard.eye_width_ui" in body
+    assert "mean_one" not in body and "std_one" not in body, "the page derived the opening"
+    assert "fillEyeEngine(hard, payload.context)" in function_body("applyRun")
+    assert "eyeCursorDefaults(map)" in function_body("drawEyeCursors")
+
+
+def test_the_theory_curve_is_asked_of_the_engine() -> None:
+    """A BER curve's closed form comes from /api/theory, at measured points."""
+    text = studio_text()
+    request = function_body("requestTheory")
+    assert '"/api/theory"' in request
+    plan = function_body("theoryPlan")
+    assert "q_factor" in plan and "snr_db" in plan
+    script = text.split('<script>\n(() => {\n  "use strict";', 1)[1]
+    own = re.search(r"function (erfc?|qFunction|berFrom\w*|theoreticalBer)\(", script)
+    assert own is None, "the page computes an error rate of its own"
+    assert 'id="sw-theory"' in text
+
+
+def test_a_surface_and_a_goal_seek_are_the_engine_s() -> None:
+    text = studio_text()
+    run = function_body("runSweep")
+    assert "axes" in run and "axis2Request()" in run
+    assert "SWEEP.axes = payload.axes || [payload.axis]" in function_body("applySweep")
+    heat = function_body("heatColour")
+    assert 'tok("--ink-4")' in heat and 'tok("--optical")' in heat
+    assert "--eye-" not in function_body("drawHeatmap"), "a measurement drawn in the density ramp"
+    assert 'id="sim-goal-seek"' in text and 'onMenu("sim-goal-seek", openGoalSeek)' in text
+    seek = function_body("runGoalSeek")
+    assert '"/api/goal-seek"' in seek and "applyParamEdit(node, parameter, value)" in seek
+    assert "snapshot()" in function_body("applyParamEdit"), "the found value cannot be undone"
+    order = run_js(
+        ["gridOf"],
+        "gridOf('m.out.v').cells",
+        "const SWEEP = { axes: [{node: 'a', parameter: 'x', values: [1, 2]},"
+        " {node: 'b', parameter: 'y', values: [10, 20, 30]}],"
+        " points: [0, 1, 2, 3, 4, 5].map((i) => ({ index: i })) };"
+        "function sweepSeries() { return SWEEP.points.map((p) => ({ y: p.index })); }",
+    )
+    assert order == [[0, 1, 2], [3, 4, 5]], "the last axis must vary fastest, as the engine runs it"

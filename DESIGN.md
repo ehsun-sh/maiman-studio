@@ -914,6 +914,98 @@ port-type words, so *soft* finds the soft-decision blocks.
 drives all of the above in both grounds, including that five quick steps with
 Run after edit on start one run, and that a sweep started from ⇅ fills its table.
 
+## 8k. Phase 3: results
+
+Phase 3 of [the UX plan](docs/ux-plan.md): the dock turns from a viewer into an
+instrument. Numbered 8k for the same reason as 8i and 8j.
+
+### What the engine answers, and what the page draws
+
+Four new questions go to the engine, never to the page: the closed-form BER a
+format reaches (`maiman.analysis.theoretical_ber`, `POST /api/theory`), the
+eye's opening (`eye_height` and `eye_width_ui` on `EyeMeasurement`, measured by
+`eye_opening` at the best instant as `(μ1 − 3σ1) − (μ0 + 3σ0)` and the share of
+the symbol where that gap is positive), a golden-section goal seek
+(`maiman.goal_seek`, `POST /api/goal-seek`), and the project as a script
+(`maiman.to_python`, `POST /api/export/python`, `maiman export-python`). The
+sweep route takes `axes` for a surface and still takes `axis`.
+
+The plan asked for the eye's width in picoseconds. It is in unit intervals, the
+quantity the engine can state without the bit rate; the panel multiplies by the
+symbol period, which is a change of unit and not a measurement.
+
+The theory curve is evaluated at each sweep point's *measured* SNR or Q, from
+the same analyser that reported the BER, rather than at the swept parameter.
+That makes it available whatever was swept (launch power, a noise figure, a
+fibre length) and puts it on the same x axis as the measurement without a
+model of the link in between. For OOK it coincides with `ber_gaussian`, which
+is computed from the same Q; against `ber_counted` it is the check that the
+Gaussian assumption holds.
+
+### History
+
+Each run is kept as reduced data, as it arrived. Measured as JSON: the
+flagship coherent link is 57 kB a run (1.1 MB for twenty), and the heaviest
+example, the FBG strain gauge with its swept spectra, is 1.4 MB a run. So
+History keeps twenty runs *or* 16 million characters, whichever is reached
+first, dropping the oldest run that is neither pinned nor the one just made.
+
+Restore is one undo snapshot and leaves the view alone: putting a run back is
+not opening a file. Its badge, *history — run 7*, is styled with the live and
+stale ones, because it is the same question: where did these numbers come from.
+
+A pinned run is compared with whatever is on screen unless that is the pinned
+run itself; ±0 everywhere is noise. A difference smaller than the figure is
+printed to is ±0 for the same reason (29.99 dB against 29.99 dB is not a
+change because the doubles differ). Sweeps and S-matrix spectra are not runs
+and are not kept: they are recomputed from the form in front of them.
+
+### Lines overlay, densities tile
+
+§8e again. A pinned spectrum or scope trace goes *under* the live ones, dashed in
+`--ink-4`, and is named *pinned · osa* in the trace bar without a checkbox. A
+pinned eye or constellation is a second tile beside the live one, through the
+same `drawTiles` path, so the two are never drawn into one histogram.
+
+### One drawing code, three surfaces
+
+SVG and PNG export call the pane's own draw function with another context:
+`sizeCanvas` hands out an export target while one is set. The SVG writer
+implements exactly the subset of `CanvasRenderingContext2D` the plots use,
+carrying coordinates through the current transform and keeping a rotated label's
+transform as an attribute; a test lists every `ctx.` member the draw functions
+touch and fails on one the writer lacks. Exports are on paper unless asked: the
+ground is switched and restored inside one task, so nothing is painted between.
+
+### Readouts are samples
+
+A hover reading, a marker and the ←/→ step are all indices into the samples the
+engine sent; nothing is interpolated, so a marker's reading can be found in the
+exported CSV. They are drawn on a canvas laid over the plot, so moving the
+pointer never redraws a 4096-point trace. A heatmap reads the cell under the
+pointer.
+
+### A heatmap is not a density
+
+The two-axis sweep's colour runs from `--ink-4` to `--optical`, on a log scale
+when the values span more than two decades. The eye's ramp means "how many
+landed here"; a heatmap cell is a measured figure, and reusing the ramp would
+say the wrong thing about it. The best cell is ringed, best meaning lowest for
+error rates, error counts and EVM and highest for everything else.
+
+### The dock
+
+`--dock-h` is set by the grip (160 px to 70 % of the window, kept per tab) and
+nothing else. Maximised, the dock takes the editing row too; one pane either
+way. A `ResizeObserver` on the dock body redraws the open plot once a frame,
+whatever changed its size.
+
+### Checked
+
+`tools/check_studio_results.py` starts a session server and drives History,
+Pin, Diff, Restore and its undo, every export, the dock, a marker, the eye
+panel, the theory request, a surface and a goal seek with its undo.
+
 ## 9. Decisions worth not re-litigating
 
 - **Paper is the default**, and it is stamped before first paint so a dark host

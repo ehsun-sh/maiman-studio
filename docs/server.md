@@ -14,7 +14,10 @@ posts. No dependencies beyond the engine's own, bound to loopback.
 | :--- | :--- |
 | `GET /api/manifests` | Every registered component: parameters with units and bounds, ports with types |
 | `POST /api/run` | A `.maiman` [project document](projects.md) in, results out |
-| `POST /api/sweep` | A project, an axis and a range in; a curve out, as numbers |
+| `POST /api/sweep` | A project and one axis (a curve) or two (`axes`, a surface) in; numbers out |
+| `POST /api/goal-seek` | A project, a parameter's range, a metric and a goal in; the value found and the path out |
+| `POST /api/theory` | A format and a list of Q, SNR or OSNR values in; the closed-form BER at each out |
+| `POST /api/export/python` | A project in; the same graph as a runnable Python script out |
 | `POST /api/spectrum` | One block's S-matrix across a frequency window, for the studio's S-matrix tab |
 | `GET /api/health` | Whether it is up, and how many components it knows |
 
