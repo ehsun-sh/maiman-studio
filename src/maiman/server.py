@@ -47,11 +47,12 @@ from typing import Any
 import numpy as np
 
 from . import __version__, manifests
+from .analysis import theoretical_ber
 from .encoding import EncodingError, encode, encode_results, scalars
 from .graph import Graph, GraphError, Progress, Results
-from .project import ProjectError, component_from_dict, graph_from_dict, ui_from_dict
+from .project import ProjectError, component_from_dict, graph_from_dict, to_python, ui_from_dict
 from .registry import UnknownComponentError
-from .sweep import sweep
+from .sweep import goal_seek, sweep
 
 #: Largest simulation window a request may ask for, in samples per port.
 #: ``sequence_length * samples_per_symbol``. Generous for interactive work — the
@@ -278,60 +279,19 @@ def run_spectrum(request: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def run_sweep(request: dict[str, Any]) -> dict[str, Any]:
-    """Run one parameter over a range and return the numbers at each point.
-
-    ``{"project": {...}, "axis": {"node": "tx", "parameter": "power",
-    "values": [...]}, "runs": 1}``
-
-    One axis, because that is what a curve is and what the interface offers.
-    :func:`maiman.sweep` takes any number of them and this is a thin wrapper
-    over it, so a script that wants a surface still has one.
-
-    Only the scalar results come back — see :func:`maiman.encoding.scalars`.
-    """
+def _project_of(request: Any) -> dict[str, Any]:
     if not isinstance(request, dict):
         raise RequestError(HTTPStatus.BAD_REQUEST, "the request body must be a JSON object")
-
     document = request.get("project")
     if not isinstance(document, dict):
         raise RequestError(HTTPStatus.BAD_REQUEST, "no 'project' in the request")
+    return document
 
-    axis = request.get("axis")
-    if not isinstance(axis, dict):
-        raise RequestError(HTTPStatus.BAD_REQUEST, "no 'axis' in the request")
-    node = axis.get("node")
-    parameter = axis.get("parameter")
-    values = axis.get("values")
+
+def _target(graph: Graph, node: Any, parameter: Any) -> tuple[str, str]:
+    """A ``(label, parameter)`` the graph has, or a refusal naming what it does have."""
     if not isinstance(node, str) or not isinstance(parameter, str):
-        raise RequestError(HTTPStatus.BAD_REQUEST, "the axis needs a 'node' and a 'parameter'")
-    if not isinstance(values, list) or not values:
-        raise RequestError(HTTPStatus.BAD_REQUEST, "the axis needs a non-empty 'values' list")
-    if not all(isinstance(v, int | float) and not isinstance(v, bool) for v in values):
-        raise RequestError(HTTPStatus.BAD_REQUEST, "axis values must be numbers")
-    if len(values) > MAX_SWEEP_POINTS:
-        raise RequestError(
-            HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
-            f"{len(values)} points exceeds the server limit of {MAX_SWEEP_POINTS}",
-        )
-
-    try:
-        runs = int(request.get("runs", 1))
-    except (TypeError, ValueError) as error:
-        raise RequestError(HTTPStatus.BAD_REQUEST, "'runs' must be a whole number") from error
-    if runs < 1 or runs > MAX_SWEEP_RUNS:
-        raise RequestError(
-            HTTPStatus.BAD_REQUEST, f"'runs' must be between 1 and {MAX_SWEEP_RUNS}, got {runs}"
-        )
-    if len(values) * runs > MAX_SWEEP_TOTAL:
-        raise RequestError(
-            HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
-            f"{len(values)} points x {runs} runs is {len(values) * runs} simulations, "
-            f"over the server limit of {MAX_SWEEP_TOTAL}",
-            "Run it from Python, where nothing is holding a browser open while it works.",
-        )
-
-    graph = _build(document)
+        raise RequestError(HTTPStatus.BAD_REQUEST, "an axis needs a 'node' and a 'parameter'")
     target = next((c for c in graph.components if c.label == node), None)
     if target is None:
         raise RequestError(
@@ -345,19 +305,89 @@ def run_sweep(request: dict[str, Any]) -> dict[str, Any]:
             f"{node} has no parameter {parameter!r}",
             f"its parameters are: {', '.join(sorted(type(target).param_specs()))}",
         )
+    return node, parameter
+
+
+def _numbers_of(values: Any, what: str) -> list[float]:
+    if not isinstance(values, list) or not values:
+        raise RequestError(HTTPStatus.BAD_REQUEST, f"{what} needs a non-empty 'values' list")
+    if not all(isinstance(v, int | float) and not isinstance(v, bool) for v in values):
+        raise RequestError(HTTPStatus.BAD_REQUEST, f"{what} values must be numbers")
+    return [float(v) for v in values]
+
+
+def run_sweep(request: dict[str, Any]) -> dict[str, Any]:
+    """Run one or two parameters over a range and return the numbers at each point.
+
+    ``{"project": {...}, "axis": {"node": "tx", "parameter": "power",
+    "values": [...]}, "runs": 1}`` for a curve, or ``"axes": [{...}, {...}]``
+    for a surface -- the cartesian product, the last axis varying fastest, as
+    :func:`maiman.sweep` orders it. Two axes at most, because that is what a
+    heatmap can show; :func:`maiman.sweep` takes any number, so a script that
+    wants more still has them.
+
+    Each point carries ``value`` (the first axis's) and ``values``, every axis
+    keyed ``"label.parameter"``. Only the scalar results come back -- see
+    :func:`maiman.encoding.scalars`.
+    """
+    document = _project_of(request)
+    raw_axes = request.get("axes")
+    if raw_axes is None:
+        axis = request.get("axis")
+        if not isinstance(axis, dict):
+            raise RequestError(HTTPStatus.BAD_REQUEST, "no 'axis' in the request")
+        raw_axes = [axis]
+    if not isinstance(raw_axes, list) or not 1 <= len(raw_axes) <= 2:
+        raise RequestError(HTTPStatus.BAD_REQUEST, "'axes' must list one or two axes")
+    if not all(isinstance(a, dict) for a in raw_axes):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "each axis must be an object")
+    axis_values = [_numbers_of(a.get("values"), "the axis") for a in raw_axes]
+    count = int(np.prod([len(v) for v in axis_values]))
+    if count > MAX_SWEEP_POINTS:
+        raise RequestError(
+            HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+            f"{count} points exceeds the server limit of {MAX_SWEEP_POINTS}",
+        )
 
     try:
-        result = sweep(graph, {(node, parameter): list(values)}, runs=runs, workers=SWEEP_WORKERS)
+        runs = int(request.get("runs", 1))
+    except (TypeError, ValueError) as error:
+        raise RequestError(HTTPStatus.BAD_REQUEST, "'runs' must be a whole number") from error
+    if runs < 1 or runs > MAX_SWEEP_RUNS:
+        raise RequestError(
+            HTTPStatus.BAD_REQUEST, f"'runs' must be between 1 and {MAX_SWEEP_RUNS}, got {runs}"
+        )
+    if count * runs > MAX_SWEEP_TOTAL:
+        raise RequestError(
+            HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+            f"{count} points x {runs} runs is {count * runs} simulations, "
+            f"over the server limit of {MAX_SWEEP_TOTAL}",
+            "Run it from Python, where nothing is holding a browser open while it works.",
+        )
+
+    graph = _build(document)
+    targets = [_target(graph, a.get("node"), a.get("parameter")) for a in raw_axes]
+    if len(set(targets)) != len(targets):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "the two axes are the same parameter")
+
+    try:
+        result = sweep(
+            graph,
+            {target: values for target, values in zip(targets, axis_values, strict=True)},
+            runs=runs,
+            workers=SWEEP_WORKERS,
+        )
     except GraphError as error:
         raise RequestError(HTTPStatus.UNPROCESSABLE_ENTITY, str(error)) from error
     except (ValueError, TypeError) as error:
         raise RequestError(HTTPStatus.UNPROCESSABLE_ENTITY, str(error)) from error
 
-    key = f"{node}.{parameter}"
+    keys = [f"{node}.{parameter}" for node, parameter in targets]
     points = [
         {
             "index": point.index,
-            "value": point.values[key],
+            "value": point.values[keys[0]],
+            "values": {key: point.values[key] for key in keys},
             "runs": [
                 {
                     f"{label}.{port}": scalars(encode(signal))
@@ -368,12 +398,144 @@ def run_sweep(request: dict[str, Any]) -> dict[str, Any]:
         }
         for point in result.points
     ]
+    axes = [
+        {"node": node, "parameter": parameter, "values": values}
+        for (node, parameter), values in zip(targets, axis_values, strict=True)
+    ]
     return {
-        "axis": {"node": node, "parameter": parameter, "values": list(values)},
+        "axis": axes[0],
+        "axes": axes,
         "runs": runs,
         "points": points,
         "context": _context(graph),
     }
+
+
+#: Most runs one goal seek may take. A golden-section search shrinks its bracket
+#: by 0.618 a run, so 24 runs narrow it ten-thousandfold.
+MAX_GOAL_EVALUATIONS = 24
+
+
+def _metric(results: Results, metric: str) -> float:
+    """One scalar from a run, named ``"label.port.field"``."""
+    label, port, field = [*metric.split(".", 2), "", ""][:3]
+    for (each_label, each_port), signal in results.items():
+        if each_label == label and each_port == port:
+            value = scalars(encode(signal)).get(field)
+            if isinstance(value, bool) or not isinstance(value, int | float):
+                raise RequestError(
+                    HTTPStatus.UNPROCESSABLE_ENTITY, f"{metric} is not a number in this run"
+                )
+            return float(value)
+    raise RequestError(HTTPStatus.BAD_REQUEST, f"no port {label}.{port} in this run")
+
+
+def run_goal_seek(request: dict[str, Any]) -> dict[str, Any]:
+    """Search one parameter for the value that maximises, minimises or reaches a metric.
+
+    ``{"project": {...}, "axis": {"node", "parameter", "low", "high"},
+    "metric": "label.port.field", "goal": "max" | "min" | number,
+    "tolerance": optional}``. A wrapper over :func:`maiman.sweep.goal_seek`,
+    returning the value it settled on and the path of points it ran.
+    """
+    document = _project_of(request)
+    axis = request.get("axis")
+    if not isinstance(axis, dict):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "no 'axis' in the request")
+    low, high = axis.get("low"), axis.get("high")
+    if not (
+        isinstance(low, int | float)
+        and isinstance(high, int | float)
+        and not isinstance(low, bool)
+        and not isinstance(high, bool)
+    ):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "the axis needs numeric 'low' and 'high'")
+    metric = request.get("metric")
+    if not isinstance(metric, str) or metric.count(".") < 2:
+        raise RequestError(HTTPStatus.BAD_REQUEST, "'metric' must be 'label.port.field'")
+    goal = request.get("goal", "max")
+    if not (
+        goal in ("max", "min") or (isinstance(goal, int | float) and not isinstance(goal, bool))
+    ):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "'goal' must be 'max', 'min' or a number")
+    tolerance = request.get("tolerance")
+    if tolerance is not None and not isinstance(tolerance, int | float):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "'tolerance' must be a number")
+
+    graph = _build(document)
+    target = _target(graph, axis.get("node"), axis.get("parameter"))
+    try:
+        found = goal_seek(
+            graph,
+            target,
+            lambda results: _metric(results, metric),
+            low=float(low),
+            high=float(high),
+            goal=goal,
+            tolerance=None if tolerance is None else float(tolerance),
+            max_evaluations=MAX_GOAL_EVALUATIONS,
+        )
+    except GraphError as error:
+        raise RequestError(HTTPStatus.UNPROCESSABLE_ENTITY, str(error)) from error
+    except (ValueError, TypeError) as error:
+        raise RequestError(HTTPStatus.UNPROCESSABLE_ENTITY, str(error)) from error
+    return {
+        "axis": {"node": target[0], "parameter": target[1], "low": low, "high": high},
+        "metric": metric,
+        "goal": goal,
+        "value": found.value,
+        "measured": found.metric,
+        "converged": found.converged,
+        "path": [{"value": x, "metric": y} for x, y in found.path],
+    }
+
+
+def run_theory(request: dict[str, Any]) -> dict[str, Any]:
+    """Closed-form BER for a format at each of a list of operating points.
+
+    ``{"format": "16qam", "x": "snr_db", "values": [...]}``, with ``x`` one of
+    ``q``, ``snr_db`` or ``osnr_db`` (the last also needing ``symbol_rate`` and,
+    optionally, ``polarizations``). The curve a sweep is read against comes from
+    :func:`maiman.analysis.theoretical_ber`, never from the page.
+    """
+    if not isinstance(request, dict):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "the request body must be a JSON object")
+    fmt = request.get("format")
+    x = request.get("x")
+    if not isinstance(fmt, str):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "no 'format' in the request")
+    if x not in ("q", "snr_db", "osnr_db"):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "'x' must be 'q', 'snr_db' or 'osnr_db'")
+    raw = request.get("values")
+    if not isinstance(raw, list) or len(raw) > 4096:
+        raise RequestError(HTTPStatus.BAD_REQUEST, "'values' must be a list of at most 4096")
+    symbol_rate = request.get("symbol_rate")
+    polarizations = request.get("polarizations", 2)
+    ber: list[float | None] = []
+    try:
+        for value in raw:
+            if value is None or isinstance(value, bool) or not isinstance(value, int | float):
+                ber.append(None)
+                continue
+            ber.append(
+                theoretical_ber(
+                    fmt,
+                    **{x: float(value)},
+                    symbol_rate=None if symbol_rate is None else float(symbol_rate),
+                    polarizations=int(polarizations),
+                )
+            )
+    except (ValueError, TypeError) as error:
+        raise RequestError(HTTPStatus.BAD_REQUEST, str(error)) from error
+    return {"format": fmt, "x": x, "values": raw, "ber": ber}
+
+
+def export_python(document: dict[str, Any]) -> dict[str, Any]:
+    """The project as a runnable script: :func:`maiman.project.to_python`."""
+    if not isinstance(document, dict):
+        raise RequestError(HTTPStatus.BAD_REQUEST, "the request body must be a JSON object")
+    _build(document)  # refused here, in the same words as a run, if it would not load
+    return {"source": to_python(document)}
 
 
 class StudioHandler(BaseHTTPRequestHandler):
@@ -583,6 +745,12 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send(HTTPStatus.OK, run_sweep(self._body()))
             elif route == "/api/spectrum":
                 self._send(HTTPStatus.OK, run_spectrum(self._body()))
+            elif route == "/api/goal-seek":
+                self._send(HTTPStatus.OK, run_goal_seek(self._body()))
+            elif route == "/api/theory":
+                self._send(HTTPStatus.OK, run_theory(self._body()))
+            elif route == "/api/export/python":
+                self._send(HTTPStatus.OK, export_python(self._body()))
             else:
                 raise RequestError(HTTPStatus.NOT_FOUND, f"no route {route!r}")
         except RequestError as error:

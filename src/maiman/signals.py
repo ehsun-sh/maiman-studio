@@ -1183,6 +1183,13 @@ class EyeMeasurement:
     bits_evaluated: int
     errors: int
 
+    eye_height: float = float("nan")
+    """Inner eye opening at the best instant, ``(mu1 - 3 sigma1) - (mu0 + 3 sigma0)``,
+    in the waveform's unit. Negative when the eye is closed at three sigma."""
+
+    eye_width_ui: float = float("nan")
+    """Share of the symbol, in unit intervals, over which that opening is positive."""
+
     @property
     def ber_gaussian(self) -> float:
         """BER predicted from Q under the Gaussian-noise approximation."""

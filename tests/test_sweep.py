@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from itertools import pairwise
+from typing import Any
 
 import numpy as np
 import pytest
@@ -20,7 +21,7 @@ from maiman.components import (
     PowerMeter,
     PRBSGenerator,
 )
-from maiman.sweep import _lane_count, derive_run_seed
+from maiman.sweep import _lane_count, derive_run_seed, goal_seek
 
 
 def _link(sequence_length: int = 2048) -> tuple[Graph, CWLaser, Fiber, BERAnalyzer]:
@@ -343,3 +344,63 @@ def test_a_worker_count_below_one_is_rejected(workers: int) -> None:
     graph, laser, _fiber, _analyzer = _link(sequence_length=512)
     with pytest.raises(ValueError, match="workers must be"):
         sweep(graph, {(laser, "power"): [-10.0]}, workers=workers)
+
+
+# --------------------------------------------------------------------------
+# Goal seek
+# --------------------------------------------------------------------------
+
+
+def _meter_link() -> tuple[Graph, CWLaser, PowerMeter]:
+    graph = Graph(SimulationContext(bit_rate=10e9, sequence_length=256, samples_per_symbol=4))
+    laser = graph.add(CWLaser(label="tx", power=0.0))
+    meter = graph.add(PowerMeter(label="pm"))
+    graph.connect(laser["out"], meter["in"])
+    return graph, laser, meter
+
+
+def test_goal_seek_finds_the_top_of_a_convex_metric() -> None:
+    """A synthetic metric with its peak at 2 dBm: the search lands there, inside budget."""
+    graph, laser, meter = _meter_link()
+
+    def peaked(results: Any) -> float:
+        return -((results[meter].power_dbm - 2.0) ** 2)
+
+    found = goal_seek(graph, (laser, "power"), peaked, low=-10.0, high=10.0, tolerance=0.01)
+    assert found.value == pytest.approx(2.0, abs=0.02)
+    assert found.converged
+    assert len(found.path) <= 24
+    # Every point ran inside the bracket, and the graph is left as it was.
+    assert all(-10.0 <= x <= 10.0 for x, _ in found.path)
+    assert laser.power == 0.0
+
+
+def test_goal_seek_reaches_a_value_and_minimises() -> None:
+    graph, laser, meter = _meter_link()
+    reached = goal_seek(
+        graph, (laser, "power"), lambda r: r[meter].power_dbm, low=-10.0, high=10.0, goal=-3.0
+    )
+    assert reached.metric == pytest.approx(-3.0, abs=0.05)
+    lowest = goal_seek(
+        graph, (laser, "power"), lambda r: r[meter].power_dbm, low=-10.0, high=10.0, goal="min"
+    )
+    assert lowest.value == pytest.approx(-10.0, abs=0.05)
+
+
+def test_goal_seek_stops_at_its_budget() -> None:
+    graph, laser, meter = _meter_link()
+    found = goal_seek(
+        graph,
+        (laser, "power"),
+        lambda r: r[meter].power_dbm,
+        low=-10.0,
+        high=10.0,
+        tolerance=1e-12,
+        max_evaluations=6,
+    )
+    assert len(found.path) == 6
+    assert not found.converged
+    with pytest.raises(ValueError, match="high > low"):
+        goal_seek(graph, (laser, "power"), lambda r: 0.0, low=1.0, high=1.0)
+    with pytest.raises(ValueError, match="goal"):
+        goal_seek(graph, (laser, "power"), lambda r: 0.0, low=0.0, high=1.0, goal="up")

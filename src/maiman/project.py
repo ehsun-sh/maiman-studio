@@ -189,3 +189,121 @@ def load(path: str | Path) -> Graph:
     if not isinstance(data, dict):
         raise ProjectError(f"{source} does not contain a project object")
     return graph_from_dict(data)
+
+
+def _identifier(label: str, taken: set[str]) -> str:
+    """A Python name for a block label: ``fib``, ``tx_2``, ``n_3db`` for ``3db``."""
+    import keyword
+
+    name = "".join(ch if ch.isalnum() or ch == "_" else "_" for ch in label) or "block"
+    if name[0].isdigit():
+        name = "n_" + name
+    if keyword.iskeyword(name):
+        name += "_"
+    candidate, suffix = name, 2
+    while candidate in taken:
+        candidate, suffix = f"{name}_{suffix}", suffix + 1
+    taken.add(candidate)
+    return candidate
+
+
+def to_python(document: dict[str, Any]) -> str:
+    """The script that builds and runs the link a project document describes.
+
+    Readable rather than clever: one variable per block, named after its label,
+    the parameters it was given in the units the project stores them in, one
+    ``connect`` per wire with its real port names, a run, and a print of every
+    measurement port's numbers. It is the same graph :func:`graph_from_dict`
+    would build -- the project is validated by building it first, so a script
+    is never written for a document that would not load -- and running it gives
+    the same numbers the studio showed, because it is the same engine.
+
+    Only explicitly-set parameters are written, as in the file itself, and
+    parameters a component has retired are dropped the way loading drops them.
+    """
+    from .component import PortType
+
+    graph = graph_from_dict(document)
+    by_label = {component.label: component for component in graph.components}
+
+    taken = {"maiman", "SimulationContext", "Graph", "encode", "scalars", "link", "results"}
+    imports: dict[tuple[str, str], str] = {}
+    names: dict[str, str] = {}
+    for component in graph.components:
+        cls = type(component)
+        key = (cls.__module__, cls.__qualname__)
+        if key not in imports:
+            alias = cls.__qualname__
+            if alias in taken:
+                alias = _identifier(
+                    f"{cls.__qualname__}_{cls.__module__.rsplit('.', 1)[-1]}", taken
+                )
+            else:
+                taken.add(alias)
+            imports[key] = alias
+    for component in graph.components:
+        names[component.label] = _identifier(component.label, taken)
+
+    title = (
+        document.get("notes", {}).get("title") if isinstance(document.get("notes"), dict) else None
+    )
+    lines = [
+        '"""' + (title or "A link exported from Maiman Studio") + ".",
+        "",
+        "Generated from a .maiman project. Run it with the same version of maiman",
+        "and it reproduces the studio's numbers: it is the same graph on the same engine.",
+        '"""',
+        "",
+        "from maiman import Graph, SimulationContext",
+        "from maiman.encoding import encode, scalars",
+    ]
+    by_module: dict[str, list[str]] = {}
+    for (module, qualname), alias in sorted(imports.items()):
+        by_module.setdefault(module, []).append(
+            qualname if alias == qualname else f"{qualname} as {alias}"
+        )
+    for module, members in sorted(by_module.items()):
+        lines.append(f"from {module} import {', '.join(sorted(members))}")
+
+    context = {field: getattr(graph.ctx, field) for field in _CONTEXT_FIELDS}
+    lines += ["", "link = Graph(SimulationContext("]
+    lines += [f"    {field}={value!r}," for field, value in context.items()]
+    lines += ["))", ""]
+
+    for node in document.get("nodes", []):
+        component = by_label[node["id"]]
+        cls = type(component)
+        retired = cls.retired_parameters
+        arguments = [f"label={component.label!r}"]
+        arguments += [f"{k}={v!r}" for k, v in node.get("config", {}).items()]
+        arguments += [
+            f"{k}={v!r}"
+            for k, v in node.get("params", {}).items()
+            if not retired or k not in retired
+        ]
+        call = f"{names[component.label]} = link.add({imports[(cls.__module__, cls.__qualname__)]}("
+        single = call + ", ".join(arguments) + "))"
+        if len(single) <= 96:
+            lines.append(single)
+        else:
+            lines.append(call)
+            lines += [f"    {argument}," for argument in arguments]
+            lines.append("))")
+
+    lines.append("")
+    # In the document's order, which is the order its author drew them in.
+    for edge in document.get("edges", []):
+        (src_label, src_port), (dst_label, dst_port) = edge["from"], edge["to"]
+        lines.append(
+            f"link.connect({names[src_label]}[{src_port!r}], {names[dst_label]}[{dst_port!r}])"
+        )
+
+    lines += ["", "results = link.run()", ""]
+    for component in graph.components:
+        for port, kind in component.outputs.items():
+            if kind is PortType.METRIC:
+                lines.append(
+                    f"print({component.label + '.' + port!r}, "
+                    f"scalars(encode(results.port({names[component.label]}, {port!r}))))"
+                )
+    return "\n".join(lines) + "\n"

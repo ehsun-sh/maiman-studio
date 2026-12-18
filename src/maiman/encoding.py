@@ -285,6 +285,8 @@ def _eye_measurement(eye: EyeMeasurement) -> dict[str, Any]:
         "sample_offset": eye.sample_offset,
         "bits_evaluated": eye.bits_evaluated,
         "errors": eye.errors,
+        "eye_height": number(eye.eye_height),
+        "eye_width_ui": number(eye.eye_width_ui),
     }
 
 
