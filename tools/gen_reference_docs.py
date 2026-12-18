@@ -55,7 +55,7 @@ API_SECTIONS = [
             "GoalSeekResult",
         ],
     ),
-    ("Project files", ["save", "load", "to_python"]),
+    ("Project files", ["save", "load", "to_python", "flatten_subcircuits"]),
     ("Reading a result against theory", ["theoretical_ber"]),
     (
         "The component model",

@@ -24,6 +24,11 @@ a project with them runs exactly as it would without.
 
 A project file is always runnable headless: nothing here requires a GUI, and
 the ``ui`` section is optional.
+
+A node may also be a **subcircuit**: ``{"id", "type": "Subcircuit", "subgraph":
+{"nodes", "edges"}, "ports": {"inputs": {name: [label, port]}, "outputs": {...}}}``,
+a group of blocks drawn as one. It is a way of drawing, not a component: loading
+flattens it (:func:`flatten_subcircuits`) and the engine runs the flat graph.
 """
 
 from __future__ import annotations
@@ -121,8 +126,138 @@ def component_from_dict(node: dict[str, Any]) -> Component:
         raise ProjectError(f"cannot build node {node['id']!r}: {exc}") from None
 
 
+#: The ``type`` of a node that is a group of other nodes rather than a component.
+SUBCIRCUIT = "Subcircuit"
+
+
+def _port_map(node: dict[str, Any], side: str) -> dict[str, tuple[str, str]]:
+    """A subcircuit's exposed ports on one side, ``{name: (inner label, inner port)}``."""
+    ports = node.get("ports", {})
+    table = ports.get(side, {}) if isinstance(ports, dict) else None
+    if not isinstance(table, dict):
+        raise ProjectError(f"subcircuit {node['id']!r}: 'ports.{side}' must be an object")
+    out: dict[str, tuple[str, str]] = {}
+    for name, target in table.items():
+        if not (isinstance(target, list | tuple) and len(target) == 2):
+            raise ProjectError(
+                f"subcircuit {node['id']!r}: port {name!r} must name [block, port], got {target!r}"
+            )
+        out[str(name)] = (str(target[0]), str(target[1]))
+    return out
+
+
+def flatten_subcircuits(data: dict[str, Any]) -> dict[str, Any]:
+    """The same document with every subcircuit replaced by the blocks inside it.
+
+    A subcircuit is a drawing: blocks grouped into one box, with the ports that
+    were wired across the group's edge exposed on it. The engine has no such
+    component and needs none -- the inner blocks are lifted into the parent,
+    each wire to an exposed port is redirected to the inner port it stands for,
+    and what runs is exactly the graph that was there before grouping.
+
+    **Inner blocks keep their labels.** A label seeds its block's random stream
+    (:meth:`SimulationContext.rng`), so a prefix would give every noisy block
+    new noise and grouping would change the numbers. Labels are therefore
+    unique across the whole document, inside subcircuits or not, and results
+    come back keyed by the same labels the blocks have in the drawing. A clash
+    is refused here rather than resolved, because a silent rename would also
+    be a silent change of noise.
+
+    Nested subcircuits are flattened from the inside out; a port of an outer
+    subcircuit may name a port of one inside it. A document without any is
+    returned unchanged (the same object).
+    """
+    nodes = data.get("nodes", [])
+    if not any(isinstance(n, dict) and n.get("type") == SUBCIRCUIT for n in nodes):
+        return data
+    flat_nodes, flat_edges, _inputs, _outputs = _flatten(nodes, data.get("edges", []))
+    return {**data, "nodes": flat_nodes, "edges": flat_edges}
+
+
+_Ports = dict[str, dict[str, tuple[str, str]]]
+
+
+def _flatten(
+    nodes: list[dict[str, Any]], edges: list[Any]
+) -> tuple[list[dict[str, Any]], list[Any], _Ports, _Ports]:
+    """Flat nodes and edges, and every subcircuit's ports resolved to a leaf block's port."""
+    flat_nodes: list[dict[str, Any]] = []
+    flat_edges: list[Any] = []
+    inputs: _Ports = {}
+    outputs: _Ports = {}
+    for node in nodes:
+        if node.get("type") != SUBCIRCUIT:
+            flat_nodes.append(node)
+            continue
+        if "id" not in node:
+            raise ProjectError(f"node is missing 'id': {node}")
+        subgraph = node.get("subgraph")
+        if not isinstance(subgraph, dict):
+            raise ProjectError(f"subcircuit {node['id']!r} has no 'subgraph'")
+        inner_nodes, inner_edges, inner_in, inner_out = _flatten(
+            subgraph.get("nodes", []), subgraph.get("edges", [])
+        )
+        leaves = {n.get("id") for n in inner_nodes}
+        for side, nested, table in (
+            ("inputs", inner_in, inputs),
+            ("outputs", inner_out, outputs),
+        ):
+            resolved: dict[str, tuple[str, str]] = {}
+            for name, (label, port) in _port_map(node, side).items():
+                if label in nested:
+                    if port not in nested[label]:
+                        raise ProjectError(f"subcircuit {label!r} has no port {port!r}")
+                    label, port = nested[label][port]
+                elif label not in leaves:
+                    raise ProjectError(
+                        f"subcircuit {node['id']!r}: port {name!r} names {label!r}, "
+                        "which is not inside it"
+                    )
+                resolved[name] = (label, port)
+            table[node["id"]] = resolved
+        flat_nodes.extend(inner_nodes)
+        flat_edges.extend(inner_edges)
+
+    seen: set[str] = set()
+    for node in flat_nodes:
+        label = str(node.get("id"))
+        if label in seen:
+            raise ProjectError(
+                f"two blocks are labelled {label!r}; labels must be unique inside "
+                "subcircuits too, because a label seeds its block's noise"
+            )
+        seen.add(label)
+
+    def redirect(end: Any, table: _Ports) -> Any:
+        try:
+            label, port = end
+        except (TypeError, ValueError):
+            return end
+        if label not in table:
+            return end
+        if port not in table[label]:
+            raise ProjectError(f"subcircuit {label!r} has no port {port!r}")
+        return list(table[label][port])
+
+    for edge in edges:
+        if not isinstance(edge, dict):
+            flat_edges.append(edge)
+            continue
+        flat_edges.append(
+            {
+                **edge,
+                "from": redirect(edge.get("from"), outputs),
+                "to": redirect(edge.get("to"), inputs),
+            }
+        )
+    return flat_nodes, flat_edges, inputs, outputs
+
+
 def graph_from_dict(data: dict[str, Any]) -> Graph:
-    """Rebuild a graph from a dictionary produced by :func:`graph_to_dict`."""
+    """Rebuild a graph from a dictionary produced by :func:`graph_to_dict`.
+
+    Subcircuits are flattened first (:func:`flatten_subcircuits`).
+    """
     version = data.get("schema_version")
     if version is None:
         raise ProjectError("not an maiman project: no schema_version")
@@ -138,6 +273,7 @@ def graph_from_dict(data: dict[str, Any]) -> Graph:
     except TypeError as exc:
         raise ProjectError(f"invalid context: {exc}") from None
 
+    data = flatten_subcircuits(data)
     graph = Graph(context)
     for node in data.get("nodes", []):
         graph.add(component_from_dict(node))
@@ -224,6 +360,8 @@ def to_python(document: dict[str, Any]) -> str:
     from .component import PortType
 
     graph = graph_from_dict(document)
+    # A script has no subcircuits: it is the flat graph the engine runs.
+    document = flatten_subcircuits(document)
     by_label = {component.label: component for component in graph.components}
 
     taken = {"maiman", "SimulationContext", "Graph", "encode", "scalars", "link", "results"}
