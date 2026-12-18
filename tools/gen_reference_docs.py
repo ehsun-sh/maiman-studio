@@ -44,9 +44,19 @@ CATEGORY_ORDER = [
 API_SECTIONS = [
     (
         "Building and running a graph",
-        ["SimulationContext", "Graph", "Results", "sweep", "SweepResult", "SweepPoint"],
+        [
+            "SimulationContext",
+            "Graph",
+            "Results",
+            "sweep",
+            "SweepResult",
+            "SweepPoint",
+            "goal_seek",
+            "GoalSeekResult",
+        ],
     ),
-    ("Project files", ["save", "load"]),
+    ("Project files", ["save", "load", "to_python"]),
+    ("Reading a result against theory", ["theoretical_ber"]),
     (
         "The component model",
         ["Component", "Param", "BoolParam", "Port", "PortType", "manifests", "registered_names"],

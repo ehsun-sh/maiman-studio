@@ -109,6 +109,36 @@ class SweepPoint(index: int, values: dict[str, float | bool], runs: tuple[Result
 
 One combination of swept parameter values, with the runs taken there.
 
+### `maiman.goal_seek`
+
+```python
+goal_seek(graph: Graph, target: AxisKey, measure: Callable[[Results], float], *, low: float, high: float, goal: str | float = max, tolerance: float | None = None, max_evaluations: int = 24) -> GoalSeekResult
+```
+
+Find the value of one parameter that maximises, minimises or reaches a metric.
+
+`goal` is `"max"`, `"min"`, or a number to reach. A bounded
+golden-section search over `[low, high]`: it needs no derivative, it never
+steps outside the bracket, and each run after the first two shrinks the
+bracket by the same factor, 0.618, so the budget says in advance how close it
+can get. Reaching a value is minimising the distance to it.
+
+It assumes one optimum in the bracket. A metric with two -- an eye that
+opens, closes and opens again as a delay is swept -- converges to one of
+them, and a sweep over the bracket first is how to know which.
+
+`measure` takes the run's results and returns the number to judge. Every
+point is a run of `graph` with the parameter overridden; the graph is left
+as it was found.
+
+### `maiman.GoalSeekResult`
+
+```python
+class GoalSeekResult(value: float, metric: float, path: tuple[tuple[float, float], ...], converged: bool) -> None
+```
+
+Where a goal seek ended, and every point it ran on the way.
+
 ## Project files
 
 ### `maiman.save`
@@ -126,6 +156,49 @@ load(path: str | Path) -> Graph
 ```
 
 Read a `.maiman` file back into a runnable graph.
+
+### `maiman.to_python`
+
+```python
+to_python(document: dict[str, Any]) -> str
+```
+
+The script that builds and runs the link a project document describes.
+
+Readable rather than clever: one variable per block, named after its label,
+the parameters it was given in the units the project stores them in, one
+`connect` per wire with its real port names, a run, and a print of every
+measurement port's numbers. It is the same graph `graph_from_dict`
+would build -- the project is validated by building it first, so a script
+is never written for a document that would not load -- and running it gives
+the same numbers the studio showed, because it is the same engine.
+
+Only explicitly-set parameters are written, as in the file itself, and
+parameters a component has retired are dropped the way loading drops them.
+
+## Reading a result against theory
+
+### `maiman.theoretical_ber`
+
+```python
+theoretical_ber(format: str, *, q: float | None = None, snr_db: float | None = None, osnr_db: float | None = None, symbol_rate: float | None = None, polarizations: int = 2) -> float
+```
+
+The closed-form BER a format reaches, for the curve a measurement is read against.
+
+One entry point over the relations the engine already tests against counted
+errors, so an interface that draws a theory curve asks for it here rather
+than carrying a second copy of an error function:
+
+* `"ook"` (or `"nrz"`) from a Q-factor: `ber_from_q`;
+* `"pam4"`, `"pam8"` from the symbol SNR: `maiman.modulation.ber_pam`;
+* `"bpsk"`, `"qpsk"`, `"16qam"`, `"64qam"`, `"256qam"` (and the
+  rectangular 8- and 32-QAM) from the symbol SNR, or from an OSNR with the
+  symbol rate it was measured at: `maiman.modulation.ber_qam`.
+
+Gray coding and Gaussian noise are assumed throughout, which is what makes
+these the floor a real link is measured against rather than a prediction of
+it.
 
 ## The component model
 

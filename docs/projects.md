@@ -46,6 +46,12 @@ That writes the link from the [quickstart](quickstart.md) as:
 Shown compacted; `save` writes one key per line, which is what makes a diff of two versions of a
 link readable.
 
+**A project as a script.** `to_python(document)` (or `maiman export-python budget.maiman -o
+budget.py`) writes the same graph as Python: one `link.add(...)` per block with the label as its
+variable name, the wires in the document's order, `results = link.run()`, and a print per
+measurement. Run with the same version of maiman it reproduces the studio's numbers, because it is
+the same graph on the same engine. The studio's **File → Export as Python…** shows the same script.
+
 ## The format
 
 | Key | What it holds |

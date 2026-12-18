@@ -611,3 +611,71 @@ def test_a_lesson_names_only_blocks_its_project_has(path: Path) -> None:
     texts += [mark.get("text", "") for mark in document.get("annotations", [])]
     named = {ref for text in texts for ref in re.findall(r"\[\[([A-Za-z0-9_\-]+)\]\]", text)}
     assert named <= labels, f"{path.name} names {sorted(named - labels)}, which it does not have"
+
+
+# --------------------------------------------------------------------------
+# Export as Python
+# --------------------------------------------------------------------------
+
+
+def test_an_exported_script_runs_and_reproduces_the_run(capsys: pytest.CaptureFixture[str]) -> None:
+    """The script is the same graph on the same engine, so it prints the same numbers."""
+    from maiman.encoding import encode, scalars
+    from maiman.project import to_python
+    from maiman.server import run_project
+
+    path = Path(__file__).resolve().parent.parent / "examples" / "maiman" / "ook_link.maiman"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    source = to_python(document)
+    compile(source, "ook_link.py", "exec")
+    assert "link.connect(" in source and "results = link.run()" in source
+
+    namespace: dict[str, object] = {"__name__": "exported"}
+    exec(source, namespace)
+    printed = capsys.readouterr().out
+    assert "ber.out" in printed
+
+    served = run_project(document)["results"]
+    results = namespace["results"]
+    for (label, port), signal in results.items():  # type: ignore[attr-defined]
+        if label not in served or port not in served[label]:
+            continue
+        mine, theirs = scalars(encode(signal)), scalars(served[label][port])
+        for key, value in theirs.items():
+            if isinstance(value, float):
+                assert mine[key] == pytest.approx(value, rel=1e-9, abs=1e-12), (
+                    f"{label}.{port}.{key}"
+                )
+            else:
+                assert mine[key] == value, f"{label}.{port}.{key}"
+
+
+def test_an_exported_script_names_every_block_safely() -> None:
+    """Labels become identifiers: digits, keywords and collisions are all handled."""
+    from maiman.project import to_python
+
+    document = {
+        "schema_version": 1,
+        "context": {"bit_rate": 1e9, "samples_per_symbol": 4, "sequence_length": 64, "seed": 1},
+        "nodes": [
+            {"id": "3db", "type": "CWLaser", "params": {"power": 1.5}},
+            {"id": "class", "type": "PowerMeter", "params": {}},
+            {"id": "link", "type": "PowerMeter", "params": {}},
+        ],
+        "edges": [{"from": ["3db", "out"], "to": ["class", "in"]}],
+    }
+    source = to_python(document)
+    assert "n_3db = link.add(CWLaser(label='3db', power=1.5))" in source
+    assert "class_ = link.add(PowerMeter(label='class'))" in source
+    assert "link_2 = link.add(PowerMeter(label='link'))" in source
+    compile(source, "named.py", "exec")
+
+
+def test_the_command_line_writes_the_script(tmp_path: Path) -> None:
+    from maiman.cli import main
+
+    source = Path(__file__).resolve().parent.parent / "examples" / "maiman" / "ook_link.maiman"
+    out = tmp_path / "ook.py"
+    assert main(["export-python", str(source), "-o", str(out)]) == 0
+    assert "results = link.run()" in out.read_text(encoding="utf-8")
+    assert main(["export-python", str(tmp_path / "missing.maiman")]) == 1

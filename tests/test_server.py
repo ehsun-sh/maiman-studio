@@ -79,8 +79,11 @@ from maiman.server import (
     MAX_SWEEP_RUNS,
     MAX_SWEEP_TOTAL,
     RequestError,
+    export_python,
+    run_goal_seek,
     run_project,
     run_sweep,
+    run_theory,
     serve,
 )
 from maiman.signals import ElectricalSignal, EyeMeasurement, PowerReading
@@ -990,6 +993,171 @@ def test_a_sweep_over_http(session: str) -> None:
     assert status == HTTPStatus.OK
     assert len(body["points"]) == 4
     assert body["context"]["sequence_length"] == 4096
+
+
+def small_sweep(**overrides: Any) -> dict[str, Any]:
+    """A sweep over the two-block link: quick enough to run a grid of."""
+    request: dict[str, Any] = {
+        "project": document(),
+        "axes": [
+            {"node": "tx", "parameter": "power", "values": [0.0, 3.0]},
+            {"node": "span", "parameter": "length", "values": [10.0, 20.0, 40.0]},
+        ],
+        "runs": 1,
+    }
+    request.update(overrides)
+    return request
+
+
+def test_a_two_axis_sweep_runs_the_whole_grid_last_axis_fastest() -> None:
+    """A heatmap's cells: every pair, in the order :func:`maiman.sweep` gives them.
+
+    Power out of a lossy span is launch minus 0.2 dB/km times the length, so
+    every cell's answer is known in advance.
+    """
+    payload = run_sweep(small_sweep())
+    assert [a["parameter"] for a in payload["axes"]] == ["power", "length"]
+    assert payload["axis"] == payload["axes"][0]
+    pairs = [(p["values"]["tx.power"], p["values"]["span.length"]) for p in payload["points"]]
+    assert pairs == [(0.0, 10.0), (0.0, 20.0), (0.0, 40.0), (3.0, 10.0), (3.0, 20.0), (3.0, 40.0)]
+    for point, (power, length) in zip(payload["points"], pairs, strict=True):
+        assert point["value"] == power
+        measured = point["runs"][0]["pm.out"]["power_dbm"]
+        assert measured == pytest.approx(power - 0.2 * length, abs=1e-3)
+
+
+def test_a_one_axis_sweep_also_names_its_axes() -> None:
+    payload = run_sweep(
+        small_sweep(axes=None, axis={"node": "tx", "parameter": "power", "values": [1.0]})
+    )
+    assert payload["axes"] == [payload["axis"]]
+    assert payload["points"][0]["values"] == {"tx.power": 1.0}
+
+
+@pytest.mark.parametrize(
+    "axes",
+    [
+        [],
+        [{"node": "tx", "parameter": "power", "values": [1.0]}] * 3,
+        [{"node": "tx", "parameter": "power", "values": [1.0]}] * 2,
+        ["tx.power"],
+    ],
+)
+def test_a_malformed_surface_is_refused(axes: list[Any]) -> None:
+    with pytest.raises(RequestError) as caught:
+        run_sweep(small_sweep(axes=axes))
+    assert caught.value.status == HTTPStatus.BAD_REQUEST
+
+
+def test_a_surface_is_bounded_by_its_cells_not_its_sides() -> None:
+    side = [float(i) for i in range(MAX_SWEEP_POINTS // 2 + 1)]
+    with pytest.raises(RequestError) as caught:
+        run_sweep(
+            small_sweep(
+                axes=[
+                    {"node": "tx", "parameter": "power", "values": side},
+                    {"node": "span", "parameter": "length", "values": [1.0, 2.0, 3.0]},
+                ]
+            )
+        )
+    assert caught.value.status == HTTPStatus.REQUEST_ENTITY_TOO_LARGE
+
+
+def goal_request(**overrides: Any) -> dict[str, Any]:
+    request: dict[str, Any] = {
+        "project": document(),
+        "axis": {"node": "span", "parameter": "length", "low": 0.0, "high": 100.0},
+        "metric": "pm.out.power_dbm",
+        "goal": -5.0,
+    }
+    request.update(overrides)
+    return request
+
+
+def test_a_goal_seek_finds_the_span_that_reaches_a_power() -> None:
+    """3 dBm launched, 0.2 dB/km: -5 dBm arrives after exactly 40 km."""
+    payload = run_goal_seek(goal_request(tolerance=0.01))
+    assert payload["converged"] is True
+    assert payload["value"] == pytest.approx(40.0, abs=0.05)
+    assert payload["measured"] == pytest.approx(-5.0, abs=0.02)
+    assert 3 <= len(payload["path"]) <= 24
+    assert all(set(step) == {"value", "metric"} for step in payload["path"])
+
+
+def test_a_goal_seek_maximises_by_default() -> None:
+    payload = run_goal_seek(goal_request(goal="max", tolerance=0.5))
+    assert payload["value"] == pytest.approx(0.0, abs=1.0)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "status"),
+    [
+        ({"metric": "pm.power_dbm"}, HTTPStatus.BAD_REQUEST),
+        ({"metric": "nope.out.power_dbm"}, HTTPStatus.BAD_REQUEST),
+        ({"goal": "most"}, HTTPStatus.BAD_REQUEST),
+        ({"axis": {"node": "span", "parameter": "length", "low": 0.0}}, HTTPStatus.BAD_REQUEST),
+        (
+            {"axis": {"node": "span", "parameter": "colour", "low": 0, "high": 1}},
+            HTTPStatus.BAD_REQUEST,
+        ),
+        (
+            {"axis": {"node": "span", "parameter": "length", "low": 5, "high": 1}},
+            HTTPStatus.UNPROCESSABLE_ENTITY,
+        ),
+    ],
+)
+def test_a_goal_seek_that_cannot_work_says_why(overrides: dict[str, Any], status: int) -> None:
+    with pytest.raises(RequestError) as caught:
+        run_goal_seek(goal_request(**overrides))
+    assert caught.value.status == status
+
+
+def test_theory_answers_one_ber_per_point_and_skips_the_holes() -> None:
+    payload = run_theory({"format": "ook", "x": "q", "values": [6.0, None, 7.0]})
+    assert payload["ber"][0] == pytest.approx(9.865876e-10, rel=1e-5)
+    assert payload["ber"][1] is None
+    assert payload["ber"][2] < payload["ber"][0]
+
+
+@pytest.mark.parametrize(
+    "request_body",
+    [
+        {"format": "ook", "x": "snr_db", "values": [10.0]},
+        {"format": "16qam", "x": "osnr_db", "values": [20.0]},
+        {"format": "16qam", "x": "volume", "values": [20.0]},
+        {"x": "q", "values": [6.0]},
+        {"format": "ook", "x": "q", "values": [6.0] * 5000},
+    ],
+)
+def test_theory_refuses_what_has_no_closed_form(request_body: dict[str, Any]) -> None:
+    with pytest.raises(RequestError) as caught:
+        run_theory(request_body)
+    assert caught.value.status == HTTPStatus.BAD_REQUEST
+
+
+def test_export_python_returns_a_script_that_runs() -> None:
+    source = export_python(document())["source"]
+    namespace: dict[str, Any] = {"__name__": "exported"}
+    exec(compile(source, "exported.py", "exec"), namespace)
+    assert "link" in namespace
+
+
+def test_export_python_refuses_a_project_that_would_not_load() -> None:
+    broken = document()
+    broken["nodes"][0]["type"] = "NoSuchBlock"
+    with pytest.raises(RequestError):
+        export_python(broken)
+
+
+def test_the_results_routes_answer_over_http(session: str) -> None:
+    status, body = post(f"{session}/api/sweep", small_sweep())
+    assert status == HTTPStatus.OK and len(body["points"]) == 6
+    status, body = post(f"{session}/api/goal-seek", goal_request())
+    assert status == HTTPStatus.OK and body["value"] == pytest.approx(40.0, abs=0.5)
+    status, body = post(f"{session}/api/theory", {"format": "qpsk", "x": "snr_db", "values": [10]})
+    assert status == HTTPStatus.OK and 0.0 < body["ber"][0] < 1e-3
+    status, body = post(f"{session}/api/export/python", document())
+    assert status == HTTPStatus.OK and "link.run()" in body["source"]
 
 
 def ndjson(url: str, payload: dict[str, Any]) -> list[dict[str, Any]]:

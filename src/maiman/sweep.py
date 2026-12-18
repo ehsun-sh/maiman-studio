@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import math
 import os
 import queue
 from collections.abc import Callable, Mapping, Sequence
@@ -237,3 +238,100 @@ def _run_in_parallel(
         # `map` yields in submission order, which is sweep order, whatever order
         # the points actually finished in — and re-raises the first failure.
         return list(pool.map(task, enumerate(combinations)))
+
+
+#: Golden ratio conjugate: each step keeps this share of the bracket.
+_GOLDEN = (math.sqrt(5.0) - 1.0) / 2.0
+
+
+@dataclass(frozen=True)
+class GoalSeekResult:
+    """Where a goal seek ended, and every point it ran on the way."""
+
+    value: float
+    """The parameter value it settled on."""
+
+    metric: float
+    """The metric measured there."""
+
+    path: tuple[tuple[float, float], ...]
+    """``(parameter, metric)`` for each run, in the order they were taken."""
+
+    converged: bool
+    """Whether the bracket shrank below the tolerance before the budget ran out."""
+
+
+def goal_seek(
+    graph: Graph,
+    target: AxisKey,
+    measure: Callable[[Results], float],
+    *,
+    low: float,
+    high: float,
+    goal: str | float = "max",
+    tolerance: float | None = None,
+    max_evaluations: int = 24,
+) -> GoalSeekResult:
+    """Find the value of one parameter that maximises, minimises or reaches a metric.
+
+    ``goal`` is ``"max"``, ``"min"``, or a number to reach. A bounded
+    golden-section search over ``[low, high]``: it needs no derivative, it never
+    steps outside the bracket, and each run after the first two shrinks the
+    bracket by the same factor, 0.618, so the budget says in advance how close it
+    can get. Reaching a value is minimising the distance to it.
+
+    It assumes one optimum in the bracket. A metric with two -- an eye that
+    opens, closes and opens again as a delay is swept -- converges to one of
+    them, and a sweep over the bracket first is how to know which.
+
+    ``measure`` takes the run's results and returns the number to judge. Every
+    point is a run of ``graph`` with the parameter overridden; the graph is left
+    as it was found.
+    """
+    if not high > low:
+        raise ValueError(f"the bracket needs high > low, got [{low}, {high}]")
+    if max_evaluations < 3:
+        raise ValueError(f"max_evaluations must be at least 3, got {max_evaluations}")
+    if isinstance(goal, str) and goal not in ("max", "min"):
+        raise ValueError(f"goal must be 'max', 'min' or a number, got {goal!r}")
+    tolerance = (high - low) * 1e-3 if tolerance is None else tolerance
+    if tolerance <= 0.0:
+        raise ValueError(f"tolerance must be positive, got {tolerance}")
+
+    path: list[tuple[float, float]] = []
+
+    def evaluate(x: float) -> float:
+        """The run at ``x``, scored so that smaller is better."""
+        value = float(measure(graph.run(overrides={target: x})))
+        path.append((x, value))
+        if goal == "max":
+            return -value
+        if goal == "min":
+            return value
+        return abs(value - float(goal))
+
+    a, b = float(low), float(high)
+    c = b - _GOLDEN * (b - a)
+    d = a + _GOLDEN * (b - a)
+    fc, fd = evaluate(c), evaluate(d)
+    while len(path) < max_evaluations and (b - a) > tolerance:
+        if fc <= fd:
+            b, d, fd = d, c, fc
+            c = b - _GOLDEN * (b - a)
+            fc = evaluate(c)
+        else:
+            a, c, fc = c, d, fd
+            d = a + _GOLDEN * (b - a)
+            fd = evaluate(d)
+
+    def score(point: tuple[float, float]) -> float:
+        if goal == "max":
+            return -point[1]
+        if goal == "min":
+            return point[1]
+        return abs(point[1] - float(goal))
+
+    best = min(path, key=score)
+    return GoalSeekResult(
+        value=best[0], metric=best[1], path=tuple(path), converged=bool((b - a) <= tolerance)
+    )

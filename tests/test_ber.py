@@ -9,13 +9,23 @@ threshold placement, or the Q definition is wrong, they diverge.
 
 from __future__ import annotations
 
+import itertools
 import math
+from typing import Any
 
 import numpy as np
 import pytest
 
 from maiman import Graph, SimulationContext
-from maiman.analysis import ber_from_q, eye_histogram, measure_eye, optimal_threshold, q_factor
+from maiman.analysis import (
+    ber_from_q,
+    eye_histogram,
+    eye_opening,
+    measure_eye,
+    optimal_threshold,
+    q_factor,
+    theoretical_ber,
+)
 from maiman.components import (
     BERAnalyzer,
     CWLaser,
@@ -409,3 +419,80 @@ def test_interpolation_is_exact_for_a_band_limited_waveform() -> None:
     upsampled = _band_limited_upsample(tone(np.arange(n)), factor)
     assert upsampled == pytest.approx(tone(np.arange(n * factor) / factor), abs=1e-12)
     assert upsampled[::factor] == pytest.approx(tone(np.arange(n)), abs=1e-12)
+
+
+# --------------------------------------------------------------------------
+# What the studio's results panes ask the engine for
+# --------------------------------------------------------------------------
+
+
+def test_eye_height_and_width_are_measured_by_the_engine_not_the_page() -> None:
+    """A noiseless rectangular eye is open its full swing for the whole symbol.
+
+    Rails at 0 and 1 with no noise: the inner height is the swing, 1, and every
+    instant of the symbol has a positive gap, so the width is 1 UI. Adding
+    Gaussian noise of sigma closes it by 6 sigma at the default three sigmas.
+    """
+    rng = np.random.default_rng(3)
+    bits = rng.integers(0, 2, 4096)
+    grid = np.repeat(bits[:, None].astype(np.float64), 8, axis=1)
+    height, width = eye_opening(grid, bits)
+    assert height == pytest.approx(1.0)
+    assert width == 1.0
+
+    sigma = 0.05
+    noisy = grid + rng.normal(0.0, sigma, grid.shape)
+    height, width = eye_opening(noisy, bits)
+    assert height == pytest.approx(1.0 - 6 * sigma, abs=0.03)
+    assert width == 1.0
+
+    closed = grid + rng.normal(0.0, 0.4, grid.shape)
+    height, width = eye_opening(closed, bits)
+    assert height < 0.0 and width == 0.0
+
+
+def test_the_ber_analyzer_reports_the_opening_it_measured() -> None:
+    """Through the whole receiver, the analyser's result carries the opening too."""
+    graph, ber = _link(-12.0, sequence_length=2048)
+    measured = graph.run()[ber]
+    assert 0.0 < measured.eye_width_ui <= 1.0
+    assert measured.eye_height > 0.0
+
+
+@pytest.mark.parametrize(
+    ("fmt", "kwargs", "expected"),
+    [
+        ("ook", {"q": 6.0}, ber_from_q(6.0)),
+        ("NRZ", {"q": 7.0}, ber_from_q(7.0)),
+        # Gray QPSK as two BPSK rails sharing the power, symbol errors / 2 bits.
+        ("qpsk", {"snr_db": 10.0}, (1 - (1 - 0.5 * math.erfc(math.sqrt(5.0))) ** 2) / 2),
+        ("bpsk", {"snr_db": 7.0}, 0.5 * math.erfc(math.sqrt(10**0.7))),
+    ],
+)
+def test_the_theory_curve_comes_from_the_engine(
+    fmt: str, kwargs: dict[str, Any], expected: float
+) -> None:
+    """Closed forms the page used to have no business computing itself."""
+    assert theoretical_ber(fmt, **kwargs) == pytest.approx(expected, rel=1e-9)
+
+
+def test_the_theory_curve_falls_as_the_signal_rises_for_every_format() -> None:
+    for fmt in ("pam4", "pam8", "8qam", "16qam", "32qam", "64qam", "256qam"):
+        curve = [theoretical_ber(fmt, snr_db=x) for x in (10.0, 15.0, 20.0, 25.0)]
+        assert all(a > b for a, b in itertools.pairwise(curve)), fmt
+    via_osnr = theoretical_ber("16qam", osnr_db=20.0, symbol_rate=32e9)
+    assert 0.0 < via_osnr < 0.5
+
+
+@pytest.mark.parametrize(
+    "call",
+    [
+        lambda: theoretical_ber("ook", snr_db=10.0),
+        lambda: theoretical_ber("16qam"),
+        lambda: theoretical_ber("16qam", osnr_db=20.0),
+        lambda: theoretical_ber("morse", snr_db=10.0),
+    ],
+)
+def test_a_theory_request_missing_its_operating_point_is_refused(call: Any) -> None:
+    with pytest.raises(ValueError):
+        call()

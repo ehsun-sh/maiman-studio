@@ -14,6 +14,7 @@ behaviour is a side effect nobody named is a command that cannot grow one more.
 from __future__ import annotations
 
 import argparse
+import sys
 from collections.abc import Callable
 
 from . import backend, server
@@ -52,6 +53,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     devices.set_defaults(handler=_report_devices)
 
+    export = subcommands.add_parser(
+        "export-python",
+        help="write a .maiman project out as the Python script that runs it",
+        description=(
+            "Print the script that builds and runs the link a .maiman project "
+            "describes, or write it to --output. The script is plain maiman: one "
+            "variable per block, one connect per wire, a run, and a print of every "
+            "measurement."
+        ),
+    )
+    export.add_argument("project", help="the .maiman file")
+    export.add_argument("-o", "--output", help="write the script here instead of printing it")
+    export.set_defaults(handler=_export_python)
+
     return parser
 
 
@@ -76,6 +91,26 @@ def _report_devices(args: argparse.Namespace) -> int:
             verdict = "agrees" if check.agrees else "DISAGREES"
             print(f"  {check.name:12} {verdict}, largest difference {check.max_difference:.3e}")
     return 0 if report.agrees else 1
+
+
+def _export_python(args: argparse.Namespace) -> int:
+    """``maiman export-python``: a project file as the script that runs it."""
+    import json
+    from pathlib import Path
+
+    from .project import ProjectError, to_python
+
+    try:
+        document = json.loads(Path(args.project).read_text(encoding="utf-8"))
+        source = to_python(document)
+    except (OSError, json.JSONDecodeError, ProjectError) as error:
+        print(f"maiman export-python: {error}", file=sys.stderr)
+        return 1
+    if args.output:
+        Path(args.output).write_text(source, encoding="utf-8")
+    else:
+        sys.stdout.write(source)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -675,6 +675,10 @@ verdict, and DESIGN.md
      backgrounds for no gain -- and on a spectrum plot there are no ports on
      screen for them to be confused with. */
   .trace-swatch { width: 9px; height: 2px; border-radius: 1px; flex: none; }
+  .trace-pinned {
+    font-family: var(--mono); font-size: 10.5px; color: var(--ink-4);
+    border-bottom: 1px dashed var(--ink-4); line-height: 1.2;
+  }
   .axis-auto {
     display: flex; align-items: center; gap: 6px; margin: 0 0 6px;
     font-size: 11.5px; color: var(--ink-2); cursor: pointer;
@@ -913,9 +917,119 @@ verdict, and DESIGN.md
     border-top: 1px solid var(--rule);
     display: flex; flex-direction: column;
     /* Tall enough that the constellation's square plot is worth looking at —
-       it is sized by the dock's height, not its width. */
-    height: 292px;
+       it is sized by the dock's height, not its width. The grip above it sets
+       --dock-h; nothing else does. */
+    height: var(--dock-h, 292px);
+    position: relative;
   }
+  /* Six pixels of grab over the dock's top edge, drawn only on hover so the
+     resting edge stays a hairline. */
+  .dock-grip {
+    position: absolute; left: 0; right: 0; top: -3px; height: 6px; z-index: 6;
+    cursor: row-resize; touch-action: none;
+  }
+  .dock-grip:hover, .dock-grip:focus-visible, .dock-grip.dragging {
+    background: color-mix(in srgb, var(--accent) 35%, transparent); outline: none;
+  }
+  /* Maximised: the dock takes the editing row too. One pane either way -- this
+     is for looking at an eye, not a second layout. */
+  .body[data-dock="max"] .palette, .body[data-dock="max"] .canvas-col,
+  .body[data-dock="max"] .inspector { display: none; }
+  .body[data-dock="max"] .dock { grid-row: 1 / -1; height: auto; }
+  .body[data-dock="max"] .dock-grip { display: none; }
+  .dock-icon {
+    appearance: none; border: 0; background: none; color: var(--ink-3); cursor: pointer;
+    font: inherit; font-size: 13px; padding: 0 9px; align-self: stretch;
+  }
+  .dock-icon:hover { color: var(--ink); background: var(--raised); }
+  #dock-max[aria-pressed="true"] { color: var(--accent); }
+  /* The pinned run's change under each figure: small, and coloured only by
+     whether it went the right way for that figure. */
+  .metric .d { font-family: var(--mono); font-size: 10px; color: var(--ink-4); }
+  .metric .d.better { color: var(--good); }
+  .metric .d.worse { color: var(--bad); }
+  #provenance.history {
+    color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .pane-tools { display: flex; justify-content: flex-end; margin: -2px 0 6px; }
+  .export-btn {
+    appearance: none; font: inherit; font-size: 11px; color: var(--ink-2);
+    background: var(--panel-2); border: 1px solid var(--rule); border-radius: 3px;
+    padding: 2px 8px; cursor: pointer;
+  }
+  .export-btn:hover, .export-btn[aria-expanded="true"] { color: var(--ink); background: var(--raised); }
+  .export-menu { min-width: 170px; }
+  .export-ground {
+    display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 11.5px;
+    color: var(--ink-3); cursor: pointer;
+  }
+  .export-ground input { accent-color: var(--optical); margin: 0; }
+  .marker-box { margin: 0 0 8px; }
+  .marker-box[hidden] { display: none; }
+  /* A plot's hover readout and markers are drawn on a canvas of their own over
+     the plot, so moving the pointer never redraws a 4096-point trace. */
+  .plot-overlay {
+    position: absolute; left: 12px; top: 10px; pointer-events: none;
+  }
+  .plot-wrap canvas.plot-overlay { width: auto; height: auto; }
+  .plot-wrap canvas:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .sweep-add {
+    appearance: none; font: inherit; font-size: 11px; color: var(--ink-2);
+    background: var(--panel-2); border: 1px solid var(--rule); border-radius: 3px;
+    padding: 3px 8px; cursor: pointer; align-self: flex-end;
+  }
+  .sweep-add:hover { color: var(--ink); background: var(--raised); }
+  .sweep-add[hidden] { display: none; }
+  /* ---- History ---- */
+  .hist { flex: 1; min-width: 0; overflow-y: auto; padding: 4px 0; }
+  .hist-empty { padding: 14px 16px; font-size: 12px; color: var(--ink-3); }
+  .hist-row {
+    display: grid; grid-template-columns: 150px 70px minmax(0, 1fr) auto;
+    align-items: center; gap: 10px; padding: 4px 12px; border-bottom: 1px solid var(--rule-soft);
+    font-size: 11.5px;
+  }
+  .hist-row.pinned { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .hist-row.viewing .hist-label { color: var(--accent); }
+  .hist-label { font-family: var(--mono); color: var(--ink); }
+  .hist-at { font-family: var(--mono); color: var(--ink-4); }
+  .hist-metrics { display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--ink-3); }
+  .hist-metrics b { font-weight: 500; font-family: var(--mono); color: var(--ink-2); }
+  .hist-actions { display: flex; gap: 4px; }
+  .hist-actions button {
+    appearance: none; font: inherit; font-size: 11px; color: var(--ink-2);
+    background: var(--panel-2); border: 1px solid var(--rule); border-radius: 3px;
+    padding: 1px 7px; cursor: pointer;
+  }
+  .hist-actions button:hover { color: var(--ink); background: var(--raised); }
+  .hist-actions button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  .diff-list { margin: 0; padding: 0 0 0 2px; list-style: none; font-family: var(--mono);
+    font-size: 12px; line-height: 1.7; }
+  .diff-list .add { color: var(--good); }
+  .diff-list .del { color: var(--bad); }
+  .py-source {
+    max-height: 52vh; overflow: auto; margin: 0 0 10px; padding: 10px 12px;
+    background: var(--panel-2); border: 1px solid var(--rule); border-radius: 4px;
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.5; user-select: text;
+    white-space: pre;
+  }
+  .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .dialog-actions button, .gs-form button {
+    font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 3px; cursor: pointer;
+    color: var(--ink-2); background: var(--panel-2); border: 1px solid var(--rule);
+  }
+  .dialog-actions button.primary, .gs-form button.primary {
+    color: var(--on-accent); background: var(--run-bg); border-color: transparent;
+  }
+  .gs-form { display: grid; grid-template-columns: 96px 1fr; gap: 8px 10px; align-items: center;
+    font-size: 12px; color: var(--ink-3); min-width: 420px; }
+  .gs-form select, .gs-form input {
+    font: inherit; font-family: var(--mono); font-size: 12px; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 3px 6px;
+  }
+  .gs-form .gs-row { display: flex; gap: 6px; }
+  .gs-form .gs-row > * { flex: 1; min-width: 0; }
+  .gs-note { grid-column: 1 / -1; margin: 0; font-size: 11.5px; color: var(--ink-4); }
   .dock-head { display: flex; align-items: stretch; height: 30px; flex: none;
     background: var(--panel-2); border-bottom: 1px solid var(--rule); }
   .tab {
@@ -1263,7 +1377,7 @@ verdict, and DESIGN.md
     }
     .palette { left: 0; width: 216px; }
     .inspector { right: 0; width: 260px; }
-    .dock { height: 220px; }
+    .dock { height: var(--dock-h, 220px); }
   }
 </style>
 
@@ -1300,6 +1414,9 @@ verdict, and DESIGN.md
         <hr class="menu-sep">
         <button role="menuitem" id="file-save">Save<span class="menu-key">ctrl+S</span></button>
         <button role="menuitem" id="file-save-as">Save as…<span class="menu-key">ctrl+shift+S</span></button>
+        <hr class="menu-sep">
+        <button role="menuitem" id="file-export-results">Export run results (JSON)</button>
+        <button role="menuitem" id="file-export-python">Export as Python…</button>
         <hr class="menu-sep">
         <button role="menuitem" id="file-recover">Recover autosaved project</button>
       </div>
@@ -1439,6 +1556,7 @@ verdict, and DESIGN.md
         <button role="menuitem" id="sim-autorun"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Run after each edit</button>
         <hr class="menu-sep">
         <button role="menuitem" id="sim-sweep">Parameter sweep…</button>
+        <button role="menuitem" id="sim-goal-seek">Goal seek…</button>
       </div>
     </div>
     <div class="menu-wrap">
@@ -1460,7 +1578,11 @@ verdict, and DESIGN.md
         <button role="menuitem" id="view-pane-scope"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Scope</button>
         <button role="menuitem" id="view-pane-sens"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Sensitivity</button>
         <button role="menuitem" id="view-pane-smx"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>S-matrix</button>
+        <button role="menuitem" id="view-pane-hist"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>History</button>
         <button role="menuitem" id="view-pane-log"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Log</button>
+        <hr class="menu-sep">
+        <button role="menuitem" id="view-compare"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Compare with pinned run</button>
+        <button role="menuitem" id="view-dock-max"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Maximise results<span class="menu-key">ctrl+shift+M</span></button>
         <hr class="menu-sep">
         <button role="menuitem" id="view-notes"><svg class="menu-tick" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Lesson notes<span class="menu-key">L</span></button>
         <hr class="menu-sep">
@@ -1736,7 +1858,11 @@ verdict, and DESIGN.md
     </div>
 
     <!-- Results dock -->
-    <div class="dock">
+    <div class="dock" id="dock">
+      <!-- Drag to give the plots more room or the canvas more; the height is
+           kept for the tab's life, like the ground and the panels. -->
+      <div class="dock-grip" id="dock-grip" role="separator" aria-orientation="horizontal"
+           aria-label="Resize the results" tabindex="0"></div>
       <div class="dock-head" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-pane="con">Constellation</button>
         <button class="tab" role="tab" aria-selected="false" data-pane="eye">Eye (I)</button>
@@ -1744,6 +1870,7 @@ verdict, and DESIGN.md
         <button class="tab" role="tab" aria-selected="false" data-pane="scope">Scope</button>
         <button class="tab" role="tab" aria-selected="false" data-pane="sens">Sensitivity</button>
         <button class="tab" role="tab" aria-selected="false" data-pane="smx">S-matrix</button>
+        <button class="tab" role="tab" aria-selected="false" data-pane="hist">History</button>
         <button class="tab" role="tab" aria-selected="false" data-pane="log">Log</button>
         <div class="dock-metrics">
           <!-- Says whether the numbers to its right came from this session or
@@ -1754,7 +1881,11 @@ verdict, and DESIGN.md
                headed EVM that no block can fill is a control the engine cannot
                back. -->
           <span id="metric-strip"></span>
+          <button class="dock-icon" id="metric-copy" type="button"
+                  title="Copy metrics" aria-label="Copy metrics">&#10697;</button>
         </div>
+        <button class="dock-icon" id="dock-max" type="button" aria-pressed="false"
+                title="Maximise the results (ctrl+shift+M)" aria-label="Maximise the results">&#10530;</button>
       </div>
       <div class="dock-body">
         <div class="pane" data-pane="con" data-active="true">
@@ -1763,6 +1894,10 @@ verdict, and DESIGN.md
             <div class="plot-wrap"><canvas id="con-canvas"></canvas></div>
           </div>
           <div class="plot-side">
+            <div class="pane-tools">
+              <button class="export-btn" type="button" data-export="con"
+                      aria-haspopup="true" aria-expanded="false">Export &#9662;</button>
+            </div>
             <p class="side-title">Format</p>
             <dl style="margin:0">
               <div class="stat"><dt>Constellation</dt><dd id="c-fmt">—</dd></div>
@@ -1784,6 +1919,21 @@ verdict, and DESIGN.md
             <div class="plot-wrap"><canvas id="eye-canvas"></canvas></div>
           </div>
           <div class="plot-side">
+            <div class="pane-tools">
+              <button class="export-btn" type="button" data-export="eye"
+                      aria-haspopup="true" aria-expanded="false">Export &#9662;</button>
+            </div>
+            <p class="side-title">Cursors</p>
+            <dl style="margin:0" id="eye-cursors">
+              <div class="stat"><dt>&Delta;T</dt><dd id="e-dt">—</dd></div>
+              <div class="stat"><dt>&Delta;I</dt><dd id="e-di">—</dd></div>
+            </dl>
+            <p class="side-title">Eye, as the engine measured it</p>
+            <dl style="margin:0">
+              <div class="stat"><dt>Height</dt><dd id="e-height">—</dd></div>
+              <div class="stat"><dt>Width</dt><dd id="e-width">—</dd></div>
+              <div class="stat"><dt>Q</dt><dd id="e-q">—</dd></div>
+            </dl>
             <p class="side-title">Detected intensity</p>
             <dl style="margin:0">
               <div class="stat"><dt>Levels</dt><dd id="s-lvl">—</dd></div>
@@ -1807,6 +1957,11 @@ verdict, and DESIGN.md
             <div class="plot-wrap"><canvas id="osa-canvas"></canvas></div>
           </div>
           <div class="plot-side">
+            <div class="pane-tools">
+              <button class="export-btn" type="button" data-export="osa"
+                      aria-haspopup="true" aria-expanded="false">Export &#9662;</button>
+            </div>
+            <dl class="marker-box" id="markers-osa" hidden></dl>
             <p class="side-title" id="axis-title">Wavelength axis</p>
             <label class="axis-auto">
               <input type="checkbox" id="axis-auto" checked>
@@ -1854,6 +2009,11 @@ verdict, and DESIGN.md
             <div class="plot-wrap"><canvas id="scope-canvas"></canvas></div>
           </div>
           <div class="plot-side">
+            <div class="pane-tools">
+              <button class="export-btn" type="button" data-export="scope"
+                      aria-haspopup="true" aria-expanded="false">Export &#9662;</button>
+            </div>
+            <dl class="marker-box" id="markers-scope" hidden></dl>
             <p class="side-title">Display</p>
             <label class="axis-auto">
               <input type="checkbox" id="scope-norm">
@@ -1898,7 +2058,21 @@ verdict, and DESIGN.md
               <label><span>To</span><input id="sw-to" type="text" value="0"></label>
               <label><span>Steps</span><input id="sw-steps" type="text" value="13"></label>
               <label><span>Repeats</span><input id="sw-runs" type="text" value="1"></label>
+              <button class="sweep-add" id="sw-axis2-add" type="button"
+                      title="Sweep a second parameter against the first">+ axis</button>
               <button class="sweep-go" id="sw-run" type="button">Run sweep</button>
+            </div>
+            <!-- A second axis turns the curve into a surface: every pair of
+                 values, drawn as a heatmap. Hidden until asked for, because most
+                 sweeps are curves and five more boxes would push the plot down. -->
+            <div class="sweep-form sweep-bar" id="sw-axis2" hidden>
+              <label><span>Axis 2</span><select id="sw-node2"></select></label>
+              <label><span>Parameter</span><select id="sw-param2"></select></label>
+              <label><span>From</span><input id="sw-from2" type="text" value="0"></label>
+              <label><span>To</span><input id="sw-to2" type="text" value="1"></label>
+              <label><span>Steps</span><input id="sw-steps2" type="text" value="5"></label>
+              <button class="sweep-add" id="sw-axis2-remove" type="button"
+                      title="Back to a single axis" aria-label="Remove the second axis">&times;</button>
             </div>
             <div class="plot-wrap"><canvas id="sens-canvas"></canvas></div>
             <div class="sweep-table" id="sw-table-wrap" hidden>
@@ -1906,9 +2080,21 @@ verdict, and DESIGN.md
             </div>
           </div>
           <div class="plot-side">
+            <div class="pane-tools">
+              <button class="export-btn" type="button" data-export="sens"
+                      aria-haspopup="true" aria-expanded="false">Export &#9662;</button>
+            </div>
+            <dl class="marker-box" id="markers-sens" hidden></dl>
             <p class="side-title">Plot</p>
             <label class="sweep-row"><span>Y axis</span>
               <select id="sw-metric"></select></label>
+            <!-- Offered only when the curve is a BER and the same analyser
+                 reported the SNR or Q it was measured at: the closed form is
+                 then asked for at those operating points, by the engine. -->
+            <label class="axis-auto" id="sw-theory-row" hidden>
+              <input type="checkbox" id="sw-theory">
+              <span>Theory, from the engine</span>
+            </label>
             <dl style="margin:0" id="s-summary"></dl>
             <button class="sweep-go sweep-copy" id="sw-copy" type="button" hidden>Copy as CSV</button>
           </div>
@@ -1916,6 +2102,11 @@ verdict, and DESIGN.md
         <div class="pane" data-pane="smx">
           <div class="plot-wrap"><canvas id="smx-canvas"></canvas></div>
           <div class="plot-side">
+            <div class="pane-tools">
+              <button class="export-btn" type="button" data-export="smx"
+                      aria-haspopup="true" aria-expanded="false">Export &#9662;</button>
+            </div>
+            <dl class="marker-box" id="markers-smx" hidden></dl>
             <!-- A block's own scattering matrix, across a window, without a
                  link run through it: what a grating reflects, where a ring
                  resonates, how much a coupler loses. -->
@@ -1955,6 +2146,11 @@ verdict, and DESIGN.md
             </p>
           </div>
         </div>
+        <div class="pane" data-pane="hist">
+          <!-- Every run of this session, newest first. Kept in memory only: a
+               run is cheap to repeat and a project file is what is saved. -->
+          <div class="hist" id="hist-list"></div>
+        </div>
         <div class="pane" data-pane="log">
           <div class="log" id="log"></div>
         </div>
@@ -1967,6 +2163,19 @@ verdict, and DESIGN.md
        under the pointer decides which group shows. Every row is wired through
        onMenu() like the menubar's, so the same test holds it to running
        something. -->
+  <!-- ===== Export =====
+       One popup for every pane's Export button; the pane that opened it is the
+       one exported. Rows are wired through onMenu() like every other menu. -->
+  <div class="menu-pop ctx-menu export-menu" id="export-menu" role="menu" aria-label="Export" hidden>
+    <button role="menuitem" id="export-svg">SVG</button>
+    <button role="menuitem" id="export-png">PNG (2&times;)</button>
+    <button role="menuitem" id="export-copy-png">Copy PNG</button>
+    <hr class="menu-sep">
+    <button role="menuitem" id="export-csv">CSV</button>
+    <button role="menuitem" id="export-json">JSON</button>
+    <hr class="menu-sep">
+    <label class="export-ground"><input type="checkbox" id="export-ground"> Use current ground</label>
+  </div>
   <div class="menu-pop ctx-menu" id="ctx-menu" role="menu" aria-label="Canvas" hidden>
     <div class="ctx-group" data-ctx="node">
       <button role="menuitem" id="ctx-run">Run<span class="menu-key">ctrl+enter</span></button>
@@ -42193,12 +42402,47 @@ verdict, and DESIGN.md
     /* Which traces the user has unticked, by block label, per kind. Kept out of
        `plots` because it survives a run: hiding a noisy analyser and then
        re-running should not bring it back. */
-    hidden: { constellation: new Set(), eye: new Set(), spectrum: new Set(), scope: new Set() }
+    hidden: { constellation: new Set(), eye: new Set(), spectrum: new Set(), scope: new Set() },
+    /* Every run of this session, oldest first, at most HISTORY_RUNS of them.
+       Session-only: a run is cheap to repeat and the project file is what is
+       saved. `pinned` is the id of the one the live run is compared with,
+       `viewing` the id of a run put back on screen by Restore. */
+    history: [],
+    runCount: 0,
+    pinned: null,
+    compare: true,
+    viewing: null
   };
 
   /* Whether the scope's dB box was ticked by hand, which then outranks what a
      trace asks for. Declared up here for the same reason as SESSION. */
   const SCOPE_DB = { touched: false };
+
+  /* State the results dock keeps, declared up here with SESSION for the same
+     reason: the plots are drawn while the page is still loading.
+
+     LAST_STRIP  what the metric strip last showed, for Copy metrics.
+     TILE        which tile drawTiles is drawing, so a plot can record where its
+                 axes landed (the eye's cursors sit on the first tile's).
+     EXPORT_TARGET  set only while an export draws; sizeCanvas hands it out.
+     PLOT_MAP    per pane, where the axes are and the samples drawn on them, as
+                 the last draw left them: what a hover reads and a marker holds.
+     MARKERS     per pane, up to two markers, each a sample index on the first
+                 series (the eye's are its four cursors, in data units).
+     ZOOMX       per pane, the x window shift+wheel chose; null means fitted.
+     DOCK        the dock's maximised state. */
+  const LAST_STRIP = { cells: [] };
+  const TILE = { x: 0, y: 0, index: 0 };
+  const EXPORT_TARGET = { ctx: null, w: 0, h: 0 };
+  const PLOT_MAP = {};
+  const MARKERS = { osa: [], scope: [], sens: [], smx: [], active: {}, hover: {} };
+  const ZOOMX = { osa: null, scope: null, sens: null, smx: null };
+  const EYE_CURSORS = { t: null, a: null, drag: null };
+  const DOCK = { max: false };
+  //: Runs History keeps before dropping the oldest unpinned one, and the
+  //: characters of JSON they may hold between them (DESIGN.md §8k measures both).
+  const HISTORY_RUNS = 20;
+  const HISTORY_CHARS = 16e6;
 
   async function callApi(path, options) {
     const response = await fetch(path, options);
@@ -43594,6 +43838,9 @@ verdict, and DESIGN.md
 
   /* ---------- Eye diagram ------------------------------------------------ */
   function sizeCanvas(c) {
+    /* An export draws the same functions onto another surface: the SVG writer
+       or an offscreen canvas. Nothing else in a plot has to know. */
+    if (EXPORT_TARGET.ctx) return { ctx: EXPORT_TARGET.ctx, w: EXPORT_TARGET.w, h: EXPORT_TARGET.h };
     const r = c.parentElement.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = Math.max(1, Math.round(r.width - 24) * dpr);
@@ -43661,6 +43908,7 @@ verdict, and DESIGN.md
     const tiles = tilesFor(traces.length, w, h);
     traces.forEach((trace, i) => {
       const tile = tiles[i];
+      TILE.x = tile.x; TILE.y = tile.y; TILE.index = i;
       ctx.save();
       ctx.beginPath();
       ctx.rect(tile.x, tile.y, tile.w, tile.h);
@@ -43713,7 +43961,8 @@ verdict, and DESIGN.md
   function traceBar(pane, kind) {
     const bar = $(`#traces-${pane}`);
     const traces = SESSION.plots[kind];
-    if (!Array.isArray(traces) || traces.length < 2) {
+    const pinned = pinnedTiles(kind);
+    if (!Array.isArray(traces) || (traces.length < 2 && !pinned.length)) {
       bar.hidden = true;
       bar.replaceChildren();
       return;
@@ -43751,6 +44000,14 @@ verdict, and DESIGN.md
       }
       label.append(name);
       bar.append(label);
+    }
+    /* The pinned run's traces are named in the bar but have no box: they are
+       put away from History or View, not one at a time here. */
+    for (const trace of pinned) {
+      const item = document.createElement("span");
+      item.className = "trace-pinned";
+      item.textContent = trace.label;
+      bar.append(item);
     }
   }
 
@@ -43818,7 +44075,10 @@ verdict, and DESIGN.md
       drawTiles(ctx, w, h, [{ label: "reference", value: DATA.eye }], drawEyeInto);
       return;
     }
-    drawTiles(ctx, w, h, shown, drawEyeInto);
+    /* A pinned eye is a second tile beside the live one, never drawn into it:
+       two densities on one axis is mud, not a comparison (§8e). */
+    drawTiles(ctx, w, h, [...shown, ...pinnedTiles("eye")], drawEyeInto);
+    drawOverlay("eye");
   }
 
   function drawEyeInto(ctx, w, h, raw) {
@@ -43863,6 +44123,15 @@ verdict, and DESIGN.md
     const amp = source.amplitude_ua, time = source.time_ps;
     const a0 = amp[0], a1 = amp[amp.length - 1];
     const yFor = (uA) => padT + ph - ((uA - a0) / (a1 - a0)) * ph;
+    /* The first tile's axes, for the cursors drawn over it. */
+    if (TILE.index === 0) {
+      recordPlot("eye", {
+        left: TILE.x + padL, top: TILE.y + padT, width: pw, height: ph,
+        x0: time[0], x1: time[time.length - 1], y0: a0, y1: a1, xLog: false,
+        xUnit: "ps", yUnit: source.unit === "A" || !source.unit ? "\u00b5A" : "\u00b5" + source.unit,
+        series: []
+      });
+    }
 
     // The sampling instant. There is deliberately no threshold line: a 16-QAM
     // quadrature has three of them, and more to the point amplitude alone no
@@ -43928,7 +44197,7 @@ verdict, and DESIGN.md
              "Add one from the palette and wire it to a symbol port."]);
       return;
     }
-    drawTiles(ctx, w, h, shown, drawConstellationInto);
+    drawTiles(ctx, w, h, [...shown, ...pinnedTiles("constellation")], drawConstellationInto);
   }
 
   function drawConstellationInto(ctx, w, h, source) {
@@ -44118,7 +44387,8 @@ verdict, and DESIGN.md
     let floor = Infinity;
     if (db) top = -Infinity;
     const level = (p) => (db ? 10 * Math.log10(Math.max(p, 1e-30)) : p);
-    const series = shown.map((trace, i) => {
+    const pinnedScope = pinnedTiles("scope").map((t) => ({ ...t, pinned: true }));
+    const series = [...pinnedScope, ...shown].map((trace, i) => {
       const v = trace.value;
       const scale = norm && v.peak_power_mw > 0 ? 1 / Math.max(...v.power_mw.map((p) => p || 0)) : 1;
       for (let k = 0; k < v.time_ps.length; k++) {
@@ -44132,9 +44402,11 @@ verdict, and DESIGN.md
         const f = v.chirp_ghz[k];
         if (f !== null) { f0 = Math.min(f0, f); f1 = Math.max(f1, f); }
       }
-      return { v, scale, colour: seriesColour(i) };
+      return { v, scale, label: trace.label, pinned: Boolean(trace.pinned),
+               colour: trace.pinned ? tok("--ink-4") : seriesColour(i - pinnedScope.length) };
     });
     if (!(t1 > t0)) { t0 -= 1; t1 += 1; }
+    [t0, t1] = xWindow("scope", t0, t1);
     let bottom = 0;
     if (db) {
       /* Sixty decibels under the brightest point is as deep as the eye reads a
@@ -44166,13 +44438,16 @@ verdict, and DESIGN.md
     ctx.save();
     ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
     for (const s_ of series) {
-      ctx.strokeStyle = s_.colour; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.strokeStyle = s_.colour; ctx.lineWidth = s_.pinned ? 1 : 1.5;
+      ctx.setLineDash(s_.pinned ? [4, 3] : []);
+      ctx.beginPath();
       s_.v.time_ps.forEach((t, k) => {
         const x = X(t), y = Y((s_.v.power_mw[k] || 0) * s_.scale);
         k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       });
       ctx.stroke();
-      if (showChirp) {
+      ctx.setLineDash([]);
+      if (showChirp && !s_.pinned) {
         ctx.setLineDash([4, 3]); ctx.lineWidth = 1; ctx.strokeStyle = alpha(s_.colour, 0.8);
         ctx.beginPath();
         let pen = false;
@@ -44195,6 +44470,15 @@ verdict, and DESIGN.md
       ctx.fillText(fmt(v), X(v * tDiv), padT + ph + 6);
     }
     ctx.fillText(`time (${tUnit})`, padL + pw / 2, padT + ph + 18);
+    recordPlot("scope", {
+      left: padL, top: padT, width: pw, height: ph, x0: t0, x1: t1, y0: bottom,
+      y1: top, xLog: false, xUnit: tUnit, yUnit: norm ? "" : db ? "dBm" : "mW",
+      series: series.filter((s_) => !s_.pinned).map((s_) => ({
+        label: s_.label, colour: s_.colour,
+        xs: s_.v.time_ps.map((t) => t / tDiv),
+        ys: s_.v.power_mw.map((p) => level((p || 0) * s_.scale)) }))
+    });
+    drawOverlay("scope");
     ctx.save(); ctx.translate(11, padT + ph / 2); ctx.rotate(-Math.PI / 2);
     ctx.fillText(norm ? (db ? "power / peak (dB)" : "power / peak")
                       : (db ? "power (dBm)" : "power (mW)"), 0, 0);
@@ -44277,7 +44561,14 @@ verdict, and DESIGN.md
       .map((t, i) => ({ label: t.label, source: spectrumSource(t.value), colour: seriesColour(i) }));
     const traces = all.filter((t) => !!t.source.rf === !!all[0].source.rf);
     fillSpectrumPanel(traces[0].source);
-    drawSpectrumOverlay(ctx, w, h, traces);
+    /* The pinned run's spectra go under the live ones, dashed in the quietest
+       ink: lines can share an axis where densities cannot. */
+    const pinned = pinnedTiles("spectrum")
+      .map((t) => ({ label: t.label, source: spectrumSource(t.value), colour: tok("--ink-4"),
+                     pinned: true }))
+      .filter((t) => !!t.source.rf === !!traces[0].source.rf);
+    drawSpectrumOverlay(ctx, w, h, [...pinned, ...traces]);
+    drawOverlay("osa");
   }
 
   /* Several spectra share one pair of axes, the way they would on an optical
@@ -44348,7 +44639,8 @@ verdict, and DESIGN.md
     ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
     for (const trace of traces) {
       const nm = trace.source.wavelengths_nm, dbm = trace.source.dbm;
-      ctx.strokeStyle = trace.colour; ctx.lineWidth = 1.4;
+      ctx.strokeStyle = trace.colour; ctx.lineWidth = trace.pinned ? 1 : 1.4;
+      ctx.setLineDash(trace.pinned ? [4, 3] : []);
       ctx.beginPath();
       for (let i = 0; i < nm.length; i++) {
         const x = X(nm[i]), y = Y(dbm[i]);
@@ -44356,13 +44648,21 @@ verdict, and DESIGN.md
       }
       ctx.stroke();
     }
+    ctx.setLineDash([]);
     ctx.restore();
+    recordPlot("osa", {
+      left: padL, top: padT, width: pw, height: ph, x0: nm0, x1: nm1, y0: lo, y1: hi,
+      xLog: false, xUnit: unit, yUnit: "dBm",
+      series: traces.filter((t) => !t.pinned).map((t) => ({
+        label: t.label, colour: t.colour, xs: t.source.wavelengths_nm, ys: t.source.dbm }))
+    });
 
     /* The peak of each trace, marked where it is rather than only named in the
        panel: an OSA is used to find a wavelength as often as to read a level.
        Only for peaks inside the window -- a marker pinned to the edge for a
        peak that is off-screen claims a reading that is not there. */
     for (const trace of traces) {
+      if (trace.pinned) continue;
       const { peak_nm: pn, peak_dbm: pd } = trace.source;
       if (!(pn >= nm0 && pn <= nm1)) continue;
       const px = X(pn), py = Y(pd);
@@ -44522,7 +44822,8 @@ verdict, and DESIGN.md
   /* Every number in the dock back to a dash: before a run writes its own, and
      when a project is opened or started, whose numbers do not exist yet. */
   function clearReadouts() {
-    for (const id of ["c-fmt", "c-rate", "c-rx", "c-mer", "c-sym", "c-bit", "c-off", "s-lvl"]) {
+    for (const id of ["c-fmt", "c-rate", "c-rx", "c-mer", "c-sym", "c-bit", "c-off", "s-lvl",
+                      "e-height", "e-width", "e-q"]) {
       const cell = $("#" + id);
       if (cell) cell.textContent = "—";
     }
@@ -44547,8 +44848,10 @@ verdict, and DESIGN.md
      an OOK link shows Q, Q dB, BER and BIT ERR waiting to be measured. */
   function metricStrip(measured) {
     const cells = [];
-    const add = (label, value, pass = false) => {
-      if (cells.length < 4) cells.push({ label, value, pass });
+    /* `num` is the figure behind the text, so a pinned run's strip can be
+       subtracted from this one without parsing what was printed. */
+    const add = (label, value, pass = false, num = null) => {
+      if (cells.length < 4) cells.push({ label, value, pass, num });
     };
     const has = (type) => PROJECT.nodes.some((n) => n.type === type);
     const dash = "\u2014";
@@ -44556,35 +44859,75 @@ verdict, and DESIGN.md
     const hard = measured ? measured.hard : null;
     if (measured ? soft : has("ConstellationAnalyzer")) {
       const ber = soft ? soft.ber_estimated : undefined;
-      add("EVM", soft ? (soft.evm * 100).toFixed(2) + " %" : dash);
-      add("SNR", !soft ? dash : soft.snr_db === null ? "\u221e" : soft.snr_db.toFixed(1) + " dB");
+      add("EVM", soft ? (soft.evm * 100).toFixed(2) + " %" : dash, false,
+          soft ? soft.evm * 100 : null);
+      add("SNR", !soft ? dash : soft.snr_db === null ? "\u221e" : soft.snr_db.toFixed(1) + " dB",
+          false, soft ? soft.snr_db : null);
       add("BER", !soft ? dash : ber === null ? "0" : ber.toExponential(2),
-          Boolean(soft) && (ber === null || ber <= 1e-3));
-      add("SYM ERR", soft ? `${soft.symbol_errors} / ${soft.symbols_evaluated}` : dash);
+          Boolean(soft) && (ber === null || ber <= 1e-3), soft ? (ber === null ? 0 : ber) : null);
+      add("SYM ERR", soft ? `${soft.symbol_errors} / ${soft.symbols_evaluated}` : dash, false,
+          soft ? soft.symbol_errors : null);
     } else if (measured ? hard : has("BERAnalyzer")) {
       /* An on-off-keyed link is judged by a Q factor and a bit error rate.
          Putting a Q under a heading that says SNR would be a different claim,
          so the headings are the measurement's own. */
       const ber = hard ? hard.ber_gaussian : undefined;
-      add("Q", hard ? hard.q_factor.toFixed(2) : dash);
-      add("Q dB", !hard ? dash : hard.q_db === null ? "\u2212\u221e" : hard.q_db.toFixed(1) + " dB");
+      add("Q", hard ? hard.q_factor.toFixed(2) : dash, false, hard ? hard.q_factor : null);
+      add("Q dB", !hard ? dash : hard.q_db === null ? "\u2212\u221e" : hard.q_db.toFixed(1) + " dB",
+          false, hard ? hard.q_db : null);
       add("BER", !hard ? dash : ber === null ? "0" : ber.toExponential(2),
-          Boolean(hard) && (ber === null || ber <= 1e-3));
-      add("BIT ERR", hard ? `${hard.errors} / ${hard.bits_evaluated.toLocaleString("en-US")}` : dash);
+          Boolean(hard) && (ber === null || ber <= 1e-3), hard ? (ber === null ? 0 : ber) : null);
+      add("BIT ERR", hard ? `${hard.errors} / ${hard.bits_evaluated.toLocaleString("en-US")}` : dash,
+          false, hard ? hard.errors : null);
     }
     if (measured ? measured.osnr !== null && measured.osnr !== undefined : has("OSNRMeter")) {
-      add("OSNR", measured ? measured.osnr.toFixed(2) + " dB" : dash);
+      add("OSNR", measured ? measured.osnr.toFixed(2) + " dB" : dash, false,
+          measured ? measured.osnr : null);
     }
     if (measured ? Boolean(measured.power) : has("PowerMeter")) {
-      add("POWER", measured ? measured.power.power_dbm.toFixed(1) + " dBm" : dash);
+      add("POWER", measured ? measured.power.power_dbm.toFixed(1) + " dBm" : dash, false,
+          measured ? measured.power.power_dbm : null);
     }
     return cells;
   }
 
-  function renderMetricStrip(cells) {
-    $("#metric-strip").innerHTML = cells.map((cell) =>
-      `<div class="metric"><span class="k">${escapeHtml(cell.label)}</span>` +
-      `<span class="v${cell.pass ? " pass" : ""}">${escapeHtml(cell.value)}</span></div>`).join("");
+  /* `against` is the pinned run's strip, when there is one to compare with:
+     each figure gets its change beneath it, in small type, coloured by
+     whether it moved the right way for that figure. */
+  function renderMetricStrip(cells, against = null) {
+    LAST_STRIP.cells = cells;
+    $("#metric-strip").innerHTML = cells.map((cell) => {
+      const delta = against ? metricDelta(cell, against.find((c) => c.label === cell.label))
+                            : null;
+      return `<div class="metric"><span class="k">${escapeHtml(cell.label)}</span>` +
+        `<span class="v${cell.pass ? " pass" : ""}">${escapeHtml(cell.value)}</span>` +
+        (delta ? `<span class="d ${delta.verdict}" title="against the pinned run">` +
+                 `(${escapeHtml(delta.text)})</span>` : "") + `</div>`;
+    }).join("");
+  }
+
+
+  /* Figures for which less is better. Everything else the strip shows -- Q,
+     SNR, MER, OSNR, received power -- is better higher. */
+  const LOWER_IS_BETTER = new Set(["EVM", "BER", "SYM ERR", "BIT ERR"]);
+
+  /* One cell's change against the same cell of the pinned run: signed, in the
+     cell's own unit, and null when either side has no number to subtract. */
+  function metricDelta(cell, pinned) {
+    if (!cell || !pinned || typeof cell.num !== "number" || typeof pinned.num !== "number") {
+      return null;
+    }
+    let d = cell.num - pinned.num;
+    const ratio = cell.label === "BER";
+    /* A change finer than the figure is printed to is rounding, not a change:
+       29.99 dB against 29.99 dB is ±0 even when the doubles differ. */
+    const shown = String(cell.value).match(/\.(\d+)/);
+    if (!ratio && Math.abs(d) < 0.5 * 10 ** -(shown ? shown[1].length : 0)) d = 0;
+    const text = ratio
+      ? (d === 0 ? "\u00b10" : (d > 0 ? "+" : "\u2212") + Math.abs(d).toExponential(1))
+      : (d === 0 ? "\u00b10" : (d > 0 ? "+" : "\u2212") + fmt(Number(Math.abs(d).toPrecision(3))));
+    const better = LOWER_IS_BETTER.has(cell.label) ? d < 0 : d > 0;
+    return { text, verdict: d === 0 ? "same" : better ? "better" : "worse" };
   }
 
   /* The bundled reference run, which is the flagship's: one constellation
@@ -44856,9 +45199,14 @@ verdict, and DESIGN.md
   function markProvenance() {
     const badge = $("#provenance");
     if (!badge) return;
-    badge.classList.toggle("live", SESSION.live);
+    const viewing = SESSION.live && SESSION.viewing !== null;
+    badge.classList.toggle("live", SESSION.live && !viewing);
+    badge.classList.toggle("history", viewing);
     badge.classList.toggle("stale", !SESSION.live && SESSION.hasRun);
-    if (SESSION.live) {
+    if (viewing) {
+      badge.textContent = `history — run ${SESSION.viewing}`;
+      badge.title = "A run from earlier in this session, put back by Restore in History";
+    } else if (SESSION.live) {
       badge.textContent = "live";
       badge.title = "Every number below came from the last run on this session";
     } else if (SESSION.hasRun) {
@@ -44890,6 +45238,7 @@ verdict, and DESIGN.md
     if (active.dataset.pane === "scope") drawScope();
     if (active.dataset.pane === "sens") { SWEEP.points ? drawSweep() : drawSens(); }
     if (active.dataset.pane === "smx") { fillSmatrixForm(); drawSmatrix(); }
+    if (active.dataset.pane === "hist") renderHistory();
   }
 
   document.querySelectorAll(".tab").forEach((tab) => {
@@ -45589,6 +45938,11 @@ verdict, and DESIGN.md
     ["E", "Ellipse tool", { key: "e", run: () => setTool("ellipse") }],
     ["A", "Arrow tool", { key: "a", run: () => setTool("arrow") }],
     ["L", "Show or hide the lesson notes", { key: "l", run: () => setLessonOpen(!lesson.open) }],
+    [`${MOD}+shift+M`, "Maximise the results, or put them back",
+      { mod: true, shift: true, key: "m", run: () => setDockMax(!DOCK.max) }],
+    ["← / →", "Move the active plot marker one sample (plot focused)",
+      { keys: ["arrowleft", "arrowright"], when: () => plotFocused() !== null,
+        run: (event) => moveMarker(event) }],
     ["?", "Keyboard shortcuts", { key: "?", run: () => showShortcuts() }],
     ["esc", "Close a menu, cancel a wire, or stop a run", { key: "escape", run: onEscape }],
   ];
@@ -45609,6 +45963,8 @@ verdict, and DESIGN.md
     if (helpDialog.open) { helpDialog.close(); return; }
     if (!ctxMenu.hidden) { closeContextMenu({ focus: true }); return; }
     if (openMenu) { closeMenus({ focus: true }); return; }
+    if (!exportMenu.hidden) { closeExportMenu({ focus: true }); return; }
+    if (DOCK.max) { setDockMax(false); return; }
     if (SESSION.running) { stopBtn.click(); return; }
     if (wiring) { wiring = null; drawPendingWire(); }
     if (tool !== "select" && tool !== "pan") setTool("select");
@@ -46800,6 +47156,12 @@ verdict, and DESIGN.md
      confirmation would protect. */
   function newProject() {
     if (!confirmDiscard()) return;
+    /* The runs in History belong to the link being thrown away. Asked
+       separately from unsaved changes: a saved project still has runs. */
+    if (SESSION.history.length && !window.confirm(
+      `Clear the ${SESSION.history.length} run${SESSION.history.length === 1 ? "" : "s"} ` +
+      "in History as well?")) return;
+    clearHistory();
     snapshot();
     PROJECT.nodes = [];
     PROJECT.edges = [];
@@ -47723,6 +48085,12 @@ verdict, and DESIGN.md
   function refreshMenuState(menu) {
     if (menu.name === "file") {
       setRow("file-recover", { enabled: Boolean(readAutosave()) });
+      setRow("file-export-results", { enabled: Boolean(SESSION.results) });
+      /* The script is written by the engine, so off disk there is nothing to
+         ask; the row says why rather than failing when clicked. */
+      setRow("file-export-python", { enabled: Boolean(SESSION.api) });
+      $("#file-export-python").title = SESSION.api ? ""
+        : "Needs the session server: python -m maiman serve";
     } else if (menu.name === "edit") {
       const picked = selection.size > 0 || pickedAnns.size > 0 || Boolean(selectedAnn);
       setRow("edit-undo", { enabled: HISTORY.length > 0 });
@@ -47745,6 +48113,7 @@ verdict, and DESIGN.md
       setRow("sim-stop", { enabled: SESSION.running });
       /* Off disk there is no engine to run, so the switch would do nothing. */
       setRow("sim-autorun", { enabled: Boolean(SESSION.api), ticked: AUTORUN.on });
+      setRow("sim-goal-seek", { enabled: Boolean(SESSION.api) && !SESSION.running });
     } else if (menu.name === "view") {
       setRow("view-zoom-in", { enabled: zoom < ZOOM_MAX });
       setRow("view-zoom-out", { enabled: zoom > ZOOM_MIN });
@@ -47754,9 +48123,11 @@ verdict, and DESIGN.md
       setRow("view-legend", { ticked: PANELS.legend });
       const pane = $(".tab[aria-selected='true']");
       const current = pane ? pane.dataset.pane : "con";
-      for (const key of ["con", "eye", "osa", "scope", "sens", "smx", "log"]) {
+      for (const key of ["con", "eye", "osa", "scope", "sens", "smx", "hist", "log"]) {
         setRow(`view-pane-${key}`, { ticked: key === current });
       }
+      setRow("view-compare", { enabled: pinnedEntry() !== null, ticked: SESSION.compare });
+      setRow("view-dock-max", { ticked: DOCK.max });
       const ground = document.documentElement.getAttribute("data-theme") === "dark"
         ? "dark" : "light";
       setRow("view-notes", { ticked: lesson.open });
@@ -47771,6 +48142,8 @@ verdict, and DESIGN.md
   onMenu("file-save", saveProject);
   onMenu("file-save-as", saveProjectAs);
   onMenu("file-recover", recoverAutosave);
+  onMenu("file-export-results", exportRunResults);
+  onMenu("file-export-python", exportPython);
 
   /* Templates open like a file does, from a copy: editing the canvas must not
      edit the template, or the second time it is opened it is someone's
@@ -47833,6 +48206,7 @@ verdict, and DESIGN.md
   onMenu("sim-stop", () => { if (SESSION.running) stopBtn.click(); });
   onMenu("sim-autorun", toggleAutorun);
   onMenu("sim-sweep", () => $("#sweep-btn").click());
+  onMenu("sim-goal-seek", openGoalSeek);
 
   /* ---- View ---- */
   onMenu("view-zoom-in", () => setZoom(zoom + 20));
@@ -47870,9 +48244,11 @@ verdict, and DESIGN.md
   onMenu("ctx-fit", () => fitContent());
   onMenu("ctx-reset-view", resetView);
   onMenu("ctx-add", () => addFromMenu(CTX.point));
-  for (const key of ["con", "eye", "osa", "scope", "sens", "smx", "log"]) {
+  for (const key of ["con", "eye", "osa", "scope", "sens", "smx", "hist", "log"]) {
     onMenu(`view-pane-${key}`, () => showTab(key));
   }
+  onMenu("view-compare", () => setCompare(!SESSION.compare));
+  onMenu("view-dock-max", () => setDockMax(!DOCK.max));
   onMenu("view-notes", () => setLessonOpen(!lesson.open));
   onMenu("view-ground-light", () => applyTheme("light"));
   onMenu("view-ground-dark", () => applyTheme("dark"));
@@ -47891,7 +48267,11 @@ verdict, and DESIGN.md
      The form sits beside the plot rather than in a dialog, because setting up
      the next sweep while looking at the last one is the whole activity. */
 
-  const SWEEP = { axis: null, points: null, runs: 1, metric: null, metrics: [] };
+  /* `axes` is every swept axis (one for a curve, two for a surface), `theory`
+     the engine's closed form for the curve on screen when asked for, and
+     `goal` the last goal seek's answer and path. */
+  const SWEEP = { axis: null, axes: null, points: null, runs: 1, metric: null, metrics: [],
+                  theory: null, goal: null };
 
   /* Only numeric parameters can be swept. A flag has two values and a sweep of
      it is two runs, which is quicker to do by hand than to describe. */
@@ -47934,6 +48314,7 @@ verdict, and DESIGN.md
     }
     nodeSelect.onchange = fillSweepParams;
     paramSelect.onchange = seedSweepRange;
+    fillAxis2();
   }
 
   /* ---------- S-matrix spectrum -------------------------------------------
@@ -48097,7 +48478,7 @@ verdict, and DESIGN.md
     if (y1 - y0 < 1e-9) { y0 -= 1; y1 += 1; }
     const pad = (y1 - y0) * 0.06;
     y0 -= pad; y1 += pad;
-    const x0 = wl[0], x1 = wl[wl.length - 1];
+    const [x0, x1] = xWindow("smx", wl[0], wl[wl.length - 1]);
     const X = (v) => padL + ((v - x0) / (x1 - x0)) * pw;
     const Y = (v) => padT + ph - ((Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0)) * ph;
 
@@ -48125,6 +48506,8 @@ verdict, and DESIGN.md
                    group_delay_ps: "group delay (ps)" }[quantity];
     ctx.fillText(`${SMX.node} · ${unit}`, w - padR, padT + ph + 19);
 
+    ctx.save();
+    ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
     for (const { trace, colour } of shown) {
       const ys = trace[quantity];
       ctx.strokeStyle = colour; ctx.lineWidth = 1.5; ctx.beginPath();
@@ -48138,6 +48521,14 @@ verdict, and DESIGN.md
       });
       ctx.stroke();
     }
+    ctx.restore();
+    recordPlot("smx", {
+      left: padL, top: padT, width: pw, height: ph, x0, x1, y0, y1, xLog: false,
+      xUnit: "nm", yUnit: { power_db: "dB", phase_rad: "rad", group_delay_ps: "ps" }[quantity],
+      series: shown.map(({ trace, colour }) => ({
+        label: smxLabel(trace), colour, xs: wl, ys: trace[quantity] }))
+    });
+    drawOverlay("smx");
 
     /* The readings follow the first ticked entry, the way the OSA's do: its
        extremes and where they sit, which for a transmission is the notch. */
@@ -48163,20 +48554,10 @@ verdict, and DESIGN.md
      halve. A range that starts outside the allowed one is a refusal waiting to
      happen, so the bounds win. */
   function seedSweepRange({ steps = false } = {}) {
-    const node = nodeById($("#sw-node").value);
-    const name = $("#sw-param").value;
-    if (!node || !name) return;
-    const spec = DATA.manifests[node.type].parameters[name];
-    const v = Number(param(node.id, name));
-    let from = 0, to = 10 * stepFor(0);
-    if (Number.isFinite(v) && v !== 0) {
-      from = Math.min(v / 2, 2 * v);
-      to = Math.max(v / 2, 2 * v);
-    }
-    if (spec.min !== undefined) { from = Math.max(from, spec.min); to = Math.max(to, spec.min); }
-    if (spec.max !== undefined) { from = Math.min(from, spec.max); to = Math.min(to, spec.max); }
-    $("#sw-from").value = fmt(tidy(from));
-    $("#sw-to").value = fmt(tidy(to));
+    const range = rangeFor($("#sw-node").value, $("#sw-param").value);
+    if (!range) return;
+    $("#sw-from").value = fmt(range[0]);
+    $("#sw-to").value = fmt(range[1]);
     if (steps) $("#sw-steps").value = "9";
   }
 
@@ -48215,6 +48596,14 @@ verdict, and DESIGN.md
     const { values, error } = sweepValues();
     if (error) { flashHint(error); return; }
     const runs = Math.max(1, Math.round(Number($("#sw-runs").value) || 1));
+    /* A second axis, when one is open and filled in, makes it a surface. */
+    const second = axis2Request();
+    if (second && second.error) { flashHint(second.error); return; }
+    const axes = second ? [{ node, parameter, values }, second] : null;
+    if (axes && values.length * second.values.length > 256) {
+      flashHint(`${values.length} × ${second.values.length} points is over 256`);
+      return;
+    }
 
     const button = $("#sw-run");
     button.disabled = true;
@@ -48225,7 +48614,8 @@ verdict, and DESIGN.md
       const payload = await callApi("/api/sweep", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ project: PROJECT, axis: { node, parameter, values }, runs })
+        body: JSON.stringify(axes ? { project: PROJECT, axes, runs }
+                                  : { project: PROJECT, axis: { node, parameter, values }, runs })
       });
       const seconds = (performance.now() - started) / 1000;
       applySweep(payload, seconds);
@@ -48249,8 +48639,13 @@ verdict, and DESIGN.md
 
   function applySweep(payload, seconds) {
     SWEEP.axis = payload.axis;
+    /* An older server answers with `axis` alone; that is a one-axis sweep. */
+    SWEEP.axes = payload.axes || [payload.axis];
     SWEEP.points = payload.points;
     SWEEP.runs = payload.runs;
+    SWEEP.theory = null;
+    MARKERS.sens = [];
+    ZOOMX.sens = null;
 
     /* Which metrics this sweep can plot: every scalar that came back at every
        point, listed as "block.port.field". Built from the response rather than
@@ -48273,7 +48668,14 @@ verdict, and DESIGN.md
     select.innerHTML = SWEEP.metrics
       .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
     select.value = SWEEP.metric;
-    select.onchange = () => { SWEEP.metric = select.value; drawSweep(); fillSweepSummary(); };
+    select.onchange = () => {
+      SWEEP.metric = select.value;
+      SWEEP.theory = null;
+      fillTheoryRow();
+      drawSweep();
+      fillSweepSummary();
+    };
+    fillTheoryRow();
 
     fillSweepSummary();
     logSweep(payload, seconds);
@@ -48339,6 +48741,7 @@ verdict, and DESIGN.md
      across repeats when there were any. Copy puts the same rows on the
      clipboard as CSV, for a spreadsheet or a report. */
   function sweepRows() {
+    if (SWEEP.axes && SWEEP.axes.length === 2) return gridRows();
     const series = sweepSeries(SWEEP.metric);
     if (!SWEEP.axis || !series.length) return null;
     const axis = `${SWEEP.axis.node}.${SWEEP.axis.parameter}`;
@@ -48385,6 +48788,7 @@ verdict, and DESIGN.md
     const box = $("#s-summary");
     if (!box) return;
     if (!series.length) { box.innerHTML = ""; return; }
+    if (SWEEP.axes && SWEEP.axes.length === 2) { box.innerHTML = gridSummary(); return; }
     const ys = series.map((p) => p.y);
     const best = series[ys.indexOf(Math.min(...ys))];
     const worst = series[ys.indexOf(Math.max(...ys))];
@@ -48401,12 +48805,17 @@ verdict, and DESIGN.md
 
   function logSweep(payload, seconds) {
     $("#log").innerHTML = "";
-    const axis = `${payload.axis.node}.${payload.axis.parameter}`;
+    const axes = payload.axes || [payload.axis];
+    const axis = axes.map((a) => `${a.node}.${a.parameter}`).join(" × ");
     logLine("0.000", `sweep ${axis} over ${payload.points.length} points` +
                      `${payload.runs > 1 ? `, ${payload.runs} runs each` : ""}`, "ok");
     for (const point of payload.points) {
       const shown = SWEEP.metric ? sweepSeries(SWEEP.metric)[point.index] : null;
-      logLine("", `${axis} = ${fmt(Number(point.value.toPrecision(6)))}` +
+      const at = point.values
+        ? Object.entries(point.values)
+            .map(([key, v]) => `${key} = ${fmt(Number(v.toPrecision(6)))}`).join(", ")
+        : `${axis} = ${fmt(Number(point.value.toPrecision(6)))}`;
+      logLine("", at +
                   (shown && shown.y !== null
                     ? ` → ${SWEEP.metric} = ${fmt(Number(shown.y.toPrecision(6)))}` : ""));
     }
@@ -48423,13 +48832,20 @@ verdict, and DESIGN.md
     const { ctx, w, h } = sizeCanvas(c);
     ctx.fillStyle = tok("--plot-bg"); ctx.fillRect(0, 0, w, h);
 
+    if (SWEEP.axes && SWEEP.axes.length === 2) { drawHeatmap(ctx, w, h); return; }
     const series = sweepSeries(SWEEP.metric).filter((p) => p.y !== null);
     if (series.length < 2) { drawSens(); return; }
 
     const padL = 58, padB = 30, padT = 12, padR = 14;
     const pw = w - padL - padR, ph = h - padT - padB;
     const xs = series.map((p) => p.x), ys = series.map((p) => p.y);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const [x0, x1] = xWindow("sens", Math.min(...xs), Math.max(...xs));
+    /* The engine's closed form at the same operating points, when asked for.
+       It shares the y axis, so it is in the range the axis is fitted to. */
+    const theory = sweepTheory();
+    const goal = goalPathFor(SWEEP.axis, SWEEP.metric);
+    for (const p of theory) if (typeof p.y === "number" && p.y > 0) ys.push(p.y);
+    for (const p of goal) if (typeof p.metric === "number") ys.push(p.metric);
     /* Log when the values span decades, which is what a BER does and what an
        EVM does not. Deciding from the numbers rather than from the metric's
        name means a metric nobody anticipated still gets a readable axis. */
@@ -48469,6 +48885,21 @@ verdict, and DESIGN.md
     ctx.fillText(SWEEP.metric, w - padR, padT + ph + 19);
 
     const colour = tok("--accent");
+    ctx.save();
+    ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
+    if (theory.length > 1) {
+      ctx.strokeStyle = tok("--ink-3"); ctx.lineWidth = 1.25; ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      let pen = false;
+      for (const p of theory) {
+        if (!(typeof p.y === "number" && (!log || p.y > 0))) { pen = false; continue; }
+        if (pen) ctx.lineTo(X(p.x), Y(p.y)); else ctx.moveTo(X(p.x), Y(p.y));
+        pen = true;
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tok("--ink-3"); ctx.textAlign = "right"; ctx.textBaseline = "top";
+      ctx.fillText(`theory · ${SWEEP.theory.format}`, w - padR - 4, padT + 4);
+    }
     /* With repeats, the spread at each point is the measurement. Drawing only
        the mean would hide exactly what repeating was for. */
     if (SWEEP.runs > 1) {
@@ -48485,6 +48916,1757 @@ verdict, and DESIGN.md
     for (const p of series) {
       ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 2.2, 0, Math.PI * 2); ctx.fill();
     }
+    drawGoalPath(ctx, goal, X, Y, log);
+    ctx.restore();
+    recordPlot("sens", {
+      left: padL, top: padT, width: pw, height: ph, x0, x1, y0, y1, xLog: false, yLog: log,
+      xUnit: "", yUnit: "",
+      series: [{ label: SWEEP.metric, colour, xs: series.map((p) => p.x),
+                 ys: series.map((p) => p.y) }]
+    });
+    drawOverlay("sens");
+  }
+
+  /* ---------- Results you can keep ------------------------------------------
+     Phase 3 (DESIGN.md §8k). The dock used to be a viewer: one run on screen,
+     gone at the next. Now every run is kept, one can be pinned and compared,
+     each plot has a readout and markers, and everything can leave as a file
+     or as code. Every number here is still the engine's: the theory curve, the
+     eye's opening and the goal seek are answered by the server, and a readout
+     is the sample the engine sent, never an interpolation between two. */
+
+  /* What a run measured, by kind rather than by block label: which analyser a
+     link happens to contain is the link's business, and a graph someone built
+     themselves will not have blocks called "vsa" and "ber". `nodes` is the
+     document the run was made from, which for a run in History is not the one
+     on the canvas. */
+  function measuredOf(payload, nodes) {
+    const results = (payload && payload.results) || {};
+    const allOfKind = (kind) => {
+      const found = [];
+      for (const ports of Object.values(results)) {
+        for (const value of Object.values(ports)) if (value.kind === kind) found.push(value);
+      }
+      return found;
+    };
+    /* A link may carry more than one constellation analyser, and they are not
+       interchangeable. One on the recovered symbols measures modulation
+       quality; one after a decision device sees points sitting exactly on the
+       constellation and reports an EVM of zero however bad the link is. The
+       largest EVM is the one actually looking at the signal. */
+    const soft = allOfKind("constellation_measurement")
+      .reduce((best, m) => (best === null || m.evm > best.evm ? m : best), null);
+    const hard = allOfKind("eye_measurement")[0] || null;
+    const power = allOfKind("power")[0] || null;
+    /* The power the strip reports is the *last* meter in graph order -- the one
+       nearest the receiver, which is the reading a link is judged by. */
+    const lastPower = nodes
+      .filter((n) => n.type === "PowerMeter")
+      .map((n) => Object.values(results[n.id] || {}).find((v) => v.kind === "power"))
+      .filter((v) => v && v.power_dbm !== null)
+      .pop() || null;
+    /* From an OSNR meter if the graph has one, never read off a displayed
+       curve: that would move with the analyser's resolution setting. */
+    const osnrBlock = nodes.find((n) => n.type === "OSNRMeter");
+    const osnrPorts = osnrBlock && results[osnrBlock.id];
+    const osnrValue = osnrPorts && Object.values(osnrPorts).find((v) => v.kind === "scalar");
+    return { soft, hard, power, lastPower, osnr: osnrValue ? osnrValue.value : null };
+  }
+
+  /* ---- Run history (3.1) ---- */
+
+  function recordRun(payload, seconds) {
+    SESSION.runCount += 1;
+    const id = SESSION.runCount;
+    const entry = {
+      id,
+      at: Date.now(),
+      seconds,
+      document: currentDocument(),
+      /* Reduced data only, as it arrived: histograms at their bin count and
+         spectra at their point count, never a waveform. */
+      payload: { results: payload.results, context: payload.context },
+      plots: {
+        constellation: SESSION.plots.constellation.slice(),
+        eye: SESSION.plots.eye.slice(),
+        spectrum: SESSION.plots.spectrum.slice(),
+        scope: SESSION.plots.scope.slice()
+      },
+      captions: { ...SESSION.captions },
+      label: `run ${id} · ${seconds.toFixed(2)} s`
+    };
+    /* What it costs to keep, as JSON: a coherent link's run is tens of
+       kilobytes, a grating's swept spectra a megabyte and more. */
+    entry.chars = JSON.stringify(entry.payload).length + JSON.stringify(entry.document).length;
+    SESSION.history.push(entry);
+    SESSION.shownRun = id;
+    /* The oldest goes first, unless it is the one pinned -- dropping the run you
+       are comparing against would change the comparison under you -- or the
+       one just made. Twenty runs, or as many as fit the budget. */
+    const total = () => SESSION.history.reduce((sum, e) => sum + e.chars, 0);
+    while (SESSION.history.length > HISTORY_RUNS || total() > HISTORY_CHARS) {
+      const drop = SESSION.history.findIndex((e) => e.id !== SESSION.pinned && e.id !== id);
+      if (drop < 0) break;
+      SESSION.history.splice(drop, 1);
+    }
+    if (paneOpen("hist")) renderHistory();
+  }
+
+  function paneOpen(pane) {
+    const open = document.querySelector('.pane[data-active="true"]');
+    return Boolean(open) && open.dataset.pane === pane;
+  }
+
+  function historyEntry(id) {
+    return SESSION.history.find((e) => e.id === id) || null;
+  }
+
+  function stripOf(entry) {
+    const m = measuredOf(entry.payload, entry.document.nodes);
+    return metricStrip({ soft: m.soft, hard: m.hard, osnr: m.osnr, power: m.lastPower });
+  }
+
+  function clockText(at) {
+    const d = new Date(at);
+    const two = (v) => String(v).padStart(2, "0");
+    return `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
+  }
+
+  function renderHistory() {
+    const list = $("#hist-list");
+    if (!list) return;
+    if (!SESSION.history.length) {
+      list.innerHTML = `<p class="hist-empty">No runs yet in this session. Every run is kept ` +
+        `here, up to ${HISTORY_RUNS}, to restore, compare with or pin.</p>`;
+      return;
+    }
+    list.innerHTML = SESSION.history.slice().reverse().map((entry) => {
+      const pinned = entry.id === SESSION.pinned;
+      const viewing = entry.id === SESSION.viewing && SESSION.live;
+      const cells = stripOf(entry).map((c) =>
+        `<span>${escapeHtml(c.label)} <b>${escapeHtml(c.value)}</b></span>`).join("");
+      return `<div class="hist-row${pinned ? " pinned" : ""}${viewing ? " viewing" : ""}" ` +
+        `data-run="${entry.id}">` +
+        `<span class="hist-label">${escapeHtml(entry.label)}</span>` +
+        `<span class="hist-at">${clockText(entry.at)}</span>` +
+        `<span class="hist-metrics">${cells || "<span>no metrics</span>"}</span>` +
+        `<span class="hist-actions">` +
+        `<button type="button" data-act="pin" aria-pressed="${pinned}" ` +
+        `title="Compare every run after this with this one">${pinned ? "Pinned" : "Pin"}</button>` +
+        `<button type="button" data-act="restore" ` +
+        `title="Put this run's project and plots back (undoable)">Restore</button>` +
+        `<button type="button" data-act="diff" ` +
+        `title="What changed between this run's project and the one open now">Diff</button>` +
+        `<button type="button" data-act="drop" aria-label="Forget run ${entry.id}" ` +
+        `title="Forget this run">&times;</button></span></div>`;
+    }).join("");
+  }
+
+  $("#hist-list").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-act]");
+    if (!button) return;
+    const id = Number(button.closest(".hist-row").dataset.run);
+    const act = { pin: togglePin, restore: restoreRun, diff: showDiff, drop: dropRun };
+    act[button.dataset.act](id);
+  });
+
+  function togglePin(id) {
+    SESSION.pinned = SESSION.pinned === id ? null : id;
+    SESSION.compare = true;
+    refreshComparison();
+    flashHint(SESSION.pinned === null ? "unpinned" : `run ${id} pinned: runs are compared with it`);
+  }
+
+  function setCompare(on) {
+    SESSION.compare = on;
+    refreshComparison();
+  }
+
+  /* The strip, the plots and the list all show the pinned run; this is the one
+     place that tells all three it changed. */
+  function refreshComparison() {
+    if (SESSION.live) renderMetricStrip(LAST_STRIP.cells, pinnedStrip());
+    renderHistory();
+    redrawActivePlot();
+  }
+
+  function pinnedEntry() {
+    return SESSION.pinned === null ? null : historyEntry(SESSION.pinned);
+  }
+
+  /* The pinned run is compared with whatever is on screen, unless that *is*
+     the pinned run -- a run against itself is ±0 everywhere, which is noise. */
+  function comparing() {
+    const entry = pinnedEntry();
+    if (!entry || !SESSION.compare || !SESSION.hasRun) return null;
+    return entry.id === SESSION.shownRun ? null : entry;
+  }
+
+  function pinnedStrip() {
+    const entry = comparing();
+    return entry && SESSION.live ? stripOf(entry) : null;
+  }
+
+  /* The pinned run's traces of one kind, labelled so they cannot be mistaken
+     for live ones: a histogram's tile says which run, a curve says which
+     analyser, and both say pinned. */
+  function pinnedTiles(kind) {
+    const entry = comparing();
+    if (!entry) return [];
+    const traces = entry.plots[kind] || [];
+    const curve = kind === "spectrum" || kind === "scope";
+    return traces.map((t) => ({
+      label: curve ? `pinned · ${t.label}`
+        : traces.length > 1 ? `pinned · run ${entry.id} · ${t.label}` : `pinned · run ${entry.id}`,
+      value: t.value
+    }));
+  }
+
+  function restoreRun(id) {
+    const entry = historyEntry(id);
+    if (!entry) return;
+    const document_ = entry.document;
+    /* One snapshot, so ctrl+Z puts back what was on the canvas. The view is
+       left where it is: restoring a run is not opening a file. */
+    snapshot();
+    PROJECT.context = structuredClone(document_.context);
+    PROJECT.nodes = document_.nodes.map((n) => ({
+      id: n.id, type: n.type, params: structuredClone(n.params || {}),
+      ...(n.config ? { config: structuredClone(n.config) } : {})
+    }));
+    PROJECT.edges = document_.edges.map((e) => ({ from: [...e.from], to: [...e.to] }));
+    PROJECT.annotations = cleanAnnotations(document_.annotations);
+    const notes = cleanNotes(document_.notes);
+    if (notes) PROJECT.notes = notes; else delete PROJECT.notes;
+    for (const key of Object.keys(LAYOUT)) delete LAYOUT[key];
+    document_.nodes.forEach((n, i) => {
+      LAYOUT[n.id] = n.ui && Number.isFinite(n.ui.x) && Number.isFinite(n.ui.y)
+        ? { x: n.ui.x, y: n.ui.y }
+        : { x: 30 + (i % 7) * 138, y: 30 + Math.floor(i / 7) * 95 };
+    });
+    if (selected && !PROJECT.nodes.some((n) => n.id === selected)) selected = null;
+    selectedEdge = null;
+    selectedAnn = null;
+    afterEdit({ record: false });
+    SESSION.viewing = id;
+    SESSION.shownRun = id;
+    applyRun(entry.payload, entry.seconds);
+    renderHistory();
+    flashHint(`run ${id} restored — ctrl+Z puts back what was there`);
+  }
+
+  function dropRun(id) {
+    SESSION.history = SESSION.history.filter((e) => e.id !== id);
+    if (SESSION.pinned === id) SESSION.pinned = null;
+    refreshComparison();
+  }
+
+  function clearHistory() {
+    SESSION.history = [];
+    SESSION.pinned = null;
+    SESSION.viewing = null;
+    SESSION.shownRun = null;
+    renderHistory();
+  }
+
+  function showDiff(id) {
+    const entry = historyEntry(id);
+    if (!entry) return;
+    const changes = diffDocuments(entry.document, currentDocument(), DATA.manifests);
+    openDialog(`Run ${id} against the project now`, changes.length
+      ? `<ul class="diff-list">${changes.map((c) =>
+          `<li class="${c.kind}">${escapeHtml(c.text)}</li>`).join("")}</ul>`
+      : `<p class="about-lead">Nothing has changed since run ${id}: running now would ` +
+        `repeat it.</p>`);
+  }
+
+  /* What changed from document `a` to document `b`: the context, blocks added
+     and removed, every parameter that differs (a parameter left out means its
+     default, so setting one to its default is not a change), and wires. Pure,
+     so the test runs this function rather than a copy of it. Positions are
+     not compared: layout is not physics. */
+  function diffDocuments(a, b, manifests = {}) {
+    const changes = [];
+    const show = (v) => (v === undefined ? "default"
+      : typeof v === "number" ? String(Number(v.toPrecision(10))) : JSON.stringify(v));
+    const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+    const keys = (x, y) => [...new Set([...Object.keys(x || {}), ...Object.keys(y || {})])].sort();
+    const ctxA = a.context || {}, ctxB = b.context || {};
+    for (const key of keys(ctxA, ctxB)) {
+      if (!same(ctxA[key], ctxB[key])) {
+        changes.push({ kind: "mod", text: `context.${key}: ${show(ctxA[key])} → ${show(ctxB[key])}` });
+      }
+    }
+    const before = new Map((a.nodes || []).map((n) => [n.id, n]));
+    const after = new Map((b.nodes || []).map((n) => [n.id, n]));
+    for (const [id, node] of after) {
+      if (!before.has(id)) changes.push({ kind: "add", text: `+ ${id} (${node.type})` });
+    }
+    for (const [id, node] of before) {
+      if (!after.has(id)) changes.push({ kind: "del", text: `− ${id} (${node.type})` });
+    }
+    for (const [id, old] of before) {
+      const now = after.get(id);
+      if (!now) continue;
+      if (old.type !== now.type) {
+        changes.push({ kind: "mod", text: `${id}: ${old.type} → ${now.type}` });
+        continue;
+      }
+      const manifest = manifests[old.type];
+      const pa = old.params || {}, pb = now.params || {};
+      for (const name of keys(pa, pb)) {
+        const spec = manifest && manifest.parameters && manifest.parameters[name];
+        const fallback = spec ? spec.default : undefined;
+        const va = name in pa ? pa[name] : fallback;
+        const vb = name in pb ? pb[name] : fallback;
+        if (same(va, vb)) continue;
+        const unit = spec && spec.unit ? ` ${spec.unit}` : "";
+        changes.push({ kind: "mod", text: `${id}.${name}: ${show(va)} → ${show(vb)}${unit}` });
+      }
+      if (!same(old.config || null, now.config || null)) {
+        changes.push({ kind: "mod", text: `${id}: configuration changed` });
+      }
+    }
+    const wire = (e) => `${e.from[0]}.${e.from[1]} → ${e.to[0]}.${e.to[1]}`;
+    const wiresA = new Set((a.edges || []).map(wire));
+    const wiresB = new Set((b.edges || []).map(wire));
+    for (const w of wiresB) if (!wiresA.has(w)) changes.push({ kind: "add", text: `+ wire ${w}` });
+    for (const w of wiresA) if (!wiresB.has(w)) changes.push({ kind: "del", text: `− wire ${w}` });
+    return changes;
+  }
+
+  /* ---- Exporting plots and data (3.3, 3.4) ---- */
+
+  const PANE_CANVAS = {
+    con: "#con-canvas", eye: "#eye-canvas", osa: "#osa-canvas",
+    scope: "#scope-canvas", sens: "#sens-canvas", smx: "#smx-canvas"
+  };
+
+  function paneDrawer(pane) {
+    return {
+      con: drawConstellation, eye: drawEye, osa: drawSpectrum, scope: drawScope,
+      sens: () => (SWEEP.points ? drawSweep() : drawSens()), smx: drawSmatrix
+    }[pane];
+  }
+
+  /* The size the plot has on screen, which is the size it leaves at. */
+  function paneSize(pane) {
+    const c = $(PANE_CANVAS[pane]);
+    const r = c.parentElement.getBoundingClientRect();
+    return { w: Math.max(1, Math.round(r.width - 24)), h: Math.max(1, Math.round(r.height - 20)) };
+  }
+
+  /* Draws a pane onto another surface with the same functions that draw it on
+     screen. On paper unless asked otherwise: a plot leaves for a paper or a
+     report far more often than for another dark screen (PRODUCT.md). The ground
+     is switched and put back inside one task, so nothing is painted between. */
+  function drawPaneOnto(pane, ctx, w, h) {
+    const root = document.documentElement;
+    const was = root.getAttribute("data-theme");
+    const keep = $("#export-ground").checked;
+    if (!keep) root.setAttribute("data-theme", "light");
+    Object.assign(EXPORT_TARGET, { ctx, w, h });
+    try {
+      paneDrawer(pane)();
+    } finally {
+      Object.assign(EXPORT_TARGET, { ctx: null, w: 0, h: 0 });
+      if (!keep) root.setAttribute("data-theme", was);
+      redrawActivePlot();
+    }
+  }
+
+  /* `<project>-<pane>-<block>-<yyyymmdd-hhmm>.<ext>`, every part made safe for
+     a file system. */
+  function exportName(project, pane, block, date, ext) {
+    const safe = (s) => String(s || "none").replace(/[^A-Za-z0-9._-]+/g, "_");
+    const two = (v) => String(v).padStart(2, "0");
+    const stamp = `${date.getFullYear()}${two(date.getMonth() + 1)}${two(date.getDate())}` +
+      `-${two(date.getHours())}${two(date.getMinutes())}`;
+    return `${safe(project)}-${pane}-${safe(block)}-${stamp}.${ext}`;
+  }
+
+  const PANE_KIND = { con: "constellation", eye: "eye", osa: "spectrum", scope: "scope" };
+
+  /* The traces a pane is showing, or the bundled reference while that is what
+     it shows; what an export of the pane writes. */
+  function exportTraces(pane) {
+    const kind = PANE_KIND[pane];
+    const shown = visibleTraces(kind);
+    if (shown.length) return shown;
+    const reference = { constellation: DATA.constellation, eye: DATA.eye, spectrum: DATA.spectrum }[kind];
+    return !SESSION.hasRun && SESSION.reference && reference
+      ? [{ label: "reference", value: reference }] : [];
+  }
+
+  function exportBlock(pane) {
+    if (pane === "sens") return SWEEP.axis ? SWEEP.axis.node : "reference";
+    if (pane === "smx") return SMX.node || "none";
+    const traces = exportTraces(pane);
+    return traces.length ? traces[0].label : "none";
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportDescription(pane) {
+    const when = SESSION.history.length ? new Date(SESSION.history[SESSION.history.length - 1].at)
+      .toISOString() : "the bundled reference run";
+    return `${projectName} · ${pane} · ${exportBlock(pane)} · ${when} · ` +
+      `maiman ${SESSION.engineVersion || "(engine version not reported)"}`;
+  }
+
+  function exportSvg(pane) {
+    const { w, h } = paneSize(pane);
+    const writer = svgContext(w, h);
+    drawPaneOnto(pane, writer, w, h);
+    const name = exportName(projectName, pane, exportBlock(pane), new Date(), "svg");
+    downloadBlob(new Blob([writer.toSVG(exportDescription(pane))], { type: "image/svg+xml" }), name);
+    logLine("—", `exported ${name}`, "ok");
+  }
+
+  function exportPng(pane, { copy = false } = {}) {
+    const { w, h } = paneSize(pane);
+    /* Twice the screen's own density, so a 2x display still gets a picture
+       sharper than what it is looking at. */
+    const scale = 2 * Math.min(window.devicePixelRatio || 1, 2);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    drawPaneOnto(pane, ctx, w, h);
+    const name = exportName(projectName, pane, exportBlock(pane), new Date(), "png");
+    canvas.toBlob(async (blob) => {
+      if (!blob) { flashHint("the browser could not make the picture"); return; }
+      if (!copy) {
+        downloadBlob(blob, name);
+        logLine("—", `exported ${name}`, "ok");
+        return;
+      }
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        flashHint("plot copied as a PNG");
+      } catch {
+        flashHint("the clipboard refused the picture; use PNG to save it instead");
+      }
+    }, "image/png");
+  }
+
+  /* A writer for the subset of CanvasRenderingContext2D the plots use, so the
+     same draw functions produce an SVG. Coordinates are carried through the
+     current transform into the SVG's own space; text keeps its transform as an
+     attribute so a rotated axis label stays rotated. The test lists what the
+     plots call and holds it to what is implemented here. */
+  function svgContext(width, height) {
+    const out = [];
+    const defs = [];
+    let clips = 0;
+    let state = {
+      m: [1, 0, 0, 1, 0, 0], fillStyle: "#000000", strokeStyle: "#000000", lineWidth: 1,
+      font: "10px sans-serif", textAlign: "start", textBaseline: "alphabetic", dash: [], groups: 0
+    };
+    const stack = [];
+    let path = [];
+    const n = (v) => Number(v.toFixed(2));
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const at = (x, y) => {
+      const m = state.m;
+      return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+    };
+    const times = (a, b) => [
+      a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1],
+      a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3],
+      a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]
+    ];
+    const scaleOf = () => Math.sqrt(Math.abs(state.m[0] * state.m[3] - state.m[1] * state.m[2])) || 1;
+    const plain = () => state.m[1] === 0 && state.m[2] === 0;
+    const point = (x, y) => { const [X, Y] = at(x, y); return `${n(X)} ${n(Y)}`; };
+    const anchor = { left: "start", start: "start", center: "middle", right: "end", end: "end" };
+    const baseline = { top: "hanging", hanging: "hanging", middle: "central",
+                       bottom: "text-after-edge", alphabetic: "alphabetic", ideographic: "alphabetic" };
+    const dashAttr = () => (state.dash.length
+      ? ` stroke-dasharray="${state.dash.map((d) => n(d * scaleOf())).join(" ")}"` : "");
+    const ctx = {
+      get fillStyle() { return state.fillStyle; },
+      set fillStyle(v) { state.fillStyle = String(v); },
+      get strokeStyle() { return state.strokeStyle; },
+      set strokeStyle(v) { state.strokeStyle = String(v); },
+      get lineWidth() { return state.lineWidth; },
+      set lineWidth(v) { state.lineWidth = Number(v); },
+      get font() { return state.font; },
+      set font(v) { state.font = String(v); },
+      get textAlign() { return state.textAlign; },
+      set textAlign(v) { state.textAlign = String(v); },
+      get textBaseline() { return state.textBaseline; },
+      set textBaseline(v) { state.textBaseline = String(v); },
+      save() {
+        stack.push(state);
+        state = { ...state, m: state.m.slice(), dash: state.dash.slice(), groups: 0 };
+      },
+      restore() {
+        for (let i = 0; i < state.groups; i += 1) out.push("</g>");
+        if (stack.length) state = stack.pop();
+      },
+      translate(x, y) { state.m = times(state.m, [1, 0, 0, 1, x, y]); },
+      rotate(a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        state.m = times(state.m, [c, s, -s, c, 0, 0]);
+      },
+      scale(x, y) { state.m = times(state.m, [x, 0, 0, y, 0, 0]); },
+      setTransform(a, b, c, d, e, f) { state.m = [a, b, c, d, e, f]; },
+      setLineDash(d) { state.dash = Array.from(d); },
+      beginPath() { path = []; },
+      moveTo(x, y) { path.push(`M${point(x, y)}`); },
+      lineTo(x, y) { path.push(`${path.length ? "L" : "M"}${point(x, y)}`); },
+      closePath() { path.push("Z"); },
+      rect(x, y, w, h) {
+        path.push(`M${point(x, y)}L${point(x + w, y)}L${point(x + w, y + h)}L${point(x, y + h)}Z`);
+      },
+      arc(x, y, r, a0, a1) {
+        const steps = Math.max(8, Math.ceil(Math.abs(a1 - a0) / (Math.PI / 12)));
+        for (let i = 0; i <= steps; i += 1) {
+          const a = a0 + ((a1 - a0) * i) / steps;
+          path.push(`${path.length && i ? "L" : path.length ? "L" : "M"}` +
+                    point(x + r * Math.cos(a), y + r * Math.sin(a)));
+        }
+      },
+      fill() {
+        if (path.length) out.push(`<path d="${path.join("")}" fill="${esc(state.fillStyle)}"/>`);
+      },
+      stroke() {
+        if (!path.length) return;
+        out.push(`<path d="${path.join("")}" fill="none" stroke="${esc(state.strokeStyle)}" ` +
+                 `stroke-width="${n(state.lineWidth * scaleOf())}"${dashAttr()}/>`);
+      },
+      clip() {
+        clips += 1;
+        defs.push(`<clipPath id="clip${clips}"><path d="${path.join("")}"/></clipPath>`);
+        out.push(`<g clip-path="url(#clip${clips})">`);
+        state.groups += 1;
+      },
+      fillRect(x, y, w, h) {
+        if (plain()) {
+          const [X, Y] = at(x, y);
+          out.push(`<rect x="${n(X)}" y="${n(Y)}" width="${n(w * state.m[0])}" ` +
+                   `height="${n(h * state.m[3])}" fill="${esc(state.fillStyle)}"/>`);
+        } else {
+          out.push(`<path d="M${point(x, y)}L${point(x + w, y)}L${point(x + w, y + h)}` +
+                   `L${point(x, y + h)}Z" fill="${esc(state.fillStyle)}"/>`);
+        }
+      },
+      strokeRect(x, y, w, h) {
+        out.push(`<path d="M${point(x, y)}L${point(x + w, y)}L${point(x + w, y + h)}` +
+                 `L${point(x, y + h)}Z" fill="none" stroke="${esc(state.strokeStyle)}" ` +
+                 `stroke-width="${n(state.lineWidth * scaleOf())}"${dashAttr()}/>`);
+      },
+      fillText(text, x, y) {
+        const m = state.m;
+        const transform = m.every((v, i) => v === [1, 0, 0, 1, 0, 0][i]) ? ""
+          : ` transform="matrix(${m.map(n).join(" ")})"`;
+        out.push(`<text x="${n(x)}" y="${n(y)}"${transform} style="font: ${esc(state.font)}" ` +
+                 `fill="${esc(state.fillStyle)}" text-anchor="${anchor[state.textAlign] || "start"}" ` +
+                 `dominant-baseline="${baseline[state.textBaseline] || "alphabetic"}">` +
+                 `${esc(text)}</text>`);
+      },
+      toSVG(description) {
+        let open = state.groups;
+        for (const s of stack) open += s.groups;
+        return `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" ` +
+          `viewBox="0 0 ${width} ${height}">\n<desc>${esc(description)}</desc>\n` +
+          `<defs>${defs.join("")}</defs>\n${out.join("\n")}\n${"</g>".repeat(open)}</svg>\n`;
+      }
+    };
+    return ctx;
+  }
+
+  /* A table of what a pane shows, with a header naming units. Traces of one
+     pane need not share a grid -- two spectrum analysers at different
+     resolutions do not -- so each trace brings its own x column. */
+  function paneTable(pane) {
+    const cell = (v) => (v === null || v === undefined || !Number.isFinite(v) ? ""
+      : String(Number(v.toPrecision(10))));
+    const columns = (pairs) => {
+      const head = pairs.flatMap((p) => p.head);
+      const length = Math.max(0, ...pairs.map((p) => p.xs.length));
+      const rows = [];
+      for (let i = 0; i < length; i += 1) {
+        rows.push(pairs.flatMap((p) => [cell(p.xs[i]), cell(p.ys[i])]));
+      }
+      return { head, rows };
+    };
+    if (pane === "osa") {
+      const traces = exportTraces(pane);
+      if (!traces.length) return null;
+      return columns(traces.map((t) => {
+        const s = spectrumSource(t.value);
+        const rbw = fmt(s.resolution_bandwidth_ghz);
+        return {
+          head: [`${t.label} ${s.rf ? "frequency_ghz" : "wavelength_nm"}`,
+                 `${t.label} power_dbm_per_${rbw}GHz`],
+          xs: s.wavelengths_nm, ys: s.dbm
+        };
+      }));
+    }
+    if (pane === "scope") {
+      const traces = exportTraces(pane);
+      if (!traces.length) return null;
+      return columns(traces.map((t) => ({
+        head: [`${t.label} time_ps`, `${t.label} power_mw`],
+        xs: t.value.time_ps, ys: t.value.power_mw
+      })));
+    }
+    if (pane === "smx") {
+      if (!SMX.data) return null;
+      const quantity = $("#smx-y").value;
+      const traces = SMX.data.traces.filter((t) => !SMX.hidden.has(`${t.to}|${t.from}`));
+      const head = ["wavelength_nm", ...traces.map((t) => `${smxLabel(t)} ${quantity}`)];
+      const rows = SMX.data.wavelength_nm.map((wl, i) =>
+        [cell(wl), ...traces.map((t) => cell(t[quantity][i]))]);
+      return { head, rows };
+    }
+    if (pane === "sens") {
+      if (SWEEP.points) return sweepRows();
+      if (SESSION.hasRun || !SESSION.reference) return null;
+      const rows = DATA.sensitivity.flatMap((s) =>
+        s.points.map((p) => [s.name, cell(p.received_dbm), cell(p.ber)]));
+      return { head: ["format", "received_dbm", "ber"], rows };
+    }
+    if (pane === "eye" || pane === "con") {
+      const traces = exportTraces(pane);
+      if (!traces.length) return null;
+      const centres = (edges, count) => (edges.length === count + 1
+        ? edges.slice(0, -1).map((e, i) => (e + edges[i + 1]) / 2) : edges.slice(0, count));
+      const raw = traces[0].value;
+      const counts = raw.counts;
+      let xs, ys, corner;
+      if (pane === "eye") {
+        const eye = eyeDisplay(raw);
+        xs = centres(eye.time_ps, counts[0].length);
+        ys = centres(eye.amplitude_ua, counts.length);
+        corner = `amplitude_${eye.unit === "A" || !eye.unit ? "ua" : "u" + eye.unit.toLowerCase()}` +
+          ` \\ time_ps`;
+      } else {
+        xs = centres(raw.inphase_edges, counts[0].length);
+        ys = centres(raw.quadrature_edges, counts.length);
+        corner = "quadrature \\ inphase";
+      }
+      return {
+        head: [corner, ...xs.map(cell)],
+        rows: counts.map((row, r) => [cell(ys[r]), ...row.map((v) => String(v))])
+      };
+    }
+    return null;
+  }
+
+  function tableCsv(table) {
+    const quote = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+    return [table.head, ...table.rows].map((r) => r.map(quote).join(",")).join("\n") + "\n";
+  }
+
+  /* The reduced payload as the engine sent it, for the block or blocks on the
+     pane: what a script would get from encode(), not a re-derivation. */
+  function paneJson(pane) {
+    let data = null;
+    if (pane === "sens") {
+      data = SWEEP.points ? { axes: SWEEP.axes, runs: SWEEP.runs, points: SWEEP.points } : null;
+    } else if (pane === "smx") {
+      data = SMX.data ? { node: SMX.node, ...SMX.data } : null;
+    } else {
+      const traces = exportTraces(pane);
+      if (traces.length) data = Object.fromEntries(traces.map((t) => [t.label, t.value]));
+    }
+    if (!data) return null;
+    return JSON.stringify({
+      project: projectName, pane, engine_version: SESSION.engineVersion,
+      at: new Date().toISOString(), data
+    }, null, 1);
+  }
+
+  function exportCsv(pane) {
+    const table = paneTable(pane);
+    if (!table) { flashHint("nothing on this pane to export yet"); return; }
+    const name = exportName(projectName, pane, exportBlock(pane), new Date(), "csv");
+    downloadBlob(new Blob([tableCsv(table)], { type: "text/csv" }), name);
+    logLine("—", `exported ${name} — ${table.rows.length} rows`, "ok");
+  }
+
+  function exportJson(pane) {
+    const text = paneJson(pane);
+    if (!text) { flashHint("nothing on this pane to export yet"); return; }
+    const name = exportName(projectName, pane, exportBlock(pane), new Date(), "json");
+    downloadBlob(new Blob([text], { type: "application/json" }), name);
+    logLine("—", `exported ${name}`, "ok");
+  }
+
+  /* File → Export run results: the whole of the last run with the project it
+     was made from, so the numbers can be checked against the link later. */
+  function exportRunResults() {
+    if (!SESSION.results) { flashHint("no run to export yet: press Run first"); return; }
+    const text = JSON.stringify({
+      document: currentDocument(), context: SESSION.context || null, results: SESSION.results,
+      engine_version: SESSION.engineVersion, at: new Date().toISOString()
+    }, null, 1);
+    const name = `${projectName}-results-${exportName("", "", "", new Date(), "json")
+      .split("-").slice(-2).join("-")}`;
+    downloadBlob(new Blob([text], { type: "application/json" }), name);
+    logLine("—", `exported ${name}`, "ok");
+  }
+
+  /* One popup for every pane's Export button. */
+  const exportMenu = $("#export-menu");
+  const EXPORT = { pane: null, button: null };
+
+  function openExportMenu(button) {
+    closeMenus();
+    closeExportMenu();
+    EXPORT.pane = button.dataset.export;
+    EXPORT.button = button;
+    button.setAttribute("aria-expanded", "true");
+    const hasPlot = Boolean(PANE_CANVAS[EXPORT.pane]);
+    setRow("export-svg", { enabled: hasPlot });
+    setRow("export-png", { enabled: hasPlot });
+    setRow("export-copy-png", { enabled: hasPlot && typeof ClipboardItem === "function" });
+    setRow("export-csv", { enabled: Boolean(paneTable(EXPORT.pane)) });
+    setRow("export-json", { enabled: Boolean(paneJson(EXPORT.pane)) });
+    exportMenu.hidden = false;
+    const at = button.getBoundingClientRect();
+    const box = exportMenu.getBoundingClientRect();
+    exportMenu.style.left = Math.max(4, Math.min(at.right - box.width, innerWidth - box.width - 4)) + "px";
+    exportMenu.style.top = Math.max(4, Math.min(at.bottom + 2, innerHeight - box.height - 4)) + "px";
+    const first = [...exportMenu.querySelectorAll("button")].find((b) => !b.disabled);
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function closeExportMenu({ focus = false } = {}) {
+    if (exportMenu.hidden) return;
+    exportMenu.hidden = true;
+    if (EXPORT.button) {
+      EXPORT.button.setAttribute("aria-expanded", "false");
+      if (focus) EXPORT.button.focus({ preventScroll: true });
+    }
+  }
+
+  for (const button of document.querySelectorAll(".export-btn")) {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (!exportMenu.hidden && EXPORT.button === button) closeExportMenu();
+      else openExportMenu(button);
+    });
+  }
+  document.addEventListener("pointerdown", (event) => {
+    if (exportMenu.hidden) return;
+    if (exportMenu.contains(event.target) || event.target.closest(".export-btn")) return;
+    closeExportMenu();
+  });
+  exportMenu.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const rows = [...exportMenu.querySelectorAll("button")].filter((b) => !b.disabled);
+    const here = rows.indexOf(document.activeElement);
+    const next = rows[(here + (event.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length];
+    if (next) next.focus();
+  });
+
+  function exportAction(run) {
+    return () => {
+      const pane = EXPORT.pane;
+      closeExportMenu();
+      if (pane) run(pane);
+    };
+  }
+  onMenu("export-svg", exportAction(exportSvg));
+  onMenu("export-png", exportAction((pane) => exportPng(pane)));
+  onMenu("export-copy-png", exportAction((pane) => exportPng(pane, { copy: true })));
+  onMenu("export-csv", exportAction(exportCsv));
+  onMenu("export-json", exportAction(exportJson));
+
+  /* Copy metrics: the strip as one line of tab-separated cells, which pastes
+     into a spreadsheet row or a lab notebook as it reads. */
+  $("#metric-copy").addEventListener("click", async () => {
+    const cells = LAST_STRIP.cells.filter((c) => typeof c.num === "number");
+    if (!cells.length) { flashHint("no metrics to copy yet: press Run first"); return; }
+    const text = cells.map((c) => `${c.label} ${c.value}`).join("\t");
+    try {
+      await navigator.clipboard.writeText(text);
+      logLine("—", `copied ${cells.length} metrics`, "ok");
+      flashHint(`copied ${cells.length} metrics`);
+    } catch {
+      flashHint("the clipboard refused; the metrics are in the log");
+      logLine("—", text);
+    }
+  });
+
+  /* ---- Export as Python (3.5) ---- */
+
+  async function exportPython() {
+    if (!SESSION.api) {
+      flashHint("the script is written by the engine: serve the studio to export one");
+      return;
+    }
+    let body;
+    try {
+      body = await callApi("/api/export/python", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(currentDocument())
+      });
+    } catch (error) {
+      flashHint(`could not export: ${error.message}`);
+      logLine("—", `export as Python refused: ${error.message}`, "fail");
+      if (error.detail) logLine("", error.detail, "warn");
+      return;
+    }
+    const source = body.source;
+    openDialog("Export as Python", `
+      <pre class="py-source" id="py-source" tabindex="0">${escapeHtml(source)}</pre>
+      <div class="dialog-actions">
+        <button type="button" id="py-copy">Copy</button>
+        <button type="button" class="primary" id="py-download">Download .py</button>
+      </div>`);
+    $("#py-copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(source);
+        flashHint("script copied");
+      } catch {
+        flashHint("the clipboard refused; select the text and copy it instead");
+      }
+    });
+    $("#py-download").addEventListener("click", () => {
+      downloadBlob(new Blob([source], { type: "text/x-python" }), `${projectName}.py`);
+      logLine("—", `exported ${projectName}.py`, "ok");
+    });
+  }
+
+  /* ---- The dock: resizable and maximisable (3.6) ---- */
+
+  const DOCK_MIN = 160;
+  const dockLimit = () => Math.round(window.innerHeight * 0.7);
+
+  function setDockHeight(px, { save = true } = {}) {
+    const height = Math.round(Math.max(DOCK_MIN, Math.min(dockLimit(), px)));
+    document.documentElement.style.setProperty("--dock-h", `${height}px`);
+    if (save) {
+      try { sessionStorage.setItem("maiman-dock", String(height)); } catch { /* sandboxed */ }
+    }
+    return height;
+  }
+  try {
+    const kept = Number(sessionStorage.getItem("maiman-dock"));
+    if (kept > 0) setDockHeight(kept, { save: false });
+  } catch { /* sandboxed */ }
+
+  const dockGrip = $("#dock-grip");
+  dockGrip.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const start = { y: event.clientY, h: $("#dock").getBoundingClientRect().height };
+    dockGrip.setPointerCapture(event.pointerId);
+    dockGrip.classList.add("dragging");
+    const move = (e) => setDockHeight(start.h + (start.y - e.clientY));
+    const up = () => {
+      dockGrip.classList.remove("dragging");
+      dockGrip.removeEventListener("pointermove", move);
+      dockGrip.removeEventListener("pointerup", up);
+      dockGrip.removeEventListener("pointercancel", up);
+    };
+    dockGrip.addEventListener("pointermove", move);
+    dockGrip.addEventListener("pointerup", up);
+    dockGrip.addEventListener("pointercancel", up);
+  });
+  /* The separator is focusable, so the keyboard can do what the drag does. */
+  dockGrip.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    event.stopPropagation();
+    const step = event.shiftKey ? 64 : 16;
+    const now = $("#dock").getBoundingClientRect().height;
+    setDockHeight(now + (event.key === "ArrowUp" ? step : -step));
+  });
+
+  /* The plots follow the dock's size, however it changed: the grip, the
+     window, or maximising. One frame later, so a drag redraws once a frame. */
+  let dockFrame = 0;
+  new ResizeObserver(() => {
+    if (dockFrame) return;
+    dockFrame = requestAnimationFrame(() => { dockFrame = 0; redrawActivePlot(); });
+  }).observe($(".dock-body"));
+
+  function setDockMax(on) {
+    DOCK.max = on;
+    const body = $(".body");
+    if (on) body.dataset.dock = "max"; else delete body.dataset.dock;
+    const button = $("#dock-max");
+    button.setAttribute("aria-pressed", String(on));
+    button.title = on ? "Put the results back (esc)" : "Maximise the results (ctrl+shift+M)";
+    button.setAttribute("aria-label", on ? "Put the results back" : "Maximise the results");
+  }
+  $("#dock-max").addEventListener("click", () => setDockMax(!DOCK.max));
+
+  /* ---- Readouts, markers and cursors (3.7) ---- */
+
+  /* Where a pane's axes landed and the samples drawn on them, as the last draw
+     left them. Not while exporting: the screen's geometry is what the pointer
+     is over. */
+  function recordPlot(pane, map) {
+    if (EXPORT_TARGET.ctx) return;
+    PLOT_MAP[pane] = map;
+  }
+
+  function xWindow(pane, lo, hi) {
+    const zoom = ZOOMX[pane];
+    return zoom && zoom[1] > zoom[0] ? zoom : [lo, hi];
+  }
+
+  /* The sample nearest to x, by index. Never a value between two samples: a
+     readout is a number the engine sent, so it can be checked against the
+     exported data row for row. */
+  function nearestSample(xs, x) {
+    let best = -1, distance = Infinity;
+    for (let i = 0; i < xs.length; i += 1) {
+      const v = xs[i];
+      if (typeof v !== "number" || !Number.isFinite(v)) continue;
+      const d = Math.abs(v - x);
+      if (d < distance) { distance = d; best = i; }
+    }
+    return best;
+  }
+
+  function readoutAt(series, x) {
+    const i = nearestSample(series.xs, x);
+    return i < 0 ? null : { index: i, x: series.xs[i], y: series.ys[i] };
+  }
+
+  const plotX = (map, v) => map.left + ((v - map.x0) / (map.x1 - map.x0)) * map.width;
+  const plotXValue = (map, px) => map.x0 + ((px - map.left) / map.width) * (map.x1 - map.x0);
+  const plotY = (map, v) => {
+    const f = map.yLog ? Math.log10(Math.max(v, 1e-300)) : v;
+    const y = Math.max(map.y0, Math.min(map.y1, f));
+    return map.top + map.height - ((y - map.y0) / (map.y1 - map.y0)) * map.height;
+  };
+  const plotYValue = (map, py) => map.y0 + ((map.top + map.height - py) / map.height) * (map.y1 - map.y0);
+  /* Five figures for a reading, seven for where it is: neighbouring samples of
+     a spectrum differ in the fifth figure of their wavelength. */
+  const readoutNumber = (v, digits = 5) => (typeof v === "number" && Number.isFinite(v)
+    ? fmt(Number(v.toPrecision(digits))) : "—");
+  const withUnit = (v, unit, digits = 5) =>
+    `${readoutNumber(v, digits)}${unit ? " " + unit : ""}`;
+
+  function overlayFor(pane) {
+    const plot = $(PANE_CANVAS[pane]);
+    let overlay = plot.parentElement.querySelector(".plot-overlay");
+    if (!overlay) {
+      overlay = document.createElement("canvas");
+      overlay.className = "plot-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      plot.parentElement.appendChild(overlay);
+    }
+    return { plot, overlay };
+  }
+
+  function drawOverlay(pane) {
+    if (EXPORT_TARGET.ctx) return;
+    const { plot, overlay } = overlayFor(pane);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (overlay.width !== plot.width || overlay.height !== plot.height) {
+      overlay.width = plot.width;
+      overlay.height = plot.height;
+    }
+    overlay.style.width = `${plot.width / dpr}px`;
+    overlay.style.height = `${plot.height / dpr}px`;
+    const ctx = overlay.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, overlay.width, overlay.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const map = PLOT_MAP[pane];
+    const box = $(`#markers-${pane}`);
+    if (!map || !map.width || plot.offsetWidth === 0) { if (box) box.hidden = true; return; }
+    if (pane === "eye") { drawEyeCursors(ctx, map); return; }
+    if (map.grid) { drawGridReadout(ctx, map, pane); return; }
+    const series = map.series[0];
+    const ink = tok("--ink-2");
+    ctx.font = MONO_10;
+    /* Markers: a numbered line at the sample, with its reading in the panel. */
+    const markers = (MARKERS[pane] || []).filter((i) => series && i < series.xs.length);
+    MARKERS[pane] = markers;
+    markers.forEach((i, k) => {
+      const x = plotX(map, series.xs[i]);
+      if (x < map.left - 0.5 || x > map.left + map.width + 0.5) return;
+      const y = plotY(map, series.ys[i]);
+      ctx.strokeStyle = tok("--accent"); ctx.lineWidth = 1; ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.moveTo(x, map.top); ctx.lineTo(x, map.top + map.height); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = tok("--accent");
+      ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText(String(k + 1) + (MARKERS.active[pane] === k ? "*" : ""), x + 4, map.top + 2);
+    });
+    fillMarkerBox(pane, map);
+    /* The hover: a crosshair at the nearest sample and its reading in the
+       corner, in the axes' own units. */
+    const hover = MARKERS.hover[pane];
+    if (hover === undefined || hover === null || !series) return;
+    const reading = readoutAt(series, plotXValue(map, hover));
+    if (!reading) return;
+    const x = plotX(map, reading.x), y = plotY(map, reading.y);
+    ctx.strokeStyle = alpha(ink.startsWith("#") ? ink : "#888888", 0.5); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, map.top); ctx.lineTo(x, map.top + map.height);
+    ctx.moveTo(map.left, y); ctx.lineTo(map.left + map.width, y); ctx.stroke();
+    ctx.fillStyle = series.colour || ink;
+    ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+    const text = `${withUnit(reading.x, map.xUnit, 7)} · ${withUnit(reading.y, map.yUnit)}` +
+      (map.series.length > 1 ? `  (${series.label})` : "");
+    ctx.textAlign = "right"; ctx.textBaseline = "top";
+    const width = text.length * 6.1 + 10;
+    ctx.fillStyle = tok("--overlay") || tok("--panel");
+    ctx.fillRect(map.left + map.width - width - 2, map.top + 2, width, 16);
+    ctx.fillStyle = ink;
+    ctx.fillText(text, map.left + map.width - 7, map.top + 5);
+  }
+
+  function fillMarkerBox(pane, map) {
+    const box = $(`#markers-${pane}`);
+    if (!box) return;
+    const series = map.series[0];
+    const markers = MARKERS[pane] || [];
+    if (!series || !markers.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    const rows = markers.map((i, k) =>
+      `<div class="stat"><dt>M${k + 1}</dt><dd>${escapeHtml(withUnit(series.xs[i], map.xUnit, 7))} · ` +
+      `${escapeHtml(withUnit(series.ys[i], map.yUnit))}</dd></div>`);
+    if (markers.length === 2) {
+      const [a, b] = markers;
+      rows.push(`<div class="stat"><dt>&Delta;</dt><dd>` +
+        `${escapeHtml(withUnit(series.xs[b] - series.xs[a], map.xUnit))} · ` +
+        `${escapeHtml(withUnit(series.ys[b] - series.ys[a], map.yUnit))}</dd></div>`);
+    }
+    box.innerHTML = `<p class="side-title">Markers</p>` + rows.join("");
+  }
+
+  /* A heatmap's readout is the cell under the pointer, never a blend. */
+  function drawGridReadout(ctx, map, pane) {
+    const hover = MARKERS.hover[pane];
+    const hoverY = MARKERS.hover[`${pane}-y`];
+    if (hover === undefined || hover === null || hoverY === undefined) return;
+    const g = map.grid;
+    const xi = Math.floor(((hover - map.left) / map.width) * g.xs.length);
+    const yi = Math.floor(((map.top + map.height - hoverY) / map.height) * g.ys.length);
+    if (xi < 0 || yi < 0 || xi >= g.xs.length || yi >= g.ys.length) return;
+    const cw = map.width / g.xs.length, ch = map.height / g.ys.length;
+    ctx.strokeStyle = tok("--ink"); ctx.lineWidth = 1.5;
+    ctx.strokeRect(map.left + xi * cw, map.top + map.height - (yi + 1) * ch, cw, ch);
+    const text = `${g.a}=${readoutNumber(g.xs[xi])} · ${g.b}=${readoutNumber(g.ys[yi])} · ` +
+      `${readoutNumber(g.cells[xi][yi])}`;
+    ctx.font = MONO_10;
+    const width = text.length * 6.1 + 10;
+    ctx.fillStyle = tok("--overlay") || tok("--panel");
+    ctx.fillRect(map.left + map.width - width - 2, map.top + 2, width, 16);
+    ctx.fillStyle = tok("--ink-2"); ctx.textAlign = "right"; ctx.textBaseline = "top";
+    ctx.fillText(text, map.left + map.width - 7, map.top + 5);
+  }
+
+  /* The eye's four cursors: two instants and two levels, in the axes' own
+     units, dragged where they are wanted. They start at the two decision
+     instants a symbol apart and at a quarter and three quarters of the
+     amplitude axis; the eye's opening as the engine measured it is in the
+     panel beside them, not inferred from where they sit. */
+  function eyeCursorDefaults(map) {
+    const span = map.x1 - map.x0, rise = map.y1 - map.y0;
+    if (!EYE_CURSORS.t || EYE_CURSORS.t.some((t) => t < map.x0 || t > map.x1)) {
+      EYE_CURSORS.t = [map.x0 + span * 0.25, map.x0 + span * 0.75];
+    }
+    if (!EYE_CURSORS.a || EYE_CURSORS.a.some((a) => a < map.y0 || a > map.y1)) {
+      EYE_CURSORS.a = [map.y0 + rise * 0.25, map.y0 + rise * 0.75];
+    }
+  }
+
+  function drawEyeCursors(ctx, map) {
+    eyeCursorDefaults(map);
+    const colour = tok("--accent");
+    ctx.strokeStyle = colour; ctx.fillStyle = colour; ctx.lineWidth = 1; ctx.font = MONO_10;
+    EYE_CURSORS.t.forEach((t, i) => {
+      const x = plotX(map, t);
+      ctx.beginPath(); ctx.moveTo(x, map.top); ctx.lineTo(x, map.top + map.height); ctx.stroke();
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText(`T${i + 1}`, x + 3, map.top + 2);
+    });
+    EYE_CURSORS.a.forEach((a, i) => {
+      const y = map.top + map.height - ((a - map.y0) / (map.y1 - map.y0)) * map.height;
+      ctx.beginPath(); ctx.moveTo(map.left, y); ctx.lineTo(map.left + map.width, y); ctx.stroke();
+      ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+      ctx.fillText(`I${i + 1}`, map.left + map.width - 3, y - 2);
+    });
+    $("#e-dt").textContent = withUnit(Math.abs(EYE_CURSORS.t[1] - EYE_CURSORS.t[0]), map.xUnit);
+    $("#e-di").textContent = withUnit(Math.abs(EYE_CURSORS.a[1] - EYE_CURSORS.a[0]), map.yUnit);
+  }
+
+  /* The eye's opening as the BER analyser measured it: inner height at the
+     best instant and the share of the symbol it is open for -- the engine's
+     eye_height and eye_width_ui, put in display units here and nothing more. */
+  function fillEyeEngine(hard, context) {
+    const set = (id, text) => { const cell = $(id); if (cell) cell.textContent = text; };
+    if (!hard || typeof hard.eye_height !== "number") {
+      set("#e-height", "—"); set("#e-width", "—"); set("#e-q", hard ? hard.q_factor.toFixed(2) : "—");
+      return;
+    }
+    set("#e-height", `${readoutNumber(hard.eye_height * 1e6)} µA`);
+    const ps = context && context.bit_rate ? (hard.eye_width_ui * 1e12) / context.bit_rate : null;
+    set("#e-width", `${hard.eye_width_ui.toFixed(2)} UI` +
+                    (ps === null ? "" : ` · ${readoutNumber(ps)} ps`));
+    set("#e-q", hard.q_factor.toFixed(2));
+  }
+
+  const OVERLAY_PANES = ["eye", "osa", "scope", "sens", "smx"];
+
+  function plotFocused() {
+    const active = document.activeElement;
+    for (const pane of OVERLAY_PANES) {
+      if (pane !== "eye" && active === $(PANE_CANVAS[pane])) return pane;
+    }
+    return null;
+  }
+
+  /* ←/→ on a focused plot: the active marker one sample along, in the
+     direction the axis runs -- a spectrum's array ascends in frequency, so its
+     wavelength axis runs the other way along it. */
+  function moveMarker(event) {
+    const pane = plotFocused();
+    const map = pane && PLOT_MAP[pane];
+    if (!map || map.grid || !map.series.length) return;
+    const xs = map.series[0].xs;
+    if (!xs.length) return;
+    const markers = MARKERS[pane];
+    if (!markers.length) {
+      markers.push(nearestSample(xs, (map.x0 + map.x1) / 2));
+      MARKERS.active[pane] = 0;
+    } else {
+      const k = Math.min(MARKERS.active[pane] || 0, markers.length - 1);
+      const i = markers[k];
+      const rising = xs.length > 1 && xs[xs.length - 1] > xs[0];
+      const step = (event.key === "ArrowRight") === rising ? 1 : -1;
+      markers[k] = Math.max(0, Math.min(xs.length - 1, i + step));
+    }
+    drawOverlay(pane);
+  }
+
+  function bindPlot(pane) {
+    const plot = $(PANE_CANVAS[pane]);
+    if (!plot) return;
+    plot.tabIndex = 0;
+    plot.setAttribute("aria-label", `${pane} plot: hover for a reading, click to drop a marker`);
+    const local = (event) => {
+      const r = plot.getBoundingClientRect();
+      return { x: event.clientX - r.left, y: event.clientY - r.top };
+    };
+    const inside = (map, p) => map && p.x >= map.left && p.x <= map.left + map.width &&
+      p.y >= map.top && p.y <= map.top + map.height;
+    plot.addEventListener("pointermove", (event) => {
+      const map = PLOT_MAP[pane];
+      const p = local(event);
+      if (pane === "eye") { dragEyeCursor(event, map, p); return; }
+      MARKERS.hover[pane] = inside(map, p) ? p.x : null;
+      MARKERS.hover[`${pane}-y`] = p.y;
+      drawOverlay(pane);
+    });
+    plot.addEventListener("pointerleave", () => {
+      MARKERS.hover[pane] = null;
+      if (pane !== "eye") drawOverlay(pane);
+    });
+    plot.addEventListener("click", (event) => {
+      if (pane === "eye") return;
+      const map = PLOT_MAP[pane];
+      const p = local(event);
+      if (!inside(map, p) || map.grid || !map.series.length) return;
+      const reading = readoutAt(map.series[0], plotXValue(map, p.x));
+      if (!reading) return;
+      const markers = MARKERS[pane];
+      markers.push(reading.index);
+      if (markers.length > 2) markers.shift();
+      MARKERS.active[pane] = markers.length - 1;
+      drawOverlay(pane);
+    });
+    plot.addEventListener("dblclick", () => {
+      if (pane === "eye") { EYE_CURSORS.t = null; EYE_CURSORS.a = null; drawOverlay("eye"); return; }
+      ZOOMX[pane] = null;
+      MARKERS[pane] = [];
+      if (pane === "osa") { $("#axis-auto").checked = true; readAxisControls(); return; }
+      redrawActivePlot();
+    });
+    /* Shift+wheel zooms the x axis about the pointer. Some systems turn a
+       shifted wheel into a horizontal one, so either delta will do. */
+    plot.addEventListener("wheel", (event) => {
+      if (!event.shiftKey || pane === "eye") return;
+      const map = PLOT_MAP[pane];
+      if (!map || map.grid) return;
+      event.preventDefault();
+      const delta = event.deltaY || event.deltaX;
+      if (!delta) return;
+      const factor = delta > 0 ? 1.25 : 0.8;
+      const centre = plotXValue(map, local(event).x);
+      const lo = centre - (centre - map.x0) * factor, hi = centre + (map.x1 - centre) * factor;
+      if (pane === "osa") {
+        $("#axis-auto").checked = false;
+        $("#axis-centre").value = ((lo + hi) / 2).toFixed(3);
+        $("#axis-span").value = (hi - lo).toPrecision(4);
+        readAxisControls();
+        return;
+      }
+      ZOOMX[pane] = [lo, hi];
+      redrawActivePlot();
+    }, { passive: false });
+    if (pane === "eye") {
+      plot.addEventListener("pointerdown", (event) => {
+        const map = PLOT_MAP.eye;
+        if (!map) return;
+        const p = local(event);
+        const hit = eyeCursorAt(map, p);
+        if (!hit) return;
+        EYE_CURSORS.drag = hit;
+        plot.setPointerCapture(event.pointerId);
+      });
+      const release = () => { EYE_CURSORS.drag = null; };
+      plot.addEventListener("pointerup", release);
+      plot.addEventListener("pointercancel", release);
+    }
+  }
+
+  function eyeCursorAt(map, p) {
+    if (!EYE_CURSORS.t) return null;
+    for (let i = 0; i < 2; i += 1) {
+      if (Math.abs(plotX(map, EYE_CURSORS.t[i]) - p.x) <= 5) return { axis: "t", i };
+      const y = map.top + map.height - ((EYE_CURSORS.a[i] - map.y0) / (map.y1 - map.y0)) * map.height;
+      if (Math.abs(y - p.y) <= 5) return { axis: "a", i };
+    }
+    return null;
+  }
+
+  function dragEyeCursor(event, map, p) {
+    const plot = $("#eye-canvas");
+    if (!map) return;
+    const drag = EYE_CURSORS.drag;
+    if (!drag) {
+      const hit = eyeCursorAt(map, p);
+      plot.style.cursor = hit ? (hit.axis === "t" ? "col-resize" : "row-resize") : "";
+      return;
+    }
+    if (drag.axis === "t") {
+      EYE_CURSORS.t[drag.i] = Math.max(map.x0, Math.min(map.x1, plotXValue(map, p.x)));
+    } else {
+      EYE_CURSORS.a[drag.i] = Math.max(map.y0, Math.min(map.y1, plotYValue(map, p.y)));
+    }
+    drawOverlay("eye");
+  }
+
+  for (const pane of OVERLAY_PANES) bindPlot(pane);
+
+  /* ---- Theory under a BER curve (3.8) ---- */
+
+  /* The format each constellation size names. A naming table, not physics:
+     the error rate itself comes back from /api/theory. */
+  const QAM_NAMES = { 1: "bpsk", 2: "qpsk", 3: "8qam", 4: "16qam", 5: "32qam", 6: "64qam", 8: "256qam" };
+
+  /* Whether the curve on screen has a closed form to be read against: it must
+     be a BER, and the analyser that reported it must also have reported the
+     SNR or Q it was measured at, so the theory is evaluated at the operating
+     point each sweep point actually had -- whatever parameter was swept. */
+  function theoryPlan(metric) {
+    if (!SWEEP.points || !metric || !/\.ber(_[a-z]+)?$/.test(metric)) return null;
+    if (SWEEP.axes && SWEEP.axes.length === 2) return null;
+    const [port] = splitMetric(metric);
+    const first = (SWEEP.points[0].runs[0] || {})[port] || {};
+    if (typeof first.q_factor === "number") return { format: "ook", x: "q", port, field: "q_factor" };
+    if (typeof first.levels === "number" && typeof first.snr_db === "number") {
+      return { format: `pam${first.levels}`, x: "snr_db", port, field: "snr_db" };
+    }
+    if (typeof first.bits_per_symbol === "number" && typeof first.snr_db === "number"
+        && QAM_NAMES[first.bits_per_symbol]) {
+      return { format: QAM_NAMES[first.bits_per_symbol], x: "snr_db", port, field: "snr_db" };
+    }
+    return null;
+  }
+
+  function fillTheoryRow() {
+    const plan = theoryPlan(SWEEP.metric);
+    const row = $("#sw-theory-row"), box = $("#sw-theory");
+    row.hidden = !plan;
+    if (!plan) box.checked = false;
+    if (plan && box.checked && !SWEEP.theory) requestTheory();
+  }
+
+  async function requestTheory() {
+    const plan = theoryPlan(SWEEP.metric);
+    if (!plan || !SESSION.api) return;
+    const metric = SWEEP.metric;
+    const operating = sweepSeries(`${plan.port}.${plan.field}`);
+    try {
+      const answer = await callApi("/api/theory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ format: plan.format, x: plan.x, values: operating.map((p) => p.y) })
+      });
+      if (SWEEP.metric !== metric) return;    // the curve changed while it was asked
+      SWEEP.theory = {
+        format: plan.format, metric,
+        points: operating.map((p, i) => ({ x: p.x, y: answer.ber[i] }))
+      };
+      logLine("—", `theory for ${plan.format} at each point's measured ${plan.field}`, "ok");
+    } catch (error) {
+      $("#sw-theory").checked = false;
+      flashHint(`no theory curve: ${error.message}`);
+      return;
+    }
+    if (paneOpen("sens")) drawSweep();
+  }
+
+  $("#sw-theory").addEventListener("change", (event) => {
+    if (event.target.checked) {
+      if (!SWEEP.theory || SWEEP.theory.metric !== SWEEP.metric) requestTheory();
+      else drawSweep();
+    } else {
+      drawSweep();
+    }
+  });
+
+  function sweepTheory() {
+    const box = $("#sw-theory");
+    if (!SWEEP.theory || SWEEP.theory.metric !== SWEEP.metric || !box || !box.checked) return [];
+    return SWEEP.theory.points;
+  }
+
+  /* ---- Two-axis sweeps and goal seek (3.9) ---- */
+
+  /* Whether less is better for a swept metric, by its field name: error rates,
+     error counts and EVM. Everything else is taken as better higher. */
+  const lowerIsBetter = (metric) =>
+    /\.(evm|ber(_[a-z]+)?|ser|symbol_errors|bit_errors|errors|penalty_db)$/.test(metric || "");
+
+  /* The surface as a grid. The engine orders a product with the last axis
+     fastest, so the index of a point says where it sits. */
+  function gridOf(metric) {
+    const [a, b] = SWEEP.axes;
+    const xs = a.values, ys = b.values;
+    const means = sweepSeries(metric);
+    const cells = xs.map(() => ys.map(() => null));
+    SWEEP.points.forEach((point, i) => {
+      const xi = Math.floor(point.index / ys.length), yi = point.index % ys.length;
+      if (xi < xs.length) cells[xi][yi] = means[i] ? means[i].y : null;
+    });
+    return { a: `${a.node}.${a.parameter}`, b: `${b.node}.${b.parameter}`, xs, ys, cells };
+  }
+
+  function gridBest(grid, metric) {
+    let best = null;
+    grid.cells.forEach((column, xi) => column.forEach((v, yi) => {
+      if (typeof v !== "number") return;
+      const better = best === null || (lowerIsBetter(metric) ? v < best.v : v > best.v);
+      if (better) best = { xi, yi, v };
+    }));
+    return best;
+  }
+
+  /* A heatmap value is a measurement, so it is not drawn in the density ramp
+     the eye and constellation use (that one means "how many landed here"). It
+     runs from the quietest ink to the optical hue, the colour this interface
+     already gives to light. */
+  function heatColour(t) {
+    const a = rgbOf(tok("--ink-4")), b = rgbOf(tok("--optical"));
+    const u = Math.max(0, Math.min(1, t));
+    return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * u)).join(",")})`;
+  }
+
+  function drawHeatmap(ctx, w, h) {
+    const grid = gridOf(SWEEP.metric);
+    const padL = 64, padB = 30, padT = 12, padR = 70;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const values = grid.cells.flat().filter((v) => typeof v === "number");
+    if (!values.length) { drawSens(); return; }
+    const positive = values.every((v) => v > 0);
+    const log = positive && Math.max(...values) / Math.min(...values) > 100;
+    const f = (v) => (log ? Math.log10(v) : v);
+    let lo = Math.min(...values.map(f)), hi = Math.max(...values.map(f));
+    if (hi - lo < 1e-12) { lo -= 1; hi += 1; }
+    const nx = grid.xs.length, ny = grid.ys.length;
+    const cw = pw / nx, ch = ph / ny;
+    for (let xi = 0; xi < nx; xi += 1) {
+      for (let yi = 0; yi < ny; yi += 1) {
+        const v = grid.cells[xi][yi];
+        const x = padL + xi * cw, y = padT + ph - (yi + 1) * ch;
+        if (typeof v !== "number" || (log && v <= 0)) {
+          ctx.strokeStyle = tok("--rule-soft"); ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, cw - 1, ch - 1);
+          continue;
+        }
+        ctx.fillStyle = heatColour((f(v) - lo) / (hi - lo));
+        ctx.fillRect(x, y, Math.ceil(cw) + 0.5, Math.ceil(ch) + 0.5);
+      }
+    }
+    const best = gridBest(grid, SWEEP.metric);
+    if (best) {
+      const x = padL + (best.xi + 0.5) * cw, y = padT + ph - (best.yi + 0.5) * ch;
+      ctx.strokeStyle = tok("--ink"); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(3, Math.min(cw, ch) * 0.28), 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.strokeStyle = tok("--rule"); ctx.lineWidth = 1; ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph);
+    ctx.stroke();
+    ctx.font = MONO_10; ctx.fillStyle = tok("--ink-4");
+    const every = (n, room) => Math.max(1, Math.ceil(n / Math.max(1, Math.floor(room))));
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    const sx = every(nx, pw / 48);
+    grid.xs.forEach((v, i) => {
+      if (i % sx) return;
+      ctx.fillText(String(Number(v.toPrecision(4))), padL + (i + 0.5) * cw, padT + ph + 6);
+    });
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    const sy = every(ny, ph / 16);
+    grid.ys.forEach((v, i) => {
+      if (i % sy) return;
+      ctx.fillText(String(Number(v.toPrecision(4))), padL - 6, padT + ph - (i + 0.5) * ch);
+    });
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(`${grid.a} →`, padL, padT + ph + 18);
+    ctx.save(); ctx.translate(12, padT + ph / 2); ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center"; ctx.fillText(`${grid.b} →`, 0, 0); ctx.restore();
+    /* The key: the ramp and its two ends, in the metric's own numbers. */
+    const kx = padL + pw + 16, kh = Math.min(ph, 120);
+    for (let i = 0; i < 24; i += 1) {
+      ctx.fillStyle = heatColour(i / 23);
+      ctx.fillRect(kx, padT + kh - ((i + 1) / 24) * kh, 10, kh / 24 + 0.5);
+    }
+    ctx.fillStyle = tok("--ink-3"); ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    const end = (v) => (log ? `1e${v.toFixed(1)}` : String(Number(v.toPrecision(3))));
+    ctx.fillText(end(hi), kx + 14, padT + 4);
+    ctx.fillText(end(lo), kx + 14, padT + kh - 4);
+    ctx.textBaseline = "top";
+    ctx.fillText(SWEEP.metric.split(".").slice(-1)[0], kx - 2, padT + kh + 8);
+    recordPlot("sens", {
+      left: padL, top: padT, width: pw, height: ph, x0: 0, x1: 1, y0: 0, y1: 1,
+      xUnit: "", yUnit: "", series: [], grid
+    });
+    drawOverlay("sens");
+  }
+
+  function gridRows() {
+    const grid = gridOf(SWEEP.metric);
+    const cell = (v) => (v === null || v === undefined ? "" : String(Number(v.toPrecision(6))));
+    return {
+      head: [`${grid.a} \\ ${grid.b}`, ...grid.ys.map(cell)],
+      rows: grid.xs.map((x, i) => [cell(x), ...grid.cells[i].map(cell)])
+    };
+  }
+
+  function gridSummary() {
+    const grid = gridOf(SWEEP.metric);
+    const best = gridBest(grid, SWEEP.metric);
+    const n = (v) => fmt(Number(v.toPrecision(4)));
+    return `<div class="stat"><dt>Axes</dt><dd>${escapeHtml(grid.a)} × ${escapeHtml(grid.b)}</dd></div>` +
+      `<div class="stat"><dt>Points</dt><dd>${grid.xs.length} × ${grid.ys.length}` +
+      `${SWEEP.runs > 1 ? ` × ${SWEEP.runs}` : ""}</dd></div>` +
+      (best ? `<div class="stat"><dt>Best</dt><dd>${n(best.v)}</dd></div>` +
+              `<div class="stat"><dt>At</dt><dd>${n(grid.xs[best.xi])}, ${n(grid.ys[best.yi])}</dd></div>`
+            : "");
+  }
+
+  /* The range a parameter's sweep starts from: half to twice its value, inside
+     its declared bounds. */
+  function rangeFor(id, name) {
+    const node = nodeById(id);
+    if (!node || !name) return null;
+    const spec = DATA.manifests[node.type].parameters[name];
+    const v = Number(param(node.id, name));
+    let from = 0, to = 10 * stepFor(0);
+    if (Number.isFinite(v) && v !== 0) {
+      from = Math.min(v / 2, 2 * v);
+      to = Math.max(v / 2, 2 * v);
+    }
+    if (spec.min !== undefined) { from = Math.max(from, spec.min); to = Math.max(to, spec.min); }
+    if (spec.max !== undefined) { from = Math.min(from, spec.max); to = Math.min(to, spec.max); }
+    return [tidy(from), tidy(to)];
+  }
+
+  function fillAxis2() {
+    const nodeSelect = $("#sw-node2"), paramSelect = $("#sw-param2");
+    if (!nodeSelect) return;
+    const previous = nodeSelect.value || $("#sw-node").value;
+    nodeSelect.innerHTML = $("#sw-node").innerHTML;
+    if (previous && [...nodeSelect.options].some((o) => o.value === previous)) nodeSelect.value = previous;
+    fillParams2(false);
+    nodeSelect.onchange = () => fillParams2(true);
+    paramSelect.onchange = seedAxis2;
+  }
+
+  function fillParams2(seed) {
+    const nodeSelect = $("#sw-node2"), paramSelect = $("#sw-param2");
+    const node = nodeById(nodeSelect.value);
+    if (!node) { paramSelect.innerHTML = ""; return; }
+    const before = paramSelect.value;
+    paramSelect.innerHTML = numericParams(node.type)
+      .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
+    if (before && [...paramSelect.options].some((o) => o.value === before)) paramSelect.value = before;
+    if (seed) seedAxis2();
+  }
+
+  function seedAxis2() {
+    const range = rangeFor($("#sw-node2").value, $("#sw-param2").value);
+    if (!range) return;
+    $("#sw-from2").value = fmt(range[0]);
+    $("#sw-to2").value = fmt(range[1]);
+  }
+
+  function axis2Request() {
+    if ($("#sw-axis2").hidden) return null;
+    const node = $("#sw-node2").value, parameter = $("#sw-param2").value;
+    if (!node || !parameter) return { error: "pick a block and a parameter for axis 2" };
+    if (node === $("#sw-node").value && parameter === $("#sw-param").value) {
+      return { error: "the two axes are the same parameter" };
+    }
+    const from = Number($("#sw-from2").value), to = Number($("#sw-to2").value);
+    const steps = Math.round(Number($("#sw-steps2").value));
+    if (!Number.isFinite(from) || !Number.isFinite(to)) return { error: "axis 2: from and to must be numbers" };
+    if (!Number.isFinite(steps) || steps < 2) return { error: "axis 2 needs at least 2 steps" };
+    const values = [];
+    for (let i = 0; i < steps; i += 1) values.push(tidy(from + ((to - from) * i) / (steps - 1)));
+    return { node, parameter, values };
+  }
+
+  $("#sw-axis2-add").addEventListener("click", () => {
+    $("#sw-axis2").hidden = false;
+    $("#sw-axis2-add").hidden = true;
+    fillAxis2();
+    /* A different parameter from axis 1 to start with, where there is one. */
+    const params = $("#sw-param2");
+    if (params.value === $("#sw-param").value && $("#sw-node2").value === $("#sw-node").value) {
+      const other = [...params.options].find((o) => o.value !== $("#sw-param").value);
+      if (other) params.value = other.value;
+    }
+    seedAxis2();
+  });
+  $("#sw-axis2-remove").addEventListener("click", () => {
+    $("#sw-axis2").hidden = true;
+    $("#sw-axis2-add").hidden = false;
+  });
+
+  /* The goal seek's path, when it searched the parameter and metric this plot
+     shows; otherwise nothing, because a path of some other metric drawn on
+     this axis would be a picture of nothing. */
+  function goalPathFor(axis, metric) {
+    const goal = SWEEP.goal;
+    if (!goal || !axis || goal.axis.node !== axis.node || goal.axis.parameter !== axis.parameter
+        || goal.metric !== metric) return [];
+    return goal.path;
+  }
+
+  function drawGoalPath(ctx, path, X, Y, log) {
+    if (!path.length) return;
+    const colour = tok("--metric");
+    const usable = path.filter((p) => typeof p.metric === "number" && (!log || p.metric > 0));
+    ctx.strokeStyle = alpha(colour.startsWith("#") ? colour : "#888888", 0.6);
+    ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+    ctx.beginPath();
+    usable.forEach((p, i) => (i ? ctx.lineTo(X(p.value), Y(p.metric)) : ctx.moveTo(X(p.value), Y(p.metric))));
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = MONO_10; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    usable.forEach((p, i) => {
+      ctx.strokeStyle = colour; ctx.fillStyle = colour;
+      ctx.beginPath(); ctx.arc(X(p.value), Y(p.metric), 3, 0, Math.PI * 2); ctx.stroke();
+      if (i === usable.length - 1 || usable.length <= 8) ctx.fillText(String(i + 1), X(p.value) + 4, Y(p.metric) - 3);
+    });
+    const goal = SWEEP.goal;
+    if (goal) {
+      ctx.beginPath(); ctx.arc(X(goal.value), Y(goal.measured), 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  /* A goal seek with no sweep of the same parameter and metric on screen is
+     shown as one: its path, in order of value, as the points of a curve. */
+  function showGoalAsSweep(result) {
+    const [label, port, ...rest] = result.metric.split(".");
+    const field = rest.join(".");
+    const key = `${label}.${port}`;
+    const ordered = result.path.slice().sort((p, q) => p.value - q.value);
+    const axis = { node: result.axis.node, parameter: result.axis.parameter,
+                   values: ordered.map((p) => p.value) };
+    SWEEP.axis = axis;
+    SWEEP.axes = [axis];
+    SWEEP.runs = 1;
+    SWEEP.points = ordered.map((p, index) => ({
+      index, value: p.value, values: { [`${axis.node}.${axis.parameter}`]: p.value },
+      runs: [{ [key]: { [field]: p.metric } }]
+    }));
+    SWEEP.metrics = [result.metric];
+    SWEEP.metric = result.metric;
+    SWEEP.theory = null;
+    const select = $("#sw-metric");
+    select.innerHTML = `<option value="${escapeHtml(result.metric)}">${escapeHtml(result.metric)}</option>`;
+    select.value = result.metric;
+    fillSweepSummary();
+    fillTheoryRow();
+  }
+
+  /* The inspector's edit, made from code: one snapshot, so ctrl+Z takes the
+     found value back, and the same bookkeeping a typed value gets. */
+  function applyParamEdit(id, name, value) {
+    const node = nodeById(id);
+    if (!node) return false;
+    snapshot();
+    node.params[name] = value;
+    const shared = spreadLinkWide(name, value, id);
+    SESSION.captions = {};
+    SESSION.live = false;
+    markProvenance();
+    drawGraph();
+    scheduleAutorun();
+    const shown = NODES.find((n) => n.id === selected);
+    if (shown) showNode(shown);
+    if (shared.length) flashHint(`${name} = ${value} applied to ${shared.join(", ")} as well`);
+    return true;
+  }
+
+  function goalMetrics() {
+    const found = new Set(SWEEP.metrics || []);
+    for (const [label, ports] of Object.entries(SESSION.results || {})) {
+      for (const [port, value] of Object.entries(ports)) {
+        for (const [field, v] of Object.entries(value)) {
+          if (typeof v === "number" && field !== "kind") found.add(`${label}.${port}.${field}`);
+        }
+      }
+    }
+    return [...found].sort();
+  }
+
+  function openGoalSeek() {
+    if (!SESSION.api) { flashHint("a goal seek runs on the engine: serve the studio first"); return; }
+    const nodes = PROJECT.nodes.filter((n) => numericParams(n.type).length);
+    if (!nodes.length) { flashHint("nothing on the canvas has a number to search"); return; }
+    const metrics = goalMetrics();
+    const preferred = metrics.find((m) => JUDGED_BY.test(m)) || metrics[0] || "";
+    const node = (selected && nodes.some((n) => n.id === selected)) ? selected : nodes[0].id;
+    openDialog("Goal seek", `
+      <form class="gs-form" id="gs-form">
+        <label for="gs-node">Block</label>
+        <select id="gs-node">${nodes.map((n) =>
+          `<option value="${escapeHtml(n.id)}"${n.id === node ? " selected" : ""}>` +
+          `${escapeHtml(n.id)} · ${escapeHtml(DATA.manifests[n.type].name)}</option>`).join("")}</select>
+        <label for="gs-param">Parameter</label>
+        <select id="gs-param"></select>
+        <label for="gs-low">Between</label>
+        <span class="gs-row"><input id="gs-low" aria-label="Lowest value">
+          <input id="gs-high" aria-label="Highest value"></span>
+        <label for="gs-metric">Metric</label>
+        <input id="gs-metric" list="gs-metrics" value="${escapeHtml(preferred)}"
+               placeholder="label.port.field" spellcheck="false">
+        <datalist id="gs-metrics">${metrics.map((m) =>
+          `<option value="${escapeHtml(m)}"></option>`).join("")}</datalist>
+        <label for="gs-goal">Goal</label>
+        <span class="gs-row"><select id="gs-goal">
+          <option value="max">maximise</option><option value="min">minimise</option>
+          <option value="reach">reach a value</option></select>
+          <input id="gs-target" aria-label="Value to reach" placeholder="value" disabled></span>
+        <p class="gs-note" id="gs-note">${metrics.length ? "" : "Run the project once so its metrics " +
+          "are listed, or type one as label.port.field. "}A golden-section search on the engine:
+          at most 24 runs, to within one step of the parameter. The value found is applied to the
+          block, and ctrl+Z takes it back.</p>
+        <span></span>
+        <div class="dialog-actions"><button type="submit" class="primary" id="gs-run">Search</button></div>
+      </form>`);
+    const fillParams = () => {
+      const chosen = nodeById($("#gs-node").value);
+      $("#gs-param").innerHTML = numericParams(chosen.type)
+        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
+      seed();
+    };
+    const seed = () => {
+      const range = rangeFor($("#gs-node").value, $("#gs-param").value);
+      if (!range) return;
+      $("#gs-low").value = fmt(range[0]);
+      $("#gs-high").value = fmt(range[1]);
+    };
+    $("#gs-node").addEventListener("change", fillParams);
+    $("#gs-param").addEventListener("change", seed);
+    $("#gs-goal").addEventListener("change", () => {
+      $("#gs-target").disabled = $("#gs-goal").value !== "reach";
+      if (!$("#gs-target").disabled) $("#gs-target").focus();
+    });
+    $("#gs-form").addEventListener("submit", (event) => { event.preventDefault(); runGoalSeek(); });
+    fillParams();
+  }
+
+  async function runGoalSeek() {
+    const node = $("#gs-node").value, parameter = $("#gs-param").value;
+    const low = Number($("#gs-low").value), high = Number($("#gs-high").value);
+    const metric = $("#gs-metric").value.trim();
+    const mode = $("#gs-goal").value;
+    const note = $("#gs-note");
+    const refuse = (text) => { note.textContent = text; flashHint(text); };
+    if (!Number.isFinite(low) || !Number.isFinite(high) || !(high > low)) {
+      refuse("the range needs two numbers, the second larger"); return;
+    }
+    if (metric.split(".").length < 3) { refuse("the metric is label.port.field"); return; }
+    let goal = mode;
+    if (mode === "reach") {
+      goal = Number($("#gs-target").value);
+      if ($("#gs-target").value.trim() === "" || !Number.isFinite(goal)) {
+        refuse("type the value to reach"); return;
+      }
+    }
+    /* One step of the parameter, as the inspector's arrows step it. */
+    const tolerance = stepFor(Number(param(node, parameter)) || Math.max(Math.abs(low), Math.abs(high)));
+    const button = $("#gs-run");
+    button.disabled = true;
+    button.textContent = "searching…";
+    kernel(`goal seek on ${node}.${parameter}…`);
+    const started = performance.now();
+    let result;
+    try {
+      result = await callApi("/api/goal-seek", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          project: PROJECT, axis: { node, parameter, low, high }, metric, goal, tolerance
+        })
+      });
+    } catch (error) {
+      kernel("engine ready");
+      refuse(`goal seek refused: ${error.message}`);
+      logLine("—", `goal seek refused: ${error.message}`, "fail");
+      if (error.detail) logLine("", error.detail, "warn");
+      button.disabled = false;
+      button.textContent = "Search";
+      return;
+    }
+    const seconds = (performance.now() - started) / 1000;
+    kernel("engine ready");
+    if (helpDialog.open) helpDialog.close();
+    SWEEP.goal = result;
+    /* Rounded to the search's own resolution: digits finer than the step it
+       searched to are not something it found. */
+    const decimals = Math.max(0, Math.min(12, 1 - Math.floor(Math.log10(tolerance))));
+    const value = Number(result.value.toFixed(decimals));
+    logLine("0.000", `goal seek ${node}.${parameter} in [${fmt(low)}, ${fmt(high)}] for ` +
+                     `${metric} ${typeof goal === "number" ? `= ${fmt(goal)}` : goal}`, "ok");
+    result.path.forEach((p, i) =>
+      logLine("", `${i + 1}: ${node}.${parameter} = ${readoutNumber(p.value)} → ${readoutNumber(p.metric)}`));
+    logLine(seconds.toFixed(3), `${result.converged ? "settled" : "stopped at its budget"} on ` +
+            `${node}.${parameter} = ${readoutNumber(value)} (${metric} = ` +
+            `${readoutNumber(result.measured)}) after ${result.path.length} runs`,
+            result.converged ? "ok" : "warn");
+    const twoAxes = SWEEP.axes && SWEEP.axes.length === 2;
+    if (twoAxes || !SWEEP.points || !goalPathFor(SWEEP.axis, SWEEP.metric).length) {
+      showGoalAsSweep(result);
+    }
+    applyParamEdit(node, parameter, value);
+    flashHint(`${node}.${parameter} = ${readoutNumber(value)} — ctrl+Z takes it back`);
+    showTab("sens");
+    drawSweep();
   }
 
   /* ---------- Run ----------------------------------------------------------
@@ -48628,7 +50810,12 @@ verdict, and DESIGN.md
         });
       }
       const seconds = (performance.now() - started) / 1000;
+      /* Nothing in History is on screen until recordRun() names this run, so
+         the pinned one is compared with it from the first draw. */
+      SESSION.viewing = null;
+      SESSION.shownRun = null;
       applyRun(payload, seconds);
+      recordRun(payload, seconds);
       kernel("engine ready");
       $("#sb-time").textContent = `last run ${seconds.toFixed(2)} s`;
       /* Through the canvas hint, which is a polite live region: someone not
@@ -48676,6 +50863,7 @@ verdict, and DESIGN.md
     SESSION.live = true;
     SESSION.hasRun = true;
     SESSION.results = payload.results;
+    SESSION.context = payload.context;
     const at = (id, port) => (payload.results[id] || {})[port];
 
     /* Block captions that a measurement can fill in truthfully. */
@@ -48744,36 +50932,7 @@ verdict, and DESIGN.md
        count reading "undefined / undefined" — that one at least was visible. */
     clearReadouts();
 
-    /* Found by kind, not by block label: which analyser a link happens to
-       contain is the link's business, and a graph someone built themselves will
-       not have blocks called "vsa" and "ber". */
-    const allOfKind = (kind) => {
-      const found = [];
-      for (const ports of Object.values(payload.results)) {
-        for (const value of Object.values(ports)) if (value.kind === kind) found.push(value);
-      }
-      return found;
-    };
-    const measured = (kind) => allOfKind(kind)[0] || null;
-
-    /* A link may carry more than one constellation analyser, and they are not
-       interchangeable. One on the recovered symbols measures modulation
-       quality; one after a decision device sees points sitting exactly on the
-       constellation and reports an EVM of zero however bad the link is — its
-       own docstring says so. Taking the first found gave the dock that zero.
-       The largest EVM is the one actually looking at the signal. */
-    const soft = allOfKind("constellation_measurement")
-      .reduce((best, m) => (best === null || m.evm > best.evm ? m : best), null);
-    const hard = measured("eye_measurement");
-    const power = measured("power");
-
-    /* The power the strip reports is the *last* meter in graph order -- the one
-       nearest the receiver, which is the reading a link is judged by. */
-    const lastPower = PROJECT.nodes
-      .filter((n) => n.type === "PowerMeter")
-      .map((n) => Object.values(payload.results[n.id] || {}).find((v) => v.kind === "power"))
-      .filter((v) => v && v.power_dbm !== null)
-      .pop() || null;
+    const { soft, hard, power, lastPower } = measuredOf(payload, PROJECT.nodes);
 
     if (soft) {
       $("#c-mer").textContent = soft.mer_db === null ? "∞" : soft.mer_db.toFixed(2) + " dB";
@@ -48839,13 +50998,11 @@ verdict, and DESIGN.md
        off the displayed curve: that would move with the analyser's
        resolution setting, and OSNR is defined in a fixed reference
        bandwidth of its own. */
-    const osnrBlock = PROJECT.nodes.find((n) => n.type === "OSNRMeter");
-    const osnrPorts = osnrBlock && payload.results[osnrBlock.id];
-    const osnrValue = osnrPorts && Object.values(osnrPorts)
-      .find((v) => v.kind === "scalar");
-    SESSION.plots.osnr = osnrValue ? osnrValue.value : null;
+    SESSION.plots.osnr = measuredOf(payload, PROJECT.nodes).osnr;
 
-    renderMetricStrip(metricStrip({ soft, hard, osnr: SESSION.plots.osnr, power: lastPower }));
+    renderMetricStrip(metricStrip({ soft, hard, osnr: SESSION.plots.osnr, power: lastPower }),
+                      pinnedStrip());
+    fillEyeEngine(hard, payload.context);
     markProvenance();
     logRun(payload, seconds);
     for (const id of SESSION.unconverged || []) {

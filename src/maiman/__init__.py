@@ -19,6 +19,7 @@ goes through it: if a feature is not reachable from here, it does not exist.
 
 from __future__ import annotations
 
+from .analysis import theoretical_ber
 from .component import BoolParam, Component, Param, Port, PortGroup, PortType
 from .context import SimulationContext
 from .graph import CycleError, Graph, GraphError, Results
@@ -32,7 +33,7 @@ from .netlist import (
     parse_netlist,
 )
 from .pdk import PDK, PDKError, load_pdk, pdk_from_dict
-from .project import ProjectError, load, save
+from .project import ProjectError, load, save, to_python
 from .registry import UnknownComponentError, manifests, registered_names
 from .signals import (
     Band,
@@ -46,7 +47,7 @@ from .signals import (
     OpticalSignal,
     PowerReading,
 )
-from .sweep import SweepPoint, SweepResult, sweep
+from .sweep import GoalSeekResult, SweepPoint, SweepResult, goal_seek, sweep
 from .transient import (
     METASTABLE_LIFETIME,
     ControlledTransient,
@@ -86,6 +87,7 @@ __all__ = [
     "EyeHistogram",
     "EyeMeasurement",
     "GainTransient",
+    "GoalSeekResult",
     "Graph",
     "GraphError",
     "LaserParameters",
@@ -114,6 +116,7 @@ __all__ = [
     "controlled_gain_transient",
     "effective_time_constant",
     "gain_transient",
+    "goal_seek",
     "integrate_rate_equations",
     "load",
     "load_netlist",
@@ -135,6 +138,8 @@ __all__ = [
     "spectral_n_sp",
     "step_schedule",
     "sweep",
+    "theoretical_ber",
+    "to_python",
 ]
 
 # Importing the built-in library is what registers it: a component becomes

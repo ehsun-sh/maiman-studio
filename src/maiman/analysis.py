@@ -15,6 +15,7 @@ import math
 import numpy as np
 
 from .modulation import (
+    ber_pam,
     ber_qam,
     error_vector_magnitude,
     indices_to_bits,
@@ -258,6 +259,79 @@ def ber_from_q(q: float) -> float:
     return 0.5 * math.erfc(q / math.sqrt(2.0))
 
 
+#: Formats :func:`theoretical_ber` knows, by name, and the bits each symbol carries.
+_QAM_FORMATS = {"bpsk": 1, "qpsk": 2, "8qam": 3, "16qam": 4, "32qam": 5, "64qam": 6, "256qam": 8}
+_PAM_FORMATS = {"pam4": 4, "pam8": 8}
+
+
+def theoretical_ber(
+    format: str,
+    *,
+    q: float | None = None,
+    snr_db: float | None = None,
+    osnr_db: float | None = None,
+    symbol_rate: float | None = None,
+    polarizations: int = 2,
+) -> float:
+    """The closed-form BER a format reaches, for the curve a measurement is read against.
+
+    One entry point over the relations the engine already tests against counted
+    errors, so an interface that draws a theory curve asks for it here rather
+    than carrying a second copy of an error function:
+
+    * ``"ook"`` (or ``"nrz"``) from a Q-factor: :func:`ber_from_q`;
+    * ``"pam4"``, ``"pam8"`` from the symbol SNR: :func:`maiman.modulation.ber_pam`;
+    * ``"bpsk"``, ``"qpsk"``, ``"16qam"``, ``"64qam"``, ``"256qam"`` (and the
+      rectangular 8- and 32-QAM) from the symbol SNR, or from an OSNR with the
+      symbol rate it was measured at: :func:`maiman.modulation.ber_qam`.
+
+    Gray coding and Gaussian noise are assumed throughout, which is what makes
+    these the floor a real link is measured against rather than a prediction of
+    it.
+    """
+    name = format.strip().lower()
+    if name in ("ook", "nrz"):
+        if q is None:
+            raise ValueError("on-off keying is read from a Q-factor: pass q")
+        return ber_from_q(q)
+    if osnr_db is not None:
+        if symbol_rate is None:
+            raise ValueError("an OSNR needs the symbol rate it applies to: pass symbol_rate")
+        snr_db = snr_from_osnr(osnr_db, symbol_rate=symbol_rate, polarizations=polarizations)
+    if snr_db is None:
+        raise ValueError(f"{format} is read from the symbol SNR: pass snr_db or osnr_db")
+    snr = 10.0 ** (snr_db / 10.0)
+    if name in _PAM_FORMATS:
+        return ber_pam(snr, _PAM_FORMATS[name])
+    if name in _QAM_FORMATS:
+        return ber_qam(snr, _QAM_FORMATS[name])
+    known = sorted(["ook", *_PAM_FORMATS, *_QAM_FORMATS])
+    raise ValueError(f"no closed form for {format!r}; known formats: {', '.join(known)}")
+
+
+def eye_opening(grid: np.ndarray, bits: np.ndarray, *, sigmas: float = 3.0) -> tuple[float, float]:
+    """Inner eye height at the best instant, and the fraction of a symbol the eye is open.
+
+    The height is the gap between the rails once each is widened by ``sigmas``
+    standard deviations -- ``(mu1 - 3 sigma1) - (mu0 + 3 sigma0)`` with the
+    default -- at whichever instant it is largest. The width is the share of
+    the symbol's instants at which that gap is positive, in unit intervals.
+
+    ``grid`` is the waveform cut into symbols, ``(symbols, samples_per_symbol)``,
+    and ``bits`` what each symbol carried. A noiseless rectangular NRZ eye is
+    open the whole symbol at its full swing: height 1, width 1 UI for rails at
+    0 and 1.
+    """
+    if grid.ndim != 2 or grid.shape[0] != bits.shape[0]:
+        raise ValueError("grid must be (symbols, samples_per_symbol) with one bit per symbol")
+    heights = []
+    for column in range(grid.shape[1]):
+        mean_one, std_one, mean_zero, std_zero = rail_statistics(grid[:, column], bits)
+        heights.append((mean_one - sigmas * std_one) - (mean_zero + sigmas * std_zero))
+    gaps = np.asarray(heights, dtype=np.float64)
+    return float(gaps.max()), float(np.count_nonzero(gaps > 0.0) / gaps.shape[0])
+
+
 def q_factor(mean_one: float, std_one: float, mean_zero: float, std_zero: float) -> float:
     """``Q = (mu1 - mu0) / (sigma1 + sigma0)``."""
     spread = std_one + std_zero
@@ -436,6 +510,7 @@ def measure_eye(
     threshold = optimal_threshold(mean_one, std_one, mean_zero, std_zero)
     decided = (grid[:, offset] > threshold).astype(np.uint8)
     errors = int(np.count_nonzero(decided != bits))
+    height, width = eye_opening(grid, bits)
 
     return EyeMeasurement(
         q_factor=q,
@@ -447,6 +522,8 @@ def measure_eye(
         sample_offset=offset,
         bits_evaluated=int(bits.shape[0]),
         errors=errors,
+        eye_height=height,
+        eye_width_ui=width,
     )
 
 

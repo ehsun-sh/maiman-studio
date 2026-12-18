@@ -43,6 +43,26 @@ A `SweepResult` holds every point in sweep order. Two accessors cover almost eve
 Each `SweepPoint` also carries its `values` and the full `Results` of every run, for anything the
 accessors do not reach.
 
+## Goal seek
+
+When the question is not "what does the curve look like" but "where does it reach 1e-3",
+`goal_seek` searches one parameter for it instead of sweeping a grid:
+
+```python
+from maiman import goal_seek
+
+found = goal_seek(
+    link, ("tx", "power"), lambda results: results.port("ber", "out").q_db,
+    low=-25.0, high=-10.0, goal=15.6,
+)
+found.value, found.metric, found.converged, found.path
+```
+
+`goal` is `"max"`, `"min"` or a number to reach. It is a golden-section search: the bracket
+shrinks by 0.618 a run, so `max_evaluations=24` narrows it ten-thousandfold, and it stops early at
+`tolerance` (a thousandth of the range by default). It finds *a* best point, assuming one peak or
+one crossing in the range; a metric with two needs a sweep first to say which bracket to search.
+
 ## Parallel points, and why the answer does not know
 
 `workers=4` runs four points at a time, each on its own deep copy of the graph; `workers=None` picks

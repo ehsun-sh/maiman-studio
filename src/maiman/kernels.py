@@ -823,7 +823,10 @@ def _power_rate(fields: Sequence[np.ndarray], omega: np.ndarray) -> np.ndarray:
     frequency it would alias and come back with the wrong sign.
     """
     xp = array_module(*fields)
-    return sum(2.0 * xp.real(xp.conj(f) * xp.fft.ifft(1j * omega * xp.fft.fft(f))) for f in fields)
+    total = 2.0 * xp.real(xp.conj(fields[0]) * xp.fft.ifft(1j * omega * xp.fft.fft(fields[0])))
+    for f in fields[1:]:
+        total = total + 2.0 * xp.real(xp.conj(f) * xp.fft.ifft(1j * omega * xp.fft.fft(f)))
+    return total
 
 
 def _power_per_axis(fields: Sequence[np.ndarray], axis: Sequence[int]) -> dict[int, np.ndarray]:

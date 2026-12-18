@@ -121,9 +121,42 @@ run has no honest one.
 so the engine finishes and its answer is discarded, and the log says so in those words.
 
 **Numbers say where they came from.** A badge in the results dock reads *live* when they came from
-this session's last run, *stale — graph edited* when the graph has changed since, and *reference*
-when they came from the run baked into the file. The page also opens straight off disk with nothing
-running, which is how it should be read if you only want to look.
+this session's last run, *stale — graph edited* when the graph has changed since, *history — run 7*
+when a run has been put back from History, and *reference* when they came from the run baked into
+the file. The page also opens straight off disk with nothing running, which is how it should be
+read if you only want to look.
+
+**Every run is kept.** The History tab lists this session's runs, newest first, each with its
+metric strip: up to twenty, or fewer when the runs are large (a grating's spectra are a megabyte a
+run). Each row has four buttons:
+
+- **Pin** makes that run the one the live run is compared with. Spectra and scope traces from the
+  pinned run are drawn under the live ones, dashed and grey, and named *pinned · osa* in the bar
+  above the plot; an eye or a constellation gets a second tile beside the live one, because two
+  densities on one axis cannot be read. Each figure in the metric strip shows its change beneath
+  it, green when it moved the right way for that figure (lower EVM and BER, higher Q, SNR and
+  OSNR). **View → Compare with pinned run** turns the comparison off without unpinning.
+- **Restore** puts that run's project back on the canvas and its plots in the dock, without moving
+  the view. It is one edit: ctrl+Z puts back what was there.
+- **Diff** lists what changed between that run's project and the one open now, as
+  `fib.length: 80 → 120 km`, blocks added and removed, and wires.
+- **×** forgets it.
+
+History lives in the tab and is not saved: a run is cheap to repeat, and the project file is what
+is kept. **File → New** asks before clearing it.
+
+**Plots can be read.** Hover a spectrum, scope trace, S-matrix or sweep for a crosshair and the
+reading at the nearest sample, in the axes' units. Click to drop a marker (two at most; the panel
+shows both and the difference between them), and with the plot focused ←/→ move the latest one a
+sample at a time. Shift+wheel zooms the x axis about the pointer; a double-click puts it back. A
+reading is always a sample the engine sent, never a value between two, so it can be found in the
+exported data. The eye has four cursors instead, two instants and two levels, dragged where they
+are wanted, with ΔT and ΔI beside them and the eye's height and width as the BER analyser measured
+them (`eye_height`, `eye_width_ui`).
+
+**The dock can be as large as the plot needs.** Drag its top edge (or focus the edge and use the
+arrow keys); the height is kept for the tab. ⤢ or ctrl+shift+M gives the results the whole window
+and Escape puts the canvas back.
 
 ## Sweeps
 
@@ -137,6 +170,44 @@ whose EVM is zero at every point.
 
 The endpoint sends back numbers, not pictures: seven points of a coherent link is 6 kB. The server
 runs four points at a time; see [Sweeps](sweeps.md) for why the answer does not depend on that.
+
+**+ axis** adds a second parameter, and the sweep becomes a surface: every pair of values, drawn
+as a heatmap with the best cell ringed and tabulated as a grid. The colour runs from grey to the
+optical hue with the metric (on a log scale when it spans decades), and is not the density ramp the
+eye uses, because a heatmap cell is a measurement and not a count. 256 cells at most.
+
+**A BER curve can be read against theory.** When the plotted metric is a bit error rate and the
+analyser that reported it also reported the SNR or Q it was measured at, *Theory, from the engine*
+draws the closed form for the run's format (OOK from Q; PAM4, PAM8 and BPSK to 256-QAM from the
+symbol SNR) at each point's measured operating point. The curve is the engine's
+`theoretical_ber`, asked for over `POST /api/theory`; the page computes none of it.
+
+**Simulate → Goal seek…** searches one parameter, between two values, for the value that maximises
+a metric, minimises it, or reaches a target: a golden-section search on the engine, at most 24 runs,
+to within one step of the parameter. The path it took is drawn on the sweep plot, the value found is
+applied to the block, and ctrl+Z takes it back. From Python it is `maiman.goal_seek`.
+
+## Export
+
+Every plot pane has **Export ▾** beside it:
+
+- **SVG** and **PNG (2×)** draw the plot with the same code that draws it on screen, on paper unless
+  *Use current ground* is ticked, because a plot usually leaves for a report. **Copy PNG** puts the
+  picture on the clipboard. The SVG's `<desc>` names the project, the block, when it ran and the
+  engine version.
+- **CSV** writes the trace with a header naming its units (`wavelength_nm`,
+  `power_dbm_per_12.5GHz`); an eye or a constellation writes the histogram with its axes in the
+  first row and column, and a two-axis sweep writes its grid.
+- **JSON** writes the block's reduced result exactly as the engine sent it.
+
+Files are named `<project>-<pane>-<block>-<yyyymmdd-hhmm>`. The ⧉ beside the metric strip copies the
+figures as one tab-separated line, ready for a spreadsheet row.
+
+**File → Export run results (JSON)** writes the whole of the last run with the project it came from,
+the context and the engine version. **File → Export as Python…** shows the project as a script that
+builds the same graph with the same parameters, runs it and prints every measurement, ready to copy
+or download; `maiman export-python project.maiman` writes the same script from the command line.
+It needs the session server, because the engine writes it.
 
 ## The spectrum dock
 
