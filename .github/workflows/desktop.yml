@@ -70,6 +70,17 @@ jobs:
       - name: Install Electron
         run: npm ci
 
+      - name: Check the window opens a project from the command line
+        run: |
+          exe=build/backend/maiman-backend/maiman-backend
+          [ -f "$exe.exe" ] && exe="$exe.exe"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get install -y xvfb >/dev/null
+            xvfb-run -a node smoke.js "$exe" --window
+          else
+            node smoke.js "$exe" --window
+          fi
+
       - name: Package
         run: npm run dist
         env:
