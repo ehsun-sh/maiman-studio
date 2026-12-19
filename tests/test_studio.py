@@ -14,6 +14,7 @@ block on it has somewhere to be drawn.
 from __future__ import annotations
 
 import base64
+import itertools
 import json
 import math
 import re
@@ -1294,7 +1295,9 @@ def test_every_project_the_page_opens_carries_a_lesson() -> None:
         notes = project.get("notes") or {}
         assert notes.get("title") and notes.get("body"), f"{key} has no lesson"
         labels = {node["id"] for node in project["nodes"]}
-        named = set(re.findall(r"\[\[([A-Za-z0-9_\-]+)\]\]", notes["body"]))
+        # `[[run]]` is an action (Phase 4), not a block; the actions are checked
+        # in test_every_lesson_action_names_a_block_and_a_parameter_that_exist.
+        named = set(re.findall(r"\[\[([A-Za-z0-9_\-]+)\]\]", notes["body"])) - {"run"}
         assert named, f"the {key} lesson never points at a block"
         assert named <= labels, f"the {key} lesson names {sorted(named - labels)}"
 
@@ -1353,6 +1356,14 @@ def function_body(name: str) -> str:
     assert f"function {name}(" in text, f"the page has no function {name}"
     rest = text.split(f"function {name}(", 1)[1].split(chr(10) + "  }", 1)[0]
     return f"function {name}({rest}{chr(10)}  }}"
+
+
+#: What the subcircuit helpers read that is not a function: the type name and a
+#: stand-in for the page's string table (only the subcircuit's own name is read).
+SUB_PRELUDE = (
+    'const SUBCIRCUIT = "Subcircuit"; const SUBSTACK = [];'
+    ' const t = (key) => (key === "sub.name" ? "Subcircuit" : key);'
+)
 
 
 def run_js(names: list[str], expression: str, prelude: str = "", **globals_: Any) -> Any:
@@ -1512,8 +1523,9 @@ def test_paste_assigns_fresh_labels_and_one_undo_step() -> None:
         "layout": {"f": {"x": 0, "y": 0}, "f2": {"x": 140, "y": 0}},
     }
     plan = run_js(
-        ["pastePlan", "labelFor"],
+        ["pastePlan", "labelFor", "isSub", "renameInside"],
         'pastePlan(CLIP, ["f", "f2", "f3"], ["a1"], 24, 24)',
+        prelude=SUB_PRELUDE,
         CLIP=clip,
     )
     labels = [n["id"] for n in plan["nodes"]]
@@ -1611,8 +1623,9 @@ def test_the_run_button_counts_the_inputs_the_engine_will_refuse() -> None:
     assert 'id="run-problems"' in text
     assert "showProblems(graphProblems());" in function_body("drawGraph")
     problems = run_js(
-        ["graphProblems"],
+        ["graphProblems", "manifestOf", "isSub", "subManifest", "resolvePort"],
         "graphProblems()",
+        prelude=SUB_PRELUDE,
         PROJECT={
             "nodes": [
                 {"id": "tx", "type": "CWLaser", "params": {}},
@@ -2243,3 +2256,365 @@ def test_a_surface_and_a_goal_seek_are_the_engine_s() -> None:
         "function sweepSeries() { return SWEEP.points.map((p) => ({ y: p.index })); }",
     )
     assert order == [[0, 1, 2], [3, 4, 5]], "the last axis must vary fastest, as the engine runs it"
+
+
+# ---------------------------------------------------------------------------
+# Phase 4: first run, glyphs, wires, arrange, lessons that act, subcircuits
+
+
+def js_const(name: str) -> str:
+    """One of the page's object literals, ``const NAME = {...};``, as JavaScript."""
+    text = studio_text()
+    start = text.index(f"  const {name} = {{")
+    end = text.index(chr(10) + "  };", start) + len(chr(10) + "  };")
+    return text[start:end]
+
+
+def test_every_template_has_a_thumbnail_small_enough_to_carry() -> None:
+    """The Welcome panel shows every example as a picture of its schematic.
+
+    The pictures are baked into the page with the templates, so each one costs
+    every visitor its bytes whether they open the panel or not.
+    """
+    for key, template in embedded()["templates"].items():
+        thumb = template["thumb"]
+        assert thumb.startswith("<svg") and thumb.endswith("</svg>"), key
+        assert len(thumb.encode()) <= 2048, f"{key}'s thumbnail is {len(thumb)} bytes"
+        assert "#" not in thumb, f"{key}'s thumbnail has a colour that is not a token"
+
+
+def test_the_page_draws_a_thumbnail_the_way_the_exporter_does() -> None:
+    """The flagship's picture is drawn in the page; it must match the exported ones."""
+    from export_ui_data import thumbnail
+
+    data = embedded()
+    for key in ("ook-eye", "cwdm4", "zr-dwdm"):
+        project = data["templates"][key]["project"]
+        drawn = run_js(
+            ["roundEven", "thumbnailSvg"],
+            "thumbnailSvg(PROJECT_, MANIFESTS)",
+            "const NODE_W = 116, NODE_H = 52;",
+            PROJECT_=project,
+            MANIFESTS=data["manifests"],
+        )
+        assert drawn == thumbnail(project, data["manifests"]), key
+
+
+def test_the_tour_ends_on_a_number_the_engine_produces() -> None:
+    """The closing card quotes the meter, so it is only as right as the run it read."""
+    data = embedded()
+    project = {
+        "schema_version": 1,
+        "context": data["templates"]["laser-meters"]["project"]["context"],
+        "nodes": [
+            {"id": "laser", "type": "CWLaser", "params": {}},
+            {"id": "fiber", "type": "Fiber", "params": {}},
+            {"id": "meter", "type": "PowerMeter", "params": {}},
+        ],
+        "edges": [
+            {"from": ["laser", "out"], "to": ["fiber", "in"]},
+            {"from": ["fiber", "out"], "to": ["meter", "in"]},
+        ],
+    }
+    results = run_project(project)["results"]
+    reading = results["meter"]["out"]["power_dbm"]
+    text = run_js(
+        ["t", "fmt", "valueOrDefault", "tourClosing"],
+        "tourClosing()",
+        js_const("STRINGS") + " const TOUR_KM = 80, TOUR_ALPHA = 0.2;"
+        " const firstOf = (type) => PROJECT.nodes.find((n) => n.type === type);"
+        " const SESSION = { results: RESULTS };",
+        PROJECT=project,
+        RESULTS=results,
+        DATA={"manifests": data["manifests"]},
+    )
+    assert f"{reading:.2f}".replace("-", "\u2212") + " dBm" in text
+    assert "80 km at 0.2 dB/km costs 16 dB" in text
+    assert round(reading, 2) == -16.0, "the default laser, fibre and loss no longer add up"
+
+
+def test_every_category_has_a_glyph() -> None:
+    categories = {manifest["category"] for manifest in embedded()["manifests"].values()}
+    drawn = js_table("GLYPHS", r'"([^"]+)":')
+    assert categories <= drawn, f"no glyph: {sorted(categories - drawn)}"
+    assert "Subcircuit" in drawn
+
+
+def test_a_long_name_takes_two_lines_and_a_taller_card() -> None:
+    lines = run_js(
+        ["wrapTitle"],
+        "[wrapTitle('Fiber'), wrapTitle('Mach-Zehnder Modulator'),"
+        " wrapTitle('Optical Spectrum Analyzer With A Long Tail'),"
+        " wrapTitle('Supercalifragilistic')]",
+    )
+    assert lines[0] == ["Fiber"]
+    assert lines[1] == ["Mach-Zehnder", "Modulator"]
+    assert len(lines[2]) == 2 and lines[2][1].endswith("\u2026") and len(lines[2][1]) <= 14
+    assert lines[3] == ["Supercalifragi", "listic"]
+    tall = run_js(
+        ["wrapTitle", "nodeHeight"],
+        "[nodeHeight({type: 'Fiber'}), nodeHeight({type: 'MachZehnderModulator'})]",
+        "const NODE_H = 52, TALL_H = 64;"
+        " const manifestOf = (n) => ({Fiber: {name: 'Fiber'},"
+        " MachZehnderModulator: {name: 'Mach-Zehnder Modulator'}})[n.type];",
+    )
+    assert tall == [52, 64]
+    assert "nodeHeight(" in function_body("portPos"), "wires would miss the dots on a tall card"
+
+
+def test_the_card_sheds_detail_as_the_canvas_zooms_out() -> None:
+    levels = run_js(
+        ["lodLevel"],
+        "[100, 60, 55, 54, 35, 34, 20].map((z) => lodLevel(z))",
+        "const LOD_CAPTION = 55, LOD_TITLE = 35;",
+    )
+    assert levels == [2, 2, 2, 1, 1, 0, 0]
+    assert "const LOD_CAPTION = 55, LOD_TITLE = 35;" in studio_text()
+
+
+def test_an_orthogonal_wire_bends_at_right_angles_and_bridges_what_it_crosses() -> None:
+    routes = run_js(
+        ["orthogonalPoints"],
+        "[orthogonalPoints({x: 0, y: 10}, {x: 100, y: 10}, 40),"
+        " orthogonalPoints({x: 0, y: 10}, {x: 100, y: 50}, 80),"
+        " orthogonalPoints({x: 200, y: 10}, {x: 0, y: 90}, 120)]",
+    )
+    straight, step, back = routes
+    assert straight == [{"x": 0, "y": 10}, {"x": 100, "y": 10}]
+    assert [p["x"] for p in step] == [0, 50, 50, 100]
+    for route in routes:
+        for p, q in itertools.pairwise(route):
+            assert p["x"] == q["x"] or p["y"] == q["y"], "a diagonal segment"
+    assert max(p["y"] for p in back) > 120, "a backward wire must pass under the cards"
+    path = run_js(
+        ["orthogonalPath"],
+        "[orthogonalPath([{x: 0, y: 10}, {x: 100, y: 10}], [[{x: 50, y: 0}, {x: 50, y: 30}]]),"
+        " orthogonalPath([{x: 0, y: 10}, {x: 100, y: 10}], []),"
+        " orthogonalPath([{x: 0, y: 10}, {x: 50, y: 10}, {x: 50, y: 60}, {x: 100, y: 60}])]",
+    )
+    bridged, plain, bent = path
+    assert bridged.count(" A") == 1 and "L44 10 A6 6 0 0 1 56 10" in bridged
+    assert " A" not in plain
+    assert bent.count(" Q") == 2, "each bend is a rounded corner"
+
+
+def test_arrange_places_every_block_and_keeps_every_wire() -> None:
+    """Arrange moves blocks and nothing else; on the flagship, no two share a place."""
+    data = embedded()
+    flagship = data["project"]
+    looped = flagship["edges"] + [
+        {"from": [flagship["nodes"][-1]["id"], "x"], "to": [flagship["nodes"][0]["id"], "y"]}
+    ]
+    for edges in (flagship["edges"], looped):
+        placed = run_js(
+            ["arrangeLayout"],
+            "arrangeLayout(NODES, EDGES, {})",
+            "const ARRANGE_X = 160, ARRANGE_Y = 80;",
+            NODES=flagship["nodes"],
+            EDGES=edges,
+        )
+        assert set(placed) == {n["id"] for n in flagship["nodes"]}
+        spots = {(p["x"], p["y"]) for p in placed.values()}
+        assert len(spots) == len(placed), "two blocks arranged onto one spot"
+        for edge in flagship["edges"]:
+            assert placed[edge["from"][0]]["x"] < placed[edge["to"][0]]["x"], edge
+    arrange = function_body("arrangeByFlow")
+    assert "Object.assign(LAYOUT, arrangeLayout(" in arrange
+    assert "PROJECT.edges =" not in arrange and "snapshot()" in arrange, "arrange is undoable"
+
+
+def lesson_actions(project: dict[str, Any]) -> list[str]:
+    body = (project.get("notes") or {}).get("body", "")
+    return [a for a in re.findall(r"\[\[([^\]]+)\]\]", body) if a == "run" or "=" in a]
+
+
+def test_every_lesson_action_names_a_block_and_a_parameter_that_exist() -> None:
+    """A lesson button that names a block the project does not have does nothing.
+
+    Parsed by the page's own parser, then checked against the project it sits in
+    and the live manifests: the block exists, the parameter is one of its own,
+    and the value is the parameter's kind and inside its range.
+    """
+    data = embedded()
+    projects = {"(the page's own)": data["project"]}
+    projects.update({key: t["project"] for key, t in data["templates"].items()})
+    raw = sorted({a for p in projects.values() for a in lesson_actions(p)})
+    readings = run_js(["parseLessonAction"], "RAW.map(parseLessonAction)", RAW=raw)
+    parsed = dict(zip(raw, readings, strict=True))
+    catalogue = manifests()
+    seen = 0
+    for key, project in projects.items():
+        types = {node["id"]: node["type"] for node in project["nodes"]}
+        for text in lesson_actions(project):
+            action = parsed[text]
+            assert action is not None, f"{key}: [[{text}]] is not an action the page reads"
+            seen += 1
+            if action["kind"] == "run":
+                continue
+            assert action["label"] in types, f"{key}: [[{text}]] names no block"
+            spec = catalogue[types[action["label"]]]["parameters"].get(action["param"])
+            assert spec is not None, f"{key}: [[{text}]] names no parameter"
+            if action["kind"] == "set":
+                values = [action["value"]]
+            else:
+                values = [action["from"], action["to"]]
+            for value in values:
+                assert isinstance(value, bool) == (spec["type"] == "bool"), f"{key}: [[{text}]]"
+                if isinstance(value, bool):
+                    continue
+                low, high = spec.get("min"), spec.get("max")
+                assert low is None or value >= low, f"{key}: [[{text}]] is under {low}"
+                assert high is None or value <= high, f"{key}: [[{text}]] is over {high}"
+    assert seen > 30
+
+
+def test_the_early_lessons_act_rather_than_describe() -> None:
+    """Phases 1 and 2 are where a reader learns by doing; each says how, in buttons."""
+    for key, template in embedded()["templates"].items():
+        if template["title"].split(".")[0] not in {"1", "2"}:
+            continue
+        actions = lesson_actions(template["project"])
+        assert actions, f"{key}'s lesson has nothing to press"
+        assert "run" in actions, f"{key}'s lesson never says to run it again"
+
+
+def test_what_s_new_is_this_version_s_notes() -> None:
+    from export_ui_data import whats_new
+
+    import maiman
+
+    notes = embedded()["whatsNew"]
+    assert notes["version"] == maiman.__version__
+    assert notes == whats_new()
+    assert notes["body"], f"docs/releases.md has no section for {maiman.__version__}"
+    assert "pip install" not in notes["body"]
+
+
+def test_the_new_parts_say_their_words_through_the_string_table() -> None:
+    """Welcome, tour, crumbs, arrange and subcircuits read their sentences from STRINGS.
+
+    The rest of the page has not moved yet (DESIGN.md says so); this keeps the
+    parts that did from sliding back.
+    """
+    for name in (
+        "buildWelcome",
+        "showWhatsNew",
+        "showCrumbs",
+        "arrangeByFlow",
+        "groupSelection",
+        "ungroupSelection",
+        "runLessonAction",
+        "tourClosing",
+    ):
+        body = function_body(name)
+        assert 't("' in body, f"{name} says nothing through t()"
+        assert not re.search(r"flashHint\(\s*[`\"']", body), f"{name} has a sentence of its own"
+    table = js_const("STRINGS")
+    used = set(re.findall(r"\bt\(\"([a-z.]+)\"", studio_text()))
+    defined = set(re.findall(r'^\s*"([a-z.]+)":', table, re.M))
+    assert used <= defined, f"no sentence for {sorted(used - defined)}"
+
+
+def group_ook(ids: list[str]) -> dict[str, Any]:
+    data = embedded()
+    project = data["templates"]["ook-eye"]["project"]
+    layout = {n["id"]: n["ui"] for n in project["nodes"] if "ui" in n}
+    grouped: dict[str, Any] = run_js(
+        ["isSub", "resolvePort", "subManifest", "groupNodes"],
+        "groupNodes(PROJECT_.nodes, PROJECT_.edges, LAYOUT, IDS, 'sub')",
+        SUB_PRELUDE,
+        PROJECT_=project,
+        LAYOUT=layout,
+        IDS=ids,
+        DATA={"manifests": data["manifests"]},
+    )
+    return {**project, "nodes": grouped["nodes"], "edges": grouped["edges"]}
+
+
+def test_a_group_made_on_the_canvas_runs_to_the_same_numbers() -> None:
+    """Grouping is a drawing change: the engine flattens it back, labels and noise intact."""
+    project = embedded()["templates"]["ook-eye"]["project"]
+    grouped = group_ook(["fib", "pin", "lpf"])
+    sub = next(n for n in grouped["nodes"] if n["type"] == "Subcircuit")
+    assert sub["ports"]["inputs"] == {"fib.in": ["fib", "in"]}
+    assert sub["ports"]["outputs"] == {"lpf.out": ["lpf", "out"]}
+    assert run_project(grouped)["results"] == run_project(project)["results"]
+
+
+def test_an_input_left_unfed_inside_a_group_is_exposed() -> None:
+    grouped = group_ook(["mzm", "fib"])
+    sub = next(n for n in grouped["nodes"] if n["type"] == "Subcircuit")
+    assert set(sub["ports"]["inputs"]) == {"mzm.electrical_in", "mzm.optical_in"}
+
+
+def test_ungroup_puts_back_what_group_took() -> None:
+    data = embedded()
+    project = data["templates"]["ook-eye"]["project"]
+    layout = {n["id"]: n["ui"] for n in project["nodes"]}
+    back = run_js(
+        ["isSub", "resolvePort", "subManifest", "groupNodes", "ungroupNode"],
+        "(() => { const g = groupNodes(P.nodes, P.edges, LAYOUT, ['fib', 'pin', 'lpf'], 'sub');"
+        " const layout = { ...LAYOUT, sub: g.at };"
+        " return ungroupNode(g.nodes, g.edges, layout, 'sub'); })()",
+        SUB_PRELUDE,
+        P=project,
+        LAYOUT=layout,
+        DATA={"manifests": data["manifests"]},
+    )
+
+    def strip(nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return sorted(({k: v for k, v in n.items() if k != "ui"} for n in nodes), key=str)
+
+    assert strip(back["nodes"]) == strip(project["nodes"])
+    assert sorted(back["edges"], key=str) == sorted(project["edges"], key=str)
+    for label in ("fib", "pin", "lpf"):
+        assert back["layout"][label] == {k: round(v) for k, v in layout[label].items()}
+
+
+def test_a_pasted_subcircuit_gets_labels_of_its_own() -> None:
+    """Labels seed the noise, so a copy that kept them would be the same noise twice."""
+    sub = {
+        "id": "sub",
+        "type": "Subcircuit",
+        "params": {},
+        "subgraph": {
+            "nodes": [
+                {"id": "fib", "type": "Fiber", "params": {}},
+                {"id": "pin", "type": "PINPhotodiode", "params": {}},
+            ],
+            "edges": [{"from": ["fib", "out"], "to": ["pin", "in"]}],
+        },
+        "ports": {"inputs": {"fib.in": ["fib", "in"]}, "outputs": {"pin.out": ["pin", "out"]}},
+    }
+    copy = run_js(
+        ["isSub", "labelFor", "renameInside"],
+        "renameInside(SUB, new Set(['sub', 'fib', 'pin']))",
+        SUB_PRELUDE,
+        SUB=sub,
+        DATA={"manifests": manifests()},
+    )
+    labels = {n["id"] for n in copy["subgraph"]["nodes"]}
+    assert labels.isdisjoint({"fib", "pin"})
+    assert copy["ports"]["inputs"]["fib.in"][0] in labels
+    assert copy["subgraph"]["edges"][0]["from"][0] in labels
+
+
+def test_the_desktop_app_opens_files_through_a_narrow_bridge() -> None:
+    desktop = ROOT / "desktop"
+    preload = (desktop / "preload.js").read_text(encoding="utf-8")
+    main = (desktop / "main.js").read_text(encoding="utf-8")
+    package = json.loads((desktop / "package.json").read_text(encoding="utf-8"))
+    assert 'exposeInMainWorld("maimanDesktop"' in preload
+    assert 'require("fs")' not in preload, "the page must not get the filesystem itself"
+    assert "contextIsolation: true" in main and "nodeIntegration: false" in main
+    assert '"maiman:open-path"' in main and ".maiman" in main
+    assert "confirmQuit" in main and "window.maimanStudio" in studio_text()
+    assert "preload.js" in package["build"]["files"]
+    assert package["build"]["fileAssociations"][0]["ext"] == "maiman"
+
+
+def test_a_first_visit_opens_the_welcome_and_a_reload_restores_the_work() -> None:
+    start = function_body("startupWelcome")
+    assert "sessionStorage" in start and "readAutosave()" in start
+    assert start.index("visited") < start.index("openWelcome()")
+    assert 'if (startupWelcome() !== "restored") offerRecovery();' in studio_text()
