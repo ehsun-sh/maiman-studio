@@ -62,7 +62,7 @@ def test_every_example_is_the_file_its_script_writes(key: str) -> None:
 
 @pytest.mark.parametrize("key", sorted(sensing.EXAMPLES))
 def test_every_lesson_points_only_at_blocks_on_its_canvas(key: str) -> None:
-    named = set(re.findall(r"\[\[([A-Za-z0-9_\-]+)\]\]", lessons.NOTES[key]["body"]))
+    named = set(re.findall(r"\[\[([A-Za-z0-9_\-]+)\]\]", lessons.NOTES[key]["body"])) - {"run"}
     assert named, f"{key}'s lesson never points at a block"
     assert named <= set(sensing.EXAMPLES[key][1])
 

@@ -889,9 +889,14 @@ $Q = 6$ is the classic target: a BER of about $10^{-9}$.
 
 ## Try this
 
-- Stretch [[fib]] to 60, 80 and 100 km. Does the eye lose height first, or width?
-- Lower the power of [[tx]] until errors appear. That power is the receiver's sensitivity.
-- Narrow [[lpf]] to 3 GHz. Less noise gets through, but neighbouring bits start to overlap.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Stretch [[fib]] to 60, 80 and 100 km: [[fib.length=60]] [[fib.length=80]] [[fib.length=100]].
+  Does the eye lose height first, or width?
+- Lower the power of [[tx]] until errors appear, [[sweep:tx.power=-30..0]]. That power is the
+  receiver's sensitivity.
+- Narrow [[lpf]] to 3 GHz, [[lpf.bandwidth=3]]. Less noise gets through, but neighbouring bits
+  start to overlap.
 """.strip(),
     },
     "wdm_osa": {
@@ -1097,9 +1102,13 @@ $$\Delta\lambda \approx \frac{\lambda^2}{c}\,\Delta\nu \quad\Rightarrow\quad 12.
 
 ## Try this
 
-- Set [[laser]] to +3 dBm. What do the two meters read, in mW?
-- Widen the resolution bandwidth of [[osa]] to 50 GHz. The line gets wider; does it get taller?
-- Change [[att]] to 10 dB, then 20 dB. Each 10 dB is a factor of ten.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Set [[laser]] to +3 dBm, [[laser.power=3]]. What do the two meters read, in mW?
+- Widen the resolution bandwidth of [[osa]] to 50 GHz, [[osa.resolution_bandwidth=50]]. The line
+  gets wider; does it get taller?
+- Change [[att]] to 10 dB, then 20 dB: [[att.attenuation=10]] [[att.attenuation=20]]. Each 10 dB
+  is a factor of ten.
 """.strip(),
     },
     "loss_budget": {
@@ -1137,8 +1146,11 @@ falls 5 dB every 25 km, from −1 dBm (the connectors alone) to −21 dBm:
 
 ## Try this
 
-- At 1310 nm fibre loses about 0.35 dB/km. Change [[span]]'s attenuation and find the length
-  that leaves −20 dBm.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- At 1310 nm fibre loses about 0.35 dB/km. Set [[span]]'s attenuation to that,
+  [[span.attenuation=0.35]], and sweep its length to find what leaves −20 dBm:
+  [[sweep:span.length=0..60]].
 - Add a 1:8 splitter: how much shorter must the fibre be for the same received power?
 """.strip(),
     },
@@ -1184,8 +1196,11 @@ falls to the null at 4 V and comes back at 8 V: the cosine is periodic in $2V_\p
 
 ## Try this
 
-- Lower the extinction ratio of [[mzm]] to 15 dB. Which bias points move?
-- Set $V_\pi$ to 2 V and find the new quadrature point.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Lower the extinction ratio of [[mzm]] to 15 dB, [[mzm.extinction_ratio=15]], and sweep the bias
+  again, [[sweep:bias.voltage=0..8]]. Which bias points move?
+- Set $V_\pi$ to 2 V, [[mzm.v_pi=2]], and find the new quadrature point.
 """.strip(),
     },
     "pulse_spreading": {
@@ -1225,8 +1240,12 @@ the pulse widens its peak falls by the same factor.
 
 ## Try this
 
-- Halve the width of [[pulse]] to 5 ps. $L_D$ falls four times: how wide is it after 10 km?
-- Set [[fibre_b]]'s dispersion to −17. What does [[after_10km]] show, and why?
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Halve the width of [[pulse]] to 5 ps, [[pulse.width=5]]. $L_D$ falls four times: how wide is it
+  after 10 km?
+- Set [[fibre_b]]'s dispersion to −17, [[fibre_b.dispersion=-17]]. What does [[after_10km]] show,
+  and why?
 - Tick *Show instantaneous frequency* in the Scope tab: dispersion leaves the pulse chirped. In standard fibre blue
   travels faster, so the leading edge is bluer than the tail.
 """.strip(),
@@ -1270,8 +1289,11 @@ chirped-pulse amplifiers work.
 
 ## Try this
 
-- Make [[fibre_up]] twice as long. The pulse passes its narrowest point and spreads again.
-- Set the chirp of [[up]] to 0. Now both outputs spread the same way.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Make [[fibre_up]] twice as long, [[fibre_up.length=3.68]]. The pulse passes its narrowest point
+  and spreads again.
+- Set the chirp of [[up]] to 0, [[up.chirp=0]]. Now both outputs spread the same way.
 """.strip(),
     },
     "soliton": {
@@ -1307,10 +1329,14 @@ The fibre is two soliton periods long, $z_0 = \frac{\pi}{2}L_D = 7.24$ km each.
 
 ## Try this
 
-- Double the peak power of [[soliton]] (+3 dB). Now $N = \sqrt2$: the pulse narrows and breathes.
-- Quadruple it (+6 dB) for $N = 2$, and set [[kerr_on]] to 3.62 km ($z_0/2$). A second-order
-  soliton splits and re-forms once a period.
-- Put 0.2 dB/km of loss on [[kerr_on]]. As the power falls, the soliton slowly widens.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Double the peak power of [[soliton]] (+3 dB), [[soliton.peak_power=25.23]]. Now $N = \sqrt2$:
+  the pulse narrows and breathes.
+- Quadruple it (+6 dB) for $N = 2$, [[soliton.peak_power=28.24]], and set [[kerr_on]] to 3.62 km
+  ($z_0/2$), [[kerr_on.length=3.62]]. A second-order soliton splits and re-forms once a period.
+- Put 0.2 dB/km of loss on [[kerr_on]], [[kerr_on.attenuation=0.2]]. As the power falls, the
+  soliton slowly widens.
 """.strip(),
     },
     "splitters": {
@@ -1352,9 +1378,13 @@ would interfere instead, which is why [[combiner]] refuses them: that needs a co
 
 ## Try this
 
-- Change [[split4]]'s excess loss to 0.5 dB, as a real splitter has.
-- Set the coupling of [[tap]] to 0.5 for a 3 dB coupler. What does [[pm_sum]] read?
-- Set [[laser_b]] to 1550 nm and run: read the combiner's message in the Log tab.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Change [[split4]]'s excess loss to 0.5 dB, [[split4.excess_loss=0.5]], as a real splitter has.
+- Set the coupling of [[tap]] to 0.5 for a 3 dB coupler, [[tap.coupling=0.5]]. What does
+  [[pm_sum]] read?
+- Set [[laser_b]] to 1550 nm, [[laser_b.wavelength=1550]], and [[run]]: read the combiner's
+  message in the Log tab.
 """.strip(),
     },
     "receiver_sensitivity": {
@@ -1405,9 +1435,14 @@ $M = 20$ and falls back to 6.3 at 40.
 
 ## Try this
 
-- Sweep the gain of [[apd]] from 1 to 40 at [[att]] = 20 dB, and find the peak.
-- Set its ionisation ratio to 0.02 (silicon). Where does the best gain move?
-- Narrow [[lpf_pin]] to 5 GHz. Thermal noise falls with $B$; does the eye stay open?
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Sweep the gain of [[apd]] from 1 to 40 at [[att]] = 20 dB, [[sweep:apd.gain=1..40]], and find
+  the peak.
+- Set its ionisation ratio to 0.02 (silicon), [[apd.ionization_ratio=0.02]]. Where does the best
+  gain move?
+- Narrow [[lpf_pin]] to 5 GHz, [[lpf_pin.bandwidth=5]]. Thermal noise falls with $B$; does the eye
+  stay open?
 """.strip(),
     },
     "dml_reach": {
@@ -1453,9 +1488,13 @@ That is why long-reach links use external modulation, and why 10G DMLs are sold 
 
 ## Try this
 
-- Shorten [[fibre_dml]] to 0, 5 and 10 km. The eye at 5 km is better than back to back: the
-  fibre first undoes some of the laser's ringing.
-- Raise [[dml]]'s bias to 120 mA. It rings faster; does the $Q$ at 20 km improve?
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Shorten [[fibre_dml]] to 0, 5 and 10 km: [[fibre_dml.length=0]] [[fibre_dml.length=5]]
+  [[fibre_dml.length=10]]. The eye at 5 km is better than back to back: the fibre first undoes
+  some of the laser's ringing.
+- Raise [[dml]]'s bias to 120 mA, [[dml.bias_current=120]]. It rings faster; does the $Q$ at 20 km
+  improve?
 - Set both fibres' dispersion to 0. What is left of the gap is the laser's ringing, not its
   chirp.
 """.strip(),
@@ -1511,11 +1550,14 @@ The difference between the last two rows is partition noise and nothing else.
 
 ## Try this
 
-- Raise the power of [[tx_fp]] by 10 dB. Its $Q$ barely moves: a noise floor, not a power limit.
-- Set [[fibre_fp]]'s dispersion to 0, as at 1310 nm. The modes arrive together and $Q$ doubles,
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Raise the power of [[tx_fp]] by 10 dB, [[tx_fp.power=10]]. Its $Q$ barely moves: a noise floor,
+  not a power limit.
+- Set [[fibre_fp]]'s dispersion to 0, [[fibre_fp.dispersion=0]], as at 1310 nm. The modes arrive together and $Q$ doubles,
   to about 26; what is left is the laser's total intensity noise. That is why Fabry–Perot lasers
   live in the O-band.
-- Cut [[tx_fp]]'s modes from 7 to 3.
+- Cut [[tx_fp]]'s modes from 7 to 3, [[tx_fp.modes=3]].
 """.strip(),
     },
     "pam4_lane": {
@@ -1560,9 +1602,12 @@ the ISI of symbols already decided, $z_n - \sum_k b_k \hat a_{n-k}$. A DFE canno
 
 ## Try this
 
-- Turn off predistortion on [[pam4]]. Which of the three eyes closes first?
-- Widen [[lpf]] to 20 GHz and see how much the equaliser still has to do.
-- Set [[eq]] to 3 feed-forward taps and no feedback.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Turn off predistortion on [[pam4]], [[pam4.predistort=false]]. Which of the three eyes closes
+  first?
+- Widen [[lpf]] to 20 GHz, [[lpf.bandwidth=20]], and see how much the equaliser still has to do.
+- Set [[eq]] to 3 feed-forward taps and no feedback: [[eq.ffe_taps=3]] [[eq.dfe_taps=0]].
 """.strip(),
     },
     "cwdm4": {
@@ -1606,9 +1651,12 @@ $$0\ \text{dBm} - 3\ (\text{modulator}) - 2\ (\text{mux}) - 3.5\ (\text{fibre}) 
 
 ## Try this
 
-- Set [[fibre]]'s dispersion slope to 0 and compare the four $Q$ values.
-- Lengthen [[fibre]] to 40 km. Which lane fails first, and why?
-- Move [[tx3]] by 7 nm and watch [[demux]] cut it off.
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Set [[fibre]]'s dispersion slope to 0, [[fibre.dispersion_slope=0]], and compare the four $Q$
+  values.
+- Lengthen [[fibre]] to 40 km, [[fibre.length=40]]. Which lane fails first, and why?
+- Move [[tx3]] by 7 nm, [[tx3.wavelength=1278]], and watch [[demux]] cut it off.
 """.strip(),
     },
     "gpon": {
@@ -1643,8 +1691,11 @@ a few bits. That needs a **burst-mode receiver**, which is not in the palette ye
 
 ## Try this
 
-- Add 3 dB to the excess loss of [[split32]]: that is a 1:64 split. What is left of the margin?
-- Lengthen [[feeder]] to 40 km. Does the APD still hold $Q = 6$?
+Each button sets one value through the inspector; [[run]] runs the link again.
+
+- Add 3 dB to the excess loss of [[split32]], [[split32.excess_loss=4.5]]: that is a 1:64 split.
+  What is left of the margin?
+- Lengthen [[feeder]] to 40 km, [[feeder.length=40]]. Does the APD still hold $Q = 6$?
 - Swap [[apd]] for a PIN photodiode and find the longest feeder that still works.
 """.strip(),
     },

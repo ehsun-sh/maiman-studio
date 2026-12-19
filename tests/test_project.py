@@ -610,6 +610,8 @@ def test_a_lesson_names_only_blocks_its_project_has(path: Path) -> None:
     texts = [document.get("notes", {}).get("body", "")]
     texts += [mark.get("text", "") for mark in document.get("annotations", [])]
     named = {ref for text in texts for ref in re.findall(r"\[\[([A-Za-z0-9_\-]+)\]\]", text)}
+    # `[[run]]` is a lesson action, not a block (the studio's test checks the actions).
+    named -= {"run"}
     assert named <= labels, f"{path.name} names {sorted(named - labels)}, which it does not have"
 
 
