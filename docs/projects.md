@@ -23,7 +23,7 @@ That writes the link from the [quickstart](quickstart.md) as:
 ```json
 {
   "schema_version": 1,
-  "maiman_version": "0.17.0",
+  "maiman_version": "0.18.0",
   "context": {
     "bit_rate": 10000000000.0,
     "samples_per_symbol": 16,

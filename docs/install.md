@@ -61,7 +61,7 @@ python3 -m pip install maiman
 It takes a few seconds and ends with a line like:
 
 ```
-Successfully installed maiman-0.17.0 numpy-2.3.5
+Successfully installed maiman-0.18.0 numpy-2.3.5
 ```
 
 That is the whole installation. NumPy is the only thing it brings with it, and the interface is

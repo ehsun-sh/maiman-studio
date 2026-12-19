@@ -7,6 +7,62 @@ description: "What changed in each release of Maiman Studio."
 
 Every release, newest first, as published on [GitHub](https://github.com/ehsun-sh/maiman-studio/releases). Install the latest with `pip install --upgrade maiman`.
 
+## 0.18.0 (2026-12-19)
+
+`pip install maiman==0.18.0`
+
+The studio grew up as an editor. Work is safe, the inspector is where you tune a link, results can
+be kept and compared, and a first visit starts with a welcome and a short tour.
+
+### Your work is safe
+
+- Unsaved changes show in the title, and New, Open or a template asks before throwing them away.
+- The project autosaves in the browser and a reload brings it back; Save writes back to the file
+  you opened where the browser allows it.
+- Copy, cut, paste and duplicate blocks with the wires between them, a right-click menu, arrow-key
+  nudge, Tab through blocks, zoom to fit, and side panels that fold away.
+
+### The inspector
+
+- Long parameter lists are filed under groups, with Advanced folded last, and every fibre,
+  amplifier, source, receiver and modulator parameter says what a typical value is.
+- Numbers step with the arrow keys and the mouse wheel, edits are undoable, and a changed field
+  shows a dot and a reset.
+- Simulate > Run after each edit runs the link again a moment after you stop typing.
+- Every number has a sweep button, and several blocks of one type are edited as one form.
+
+### Results you can keep
+
+- Every run is kept in a History tab. Pin one to draw it under the live curves and see each
+  figure's change, restore it, or diff two runs.
+- Every plot exports SVG, PNG, CSV and JSON; File exports the run as JSON and the project as a
+  Python script (also `maiman export-python`).
+- Hover readouts and markers on curves, cursors on the eye with the engine's measured eye height
+  and width, the closed-form BER beside a measured curve, two-axis sweeps drawn as a heatmap, and
+  Simulate > Goal seek.
+
+### Welcome, tour and a cleaner canvas
+
+- A Welcome panel on a first visit, with Recent files and the examples by phase with thumbnails,
+  and a five-step tour that ends on a real power reading.
+- Category glyphs on blocks and palette rows, and a lighter drawing when you zoom far out.
+- Wires light up on hover, can be routed at right angles with rounded corners and bridges, and
+  Arrange lays the schematic out by signal flow.
+- Group blocks into a subcircuit, step inside it and back out, or ungroup it; runs use the whole
+  document.
+- Lessons have buttons that set a value, run the link or run a sweep.
+- This panel, once per version.
+
+### Desktop
+
+- The desktop app saves and opens files natively, keeps File > Open Recent, opens `.maiman` files
+  from the system, and asks before quitting with unsaved changes.
+
+---
+
+77 components, 2871 tests, every physics block checked against a closed-form or independently
+computed result in CI.
+
 ## 0.17.0 (2026-10-07)
 
 - A Maiman App shortcut with the app icon that opens the studio with Python alone (run `python tools/make_shortcut.py` once).
