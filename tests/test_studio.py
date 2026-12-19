@@ -14,11 +14,13 @@ block on it has somewhere to be drawn.
 from __future__ import annotations
 
 import base64
+import bisect
 import itertools
 import json
 import math
 import re
 import threading
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -642,7 +644,7 @@ def test_the_spectrum_is_read_in_the_bandwidth_it_was_measured_in() -> None:
     would be a number nobody could act on.
     """
     text = STUDIO.read_text(encoding="utf-8")
-    assert "`dBm / ${fmt(rbw)} GHz`" in text
+    assert said("dBm / {rbw} GHz") in text
     assert "power_per_resolution_w" in text, "the plot must draw what an instrument displays"
 
 
@@ -1358,12 +1360,9 @@ def function_body(name: str) -> str:
     return f"function {name}({rest}{chr(10)}  }}"
 
 
-#: What the subcircuit helpers read that is not a function: the type name and a
-#: stand-in for the page's string table (only the subcircuit's own name is read).
-SUB_PRELUDE = (
-    'const SUBCIRCUIT = "Subcircuit"; const SUBSTACK = [];'
-    ' const t = (key) => (key === "sub.name" ? "Subcircuit" : key);'
-)
+#: What the subcircuit helpers read that is not a function: the type name and
+#: the stack of open subcircuits.
+SUB_PRELUDE = 'const SUBCIRCUIT = "Subcircuit"; const SUBSTACK = [];'
 
 
 def run_js(names: list[str], expression: str, prelude: str = "", **globals_: Any) -> Any:
@@ -1380,11 +1379,18 @@ def run_js(names: list[str], expression: str, prelude: str = "", **globals_: Any
     if node is None:
         pytest.skip("needs Node to run the page's functions")
     lines = [f"const {key} = {json.dumps(value)};" for key, value in globals_.items()]
+    # The page's words: most functions say something, through t().
+    if "const STRINGS" not in prelude and "t" not in names:
+        lines += [js_const("STRINGS"), function_body("t"), function_body("counted")]
+    elif "t" in names and "const STRINGS" not in prelude:
+        lines += [js_const("STRINGS")]
     lines += [prelude]
     lines += [function_body(name) for name in names]
     lines.append(f"process.stdout.write(JSON.stringify({expression}));")
+    # On stdin, not -e: with the string table and a catalogue the program is
+    # longer than a command line may be.
     done = subprocess.run(
-        [node, "-e", chr(10).join(lines)], capture_output=True, text=True, check=False
+        [node], input=chr(10).join(lines), capture_output=True, text=True, check=False
     )
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
@@ -1452,7 +1458,7 @@ def test_save_writes_in_place_where_the_browser_allows_and_downloads_otherwise()
     assert "link.download" in function_body("downloadText")
     save = function_body("saveProject")
     assert "writeToHandle(fileHandle, text)" in save
-    assert 'saved("written in place")' in save and 'saved("downloaded")' in save
+    assert "saved(" + said("written in place") in save and "saved(" + said("downloaded") in save
     # A fresh document is not the file the last one came from.
     assert "fileHandle = null;" in function_body("newProject")
     assert "fileHandle = null;" in function_body("loadProject")
@@ -1465,7 +1471,8 @@ def test_zoom_to_fit_is_reachable_from_the_menu_the_toolbar_and_the_keyboard() -
     text = studio_text()
     assert 'id="view-zoom-fit"' in text and 'onMenu("view-zoom-fit"' in text
     assert 'id="zoom-fit"' in text and '$("#zoom-fit").addEventListener("click"' in text
-    assert '["shift+1", "Zoom to fit' in text and 'code: "Digit1"' in text
+    assert '["shift+1", ' + said("Zoom to fit everything on the canvas") in text
+    assert 'code: "Digit1"' in text
     assert 'svg.addEventListener("dblclick"' in text
     # Every project now opens framed, not only the ones with a lesson.
     assert "requestAnimationFrame(fitContent);" in function_body("loadProject")
@@ -1578,7 +1585,7 @@ def test_the_canvas_is_reachable_from_the_keyboard() -> None:
     nudge = function_body("nudge")
     assert "if (!nudging) { snapshot(); nudging = true; }" in nudge
     # A run's end is said aloud as well as drawn.
-    assert "flashHint(`run complete in ${seconds.toFixed(2)} s`)" in text
+    assert "flashHint(" + said("run complete in {value} s") in text
     hint = text[text.index('<div id="canvas-hint"') :][:120]
     assert 'aria-live="polite"' in hint
 
@@ -1586,8 +1593,8 @@ def test_the_canvas_is_reachable_from_the_keyboard() -> None:
 def test_the_side_panels_can_be_hidden_and_the_narrow_note_is_gone() -> None:
     text = studio_text()
     assert "narrow-note" not in text, "the note promising overlays is still there"
-    assert '[`${MOD}+B`, "Show or hide the palette"' in text
-    assert '[`${MOD}+shift+B`, "Show or hide the inspector"' in text
+    assert "[`${MOD}+B`, " + said("Show or hide the palette") in text
+    assert "[`${MOD}+shift+B`, " + said("Show or hide the inspector") in text
     assert 'onMenu("view-palette"' in text and 'onMenu("view-inspector"' in text
     assert 'const PANEL_KEY = "maiman-panels";' in text
     assert '.body[data-palette="closed"]' in text
@@ -1699,8 +1706,8 @@ def test_the_sensitivity_readouts_are_cleared_with_the_reference_they_describe()
     text = studio_text()
     summary = function_body("fillReferenceSummary")
     assert "if (!SESSION.reference || SESSION.hasRun || SWEEP.points) return;" in summary
-    assert "at 1e-3" in summary
-    assert text.count("at 1e-3</dt>") == 1, "a second writer of the reference summary"
+    assert said("{name} at 1e-3") in summary
+    assert text.count(said("{name} at 1e-3")) == 1, "a second writer of the reference summary"
     clear = function_body("clearReadouts")
     assert 'if (!SWEEP.points) $("#s-summary").innerHTML = "";' in clear
     # clearReadouts is what a run, New and every load already call.
@@ -1784,7 +1791,7 @@ def test_a_parameter_can_be_stepped_from_the_keyboard() -> None:
     bind = function_body("bindFields")
     assert "FIELD_ACTIONS.set(input" in bind
     assert "document.activeElement !== input" in bind, "the wheel steps a box it is only over"
-    assert "cannot go ${limit}" in bind, "a clamp is silent"
+    assert said("{name} cannot go {limit} {next}{value}") in bind, "a clamp is silent"
     assert 'inputmode="decimal"' in function_body("fieldFor")
     # The keydown handler lets the inspector's own rows through while typing.
     assert 'if (typing && event.key !== "Escape" && !binding.inField) continue;' in text
@@ -1803,7 +1810,7 @@ def test_an_edited_parameter_shows_that_it_was_edited() -> None:
     assert changed == [False, True, False, True, False, True]
     field = function_body("fieldFor")
     assert 'changed ? " changed" : ""' in field
-    assert "Reset to default (" in field
+    assert said("Reset to default ({value})") in field
     assert "insp-changed" in function_body("renderInspector")
     bind = function_body("bindFields")
     assert "commit({ value: spec.default })" in bind, "reset bypasses the edit path"
@@ -1918,7 +1925,7 @@ def test_blocks_of_one_type_can_be_edited_together() -> None:
     bind = function_body("bindFields")
     assert bind.count("snapshot()") == 1, "an edit of several blocks takes several snapshots"
     assert "for (const each of nodes)" in bind
-    assert 'placeholder="mixed"' in function_body("fieldFor")
+    assert 'placeholder="${' + said("mixed") + ')}"' in function_body("fieldFor")
     mixed = function_body("renderMixedSelection")
     for action in ("duplicateWithWires", "deleteSelection", "alignSelection"):
         assert action in mixed, f"a mixed selection cannot {action}"
@@ -1986,7 +1993,7 @@ def test_every_run_is_kept_and_can_be_told_from_the_next() -> None:
     text = studio_text()
     assert 'data-pane="hist"' in text and 'id="view-pane-hist"' in text
     assert "recordRun(payload, seconds)" in text, "a run is not recorded"
-    assert "history — run ${SESSION.viewing}" in function_body("markProvenance")
+    assert said("history — run {viewing}") in function_body("markProvenance")
     restore = function_body("restoreRun")
     assert "snapshot()" in restore, "restoring a run cannot be undone"
     assert "resetView" not in restore, "restoring a run must not move the view"
@@ -2197,7 +2204,7 @@ def test_a_plot_readout_is_the_engine_s_sample_not_an_interpolation() -> None:
         body = function_body(name)
         assert "interpolat" not in body.replace("never an interpolation", "")
     # The keys live in the one table.
-    assert '"Move the active plot marker one sample (plot focused)"' in text_of_shortcuts()
+    assert said("Move the active plot marker one sample (plot focused)") in text_of_shortcuts()
     for pane in ("spectrum", "scope", "smatrix", "sweep"):
         name = {
             "spectrum": "drawSpectrumOverlay",
@@ -2490,29 +2497,297 @@ def test_what_s_new_is_this_version_s_notes() -> None:
     assert "pip install" not in notes["body"]
 
 
-def test_the_new_parts_say_their_words_through_the_string_table() -> None:
-    """Welcome, tour, crumbs, arrange and subcircuits read their sentences from STRINGS.
+# ---------------------------------------------------------------------------
+# The string table: every sentence the interface shows goes through t()
 
-    The rest of the page has not moved yet (DESIGN.md says so); this keeps the
-    parts that did from sliding back.
+
+def js_string_tokens(code: str) -> list[tuple[int, str, str]]:
+    """Every string and template literal of `code`, with where it sits.
+
+    A small lexer, enough for the page: comments, the three kinds of quote,
+    templates with nested `${}` (which can hold templates of their own), and
+    regular expression literals told from division by what precedes them.
+    Each token is (offset, text, call): a template's text is its quasis joined
+    with NUL where an expression stood, and call is the name of the innermost
+    function call the literal is an argument of ("" if none).
     """
-    for name in (
-        "buildWelcome",
-        "showWhatsNew",
-        "showCrumbs",
-        "arrangeByFlow",
-        "groupSelection",
-        "ungroupSelection",
-        "runLessonAction",
-        "tourClosing",
-    ):
-        body = function_body(name)
-        assert 't("' in body, f"{name} says nothing through t()"
-        assert not re.search(r"flashHint\(\s*[`\"']", body), f"{name} has a sentence of its own"
+    out: list[tuple[int, str, str]] = []
+    n = len(code)
+    calls: list[str] = []  # one entry per open bracket: the callee's name, or ""
+    state = {"last": ""}  # the last significant character outside strings
+    word = re.compile(r"[\w$]+")
+    word_before = re.compile(r"[A-Za-z_$][\w$]*$")
+    keywords = {"return", "typeof", "case", "in", "of", "else", "do", "yield", "await"}
+
+    def callee(at: int) -> str:
+        j = at
+        while j > 0 and code[j - 1] in " \t\n":
+            j -= 1
+        m = word_before.search(code, max(0, j - 40), j)
+        return m.group(0) if m else ""
+
+    def skip_regex(j: int) -> int:
+        k, in_class = j + 1, False
+        while k < n and code[k] != "\n":
+            if code[k] == "\\":
+                k += 2
+                continue
+            if code[k] == "[":
+                in_class = True
+            elif code[k] == "]":
+                in_class = False
+            elif code[k] == "/" and not in_class:
+                break
+            k += 1
+        k += 1
+        while k < n and code[k].isalpha():
+            k += 1
+        return k
+
+    def read_template(start: int) -> tuple[int, str]:
+        j, parts, buf = start + 1, [], []
+        while j < n:
+            c = code[j]
+            if c == "\\":
+                buf.append(code[j : j + 2])
+                j += 2
+            elif c == "`":
+                parts.append("".join(buf))
+                return j + 1, "\x00".join(parts)
+            elif c == "$" and code[j + 1 : j + 2] == "{":
+                parts.append("".join(buf))
+                buf = []
+                j = lex(j + 2, until_brace=True)
+            else:
+                buf.append(c)
+                j += 1
+        return n, "\x00".join(parts)
+
+    def lex(j: int, until_brace: bool = False) -> int:
+        depth = 0
+        while j < n:
+            c = code[j]
+            if c in " \t\r\n":
+                j += 1
+            elif code.startswith("//", j):
+                j = code.find("\n", j) if "\n" in code[j:] else n
+            elif code.startswith("/*", j):
+                j = code.index("*/", j + 2) + 2
+            elif c in "\"'":
+                k = j + 1
+                while k < n and code[k] != c:
+                    k += 2 if code[k] == "\\" else 1
+                out.append((j, code[j + 1 : k], calls[-1] if calls else ""))
+                j, state["last"] = k + 1, "a"
+            elif c == "`":
+                k, text = read_template(j)
+                out.append((j, text, calls[-1] if calls else ""))
+                j, state["last"] = k, "a"
+            elif c == "/" and state["last"] in "(,=:[!&|?{};+-*%<>~^":
+                j, state["last"] = skip_regex(j), "a"
+            elif c.isalnum() or c in "_$":
+                m = word.match(code, j)
+                assert m is not None
+                state["last"] = "(" if m.group(0) in keywords else "a"
+                j = m.end()
+            else:
+                if c in "([{":
+                    calls.append(callee(j) if c == "(" else "")
+                    depth += c == "{"
+                elif c in ")]}":
+                    if c == "}" and until_brace and depth == 0:
+                        return j + 1
+                    depth -= c == "}"
+                    if calls:
+                        calls.pop()
+                state["last"] = c
+                j += 1
+        return j
+
+    lex(0)
+    return out
+
+
+def app_script() -> tuple[str, int]:
+    """The page's own script, and the line it starts on."""
+    text = studio_text()
+    start = text.index("<script>\n(() => {") + len("<script>\n")
+    return text[start : text.index("</script>", start)], text[:start].count("\n")
+
+
+def strings_table() -> dict[str, str]:
     table = js_const("STRINGS")
-    used = set(re.findall(r"\bt\(\"([a-z.]+)\"", studio_text()))
-    defined = set(re.findall(r'^\s*"([a-z.]+)":', table, re.M))
-    assert used <= defined, f"no sentence for {sorted(used - defined)}"
+    return {
+        m.group(1): json.loads(m.group(2))
+        for m in re.finditer(r'^\s*"([^"]+)":\s*("(?:[^"\\]|\\.)*")', table, re.M)
+    }
+
+
+def said(value: str) -> str:
+    """How the page's code asks for one sentence of its string table: `t("its.key"`."""
+    keys = [key for key, text in strings_table().items() if text == value]
+    assert keys, f"no sentence {value!r} in STRINGS"
+    return f't("{keys[0]}"'
+
+
+#: A sentence: two words, at least one letter of each lower case (so "SYM ERR",
+#: a metric's name, is not one).
+SENTENCE = re.compile(r"\b[A-Za-z]*[a-z][A-Za-z]*,? +[A-Za-z]*[a-z][A-Za-z]*\b")
+
+
+def sentences_in(text: str) -> list[str]:
+    """The words of a literal a person would read: its text between tags and
+    the text of its title, aria-label and placeholder attributes."""
+    plain = re.sub(r"<[^>]*>", " ", text)
+    plain = re.sub(r"<[a-zA-Z/][^>]*$", " ", plain)  # a tag still open where it ends
+    plain = re.sub(r"^[^<>]*>", " ", plain)  # a tag closed where it starts
+    plain = re.sub(r"&[a-zA-Z]+;|&#\d+;", " ", plain)
+    attrs = re.findall(r'\b(?:title|aria-label|placeholder)="([^"\x00]*)"', text)
+    return [x for x in [plain, *attrs] if SENTENCE.search(x)]
+
+
+#: Where English may stay in the code. Log lines and the reference run's log
+#: are facts a run states, like the engine's own messages (the plan allows
+#: both); category names are the engine's data; the rest is code that only
+#: looks like words: SVG and selectors.
+ALLOWED_AREAS = {"STRINGS", "LOG", "describe", "svgContext", "thumbnailSvg"}
+ALLOWED_CALLS = {"logLine", "querySelector", "querySelectorAll", "closest", "getElementById"}
+ENGINE_CATEGORIES = {"Optical Sources", "Electrical Sources", "Free Space", "Signal Flow"}
+
+
+def test_the_page_s_code_says_nothing_in_english_outside_the_string_table() -> None:
+    """A translation is a second STRINGS table, so no sentence may live anywhere else.
+
+    Every string and template literal of the script is read; one that holds
+    two words a person would read, and is not a log line, the engine's data or
+    code, is a sentence that a translation would miss.
+    """
+    code, base = app_script()
+    starts: list[int] = []
+    names: list[str] = []
+    for m in re.finditer(r"^  (?:async )?function\*? (\w+)|^  (?:const|let) (\w+)", code, re.M):
+        starts.append(m.start())
+        names.append(m.group(1) or m.group(2))
+    found = []
+    for offset, text, call in js_string_tokens(code):
+        i = bisect.bisect_right(starts, offset) - 1
+        area = names[i] if i >= 0 else ""
+        if area in ALLOWED_AREAS or call in ALLOWED_CALLS or text in ENGINE_CATEGORIES:
+            continue
+        if re.search(r"(class|className|cls|font)\s*[:=]\s*$", code[max(0, offset - 30) : offset]):
+            continue
+        if text == "use strict" or text.endswith("monospace"):
+            continue
+        if sentences_in(text):
+            found.append(f"line {base + code[:offset].count(chr(10)) + 1} ({area}): {text[:70]!r}")
+    assert not found, "English outside STRINGS:\n" + "\n".join(found)
+
+
+def test_every_key_the_page_asks_for_has_a_sentence() -> None:
+    """t() hands a missing key back as itself, so a typo shows on screen as a key."""
+    code, _ = app_script()
+    table = strings_table()
+    used = set(re.findall(r'\bt\("([^"]+)"', code))
+    assert used <= set(table), f"no sentence for {sorted(used - set(table))}"
+    counted_nouns = set(re.findall(r'\bcounted\([^,]+, "(\w+)"\)', code))
+    for noun in counted_nouns:
+        assert {f"count.{noun}", f"count.{noun}.one"} <= set(table), noun
+    holes = run_js(
+        ["t"], "t('wire.cannot-drive', { out: 'binary', inp: 'optical' })", js_const("STRINGS")
+    )
+    assert holes == "binary cannot drive optical"
+
+
+class MarkupText(HTMLParser):
+    """The markup's text and its data-t keys, element by element."""
+
+    SKIP = {"script", "style", "svg"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[dict[str, Any]] = []
+        self.skip = 0
+        self.found: list[dict[str, Any]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {k: v or "" for k, v in attrs}
+        if tag in self.SKIP:
+            self.skip += 1
+        entry = {"tag": tag, "attrs": a, "texts": [], "children": 0}
+        if self.stack:
+            self.stack[-1]["children"] += 1
+        self.found.append(entry)
+        if tag not in {"input", "br", "img", "hr", "meta", "link"}:
+            self.stack.append(entry)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self.SKIP:
+            self.skip -= 1
+        while self.stack and self.stack[-1]["tag"] != tag:
+            self.stack.pop()
+        if self.stack:
+            self.stack.pop()
+
+    def handle_data(self, data: str) -> None:
+        if self.stack and not self.skip and data.strip():
+            self.stack[-1]["texts"].append(data)
+
+
+def markup_elements() -> list[dict[str, Any]]:
+    text = studio_text()
+    parser = MarkupText()
+    parser.feed(text[text.index('<div class="app">') : text.index("<script>\n(() => {")])
+    return parser.found
+
+
+#: Markup text that is not the interface's: the example titles and phase
+#: names (lesson content, like the lessons), shortcut keys, and placeholders
+#: the script replaces on load.
+PLACEHOLDERS = {"project-name", "sb-sel", "tb-seed", "sb-blocks", "sb-links", "provenance"}
+
+
+def test_the_markup_s_words_are_the_string_table_s() -> None:
+    """data-t names the string for an element's text; the markup keeps the same words.
+
+    So the page reads the same with the script off, and applyStrings() puts a
+    translation over every word on load. Text with no data-t would be missed by
+    it; a data-t whose markup says something else would change the page.
+    """
+    table = strings_table()
+    collapse = lambda t: re.sub(r"\s+", " ", t).strip()  # noqa: E731
+    uncovered = []
+    for e in markup_elements():
+        a = e["attrs"]
+        for attr in ("title", "aria-label", "placeholder"):
+            key = a.get(f"data-t-{attr}")
+            if key:
+                assert table.get(key) == a[attr], (
+                    f"{key}: markup {a[attr]!r}, table {table.get(key)!r}"
+                )
+            elif SENTENCE.search(a.get(attr, "")):
+                uncovered.append(f"{attr}={a[attr]!r}")
+        texts = [collapse(t) for t in e["texts"]]
+        if "data-t" in a:
+            assert len(texts) == 1, f"{a['data-t']} names an element with {len(texts)} texts"
+            assert table.get(a["data-t"]) == texts[0], (
+                a["data-t"],
+                texts[0],
+                table.get(a["data-t"]),
+            )
+        elif "data-t-html" in a:
+            assert a["data-t-html"] in table
+        elif texts and any(re.search(r"[A-Za-z]{2,}", t) for t in texts):
+            ident, cls = a.get("id", ""), a.get("class", "")
+            if ident.startswith("example-") or "menu-key" in cls or ident in PLACEHOLDERS:
+                continue
+            if re.match(r"^\d+(\.\d+)? ", texts[0]):
+                continue
+            uncovered.append(" / ".join(texts))
+    assert not uncovered, "markup text outside STRINGS: " + "; ".join(uncovered)
+    html_keys = re.findall(r'data-t-html="([^"]+)"', studio_text())
+    for key in html_keys:
+        assert key in table
+    assert "applyStrings();" in studio_text()
 
 
 def group_ook(ids: list[str]) -> dict[str, Any]:

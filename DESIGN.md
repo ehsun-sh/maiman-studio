@@ -1104,13 +1104,33 @@ saves always use the whole document, whatever level is showing.
 exported with, without the install line. It is shown once when the version the
 server reports (or, off disk, the page's own) differs from the last one seen.
 
-**Not done in full:** the plan asked for *every* user-facing string of the page
-in `STRINGS`, with a test against hard-coded sentences. Only the parts Phase 4
-added read through `t()` (Welcome, tour, crumbs, arrange, subcircuits, lesson
-actions, what's new), and the test covers those functions and that every key
-used is defined. The rest of the page, some hundreds of sentences, is still
-inline. Moving it is mechanical but touches every panel, and is left for its
-own change.
+Every sentence the interface shows is in one `STRINGS` table (642 of them),
+read through `t(key, vars)`; keys are English (`area.words`, the area being
+where the string was first used), values English too, and nothing is
+translated yet. A translation is a second table. The table sits first in the
+script because tables built at load (the shortcuts, the port phrases) read it.
+
+The markup keeps its English, so the page reads the same with the script off,
+and names its string: `data-t` for an element's one text node (a shortcut hint
+or an icon beside it is left alone), `data-t-html` for a sentence with inline
+markup, `data-t-title`, `data-t-aria-label` and `data-t-placeholder` for those
+attributes. `applyStrings()` puts the table over them on load. Counts go
+through `counted(n, noun)`, which picks `count.block.one` or `count.block`, so a
+language that inflects differently gets the whole phrase.
+
+Not in the table, on purpose: log lines and the reference run's log, which are
+facts a run states, like the engine's own messages (the plan allows both);
+component, parameter and category names and their documentation, which are the
+engine's data; and the lessons and example titles, which are content.
+
+Three tests hold it. One lexes every string and template literal of the
+script and fails on two words a person would read outside the table and those
+exceptions. One checks every key the code asks for is defined. One checks
+every markup text has a `data-t` and says what the table says. Checked by eye
+too: with every value upper-cased, a walk through the welcome, an example, the
+inspector, the canvas menu, every dock tab, the sweep form, the dialogs and the
+tour leaves only lesson text, example titles and the engine's names in
+lower case.
 
 ### Desktop
 
