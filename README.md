@@ -17,7 +17,7 @@ link in this simulator descends from.*
 
 ---
 
-**Version 0.17.0** · 77 components · more than 2250 tests · every physics block checked against a
+**Version 0.18.0** · 77 components · more than 2850 tests · every physics block checked against a
 closed-form result in CI. 0.x means the API is not stable yet.
 
 ![The Maiman Studio schematic editor](docs/images/studio-paper.png)
