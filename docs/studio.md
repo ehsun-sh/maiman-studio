@@ -319,3 +319,10 @@ still opens straight off disk with nothing installed. It talks to the
 [session server](server.md), which is an ordinary client of the [Python API](api.md): nothing in
 the interface knows any physics, and nothing in the engine knows the interface exists. See
 [DESIGN.md](../DESIGN.md) for why it looks the way it does.
+
+Every sentence the interface shows lives in one table, `STRINGS`, near the top of the page's
+script, and reaches the screen through `t()`; the markup's own words carry a `data-t` key into the
+same table. The values are English and nothing is translated yet, but a translation, Persian
+included, is a second table rather than a search through the file. Log lines, the engine's
+component and parameter names, and the lessons stay as they are: the first two are facts and data,
+the last is content.
