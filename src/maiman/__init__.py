@@ -33,7 +33,7 @@ from .netlist import (
     parse_netlist,
 )
 from .pdk import PDK, PDKError, load_pdk, pdk_from_dict
-from .project import ProjectError, load, save, to_python
+from .project import ProjectError, flatten_subcircuits, load, save, to_python
 from .registry import UnknownComponentError, manifests, registered_names
 from .signals import (
     Band,
@@ -115,6 +115,7 @@ __all__ = [
     "circuit_from_netlist",
     "controlled_gain_transient",
     "effective_time_constant",
+    "flatten_subcircuits",
     "gain_transient",
     "goal_seek",
     "integrate_rate_equations",

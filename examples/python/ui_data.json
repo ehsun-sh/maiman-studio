@@ -21439,7 +21439,7 @@
    "points": [
     {
      "received_dbm": -55.429920658752934,
-     "snr_db": -25.87869005118019,
+     "snr_db": -25.878690051180193,
      "ber": 0.3646611447171213
     },
     {
@@ -21449,36 +21449,36 @@
     },
     {
      "received_dbm": -49.42992065875294,
-     "snr_db": -10.570652994305856,
+     "snr_db": -10.570652994305858,
      "ber": 0.31000660963114074
     },
     {
      "received_dbm": -46.42992065875294,
-     "snr_db": 1.7935433306752813,
-     "ber": 0.10347766467791142
+     "snr_db": 1.7935433306752804,
+     "ber": 0.10347766467791153
     },
     {
      "received_dbm": -43.42992065875294,
-     "snr_db": 7.510835218837868,
+     "snr_db": 7.510835218837864,
      "ber": 0.008751691379857485
     },
     {
-     "received_dbm": -40.429920658752934,
-     "snr_db": 10.52640340650827,
+     "received_dbm": -40.42992065875295,
+     "snr_db": 10.526403406508269,
      "ber": 0.000389844913400772
     },
     {
      "received_dbm": -37.429920658752934,
-     "snr_db": 13.517486865383042,
+     "snr_db": 13.51748686538304,
      "ber": 1.0630776947073706e-06
     },
     {
      "received_dbm": -34.42992065875294,
-     "snr_db": 16.467094431563154,
+     "snr_db": 16.46709443156315,
      "ber": 1.3863132863889405e-11
     },
     {
-     "received_dbm": -31.429920658752938,
+     "received_dbm": -31.42992065875294,
      "snr_db": 19.38199600135023,
      "ber": 0.0
     },
@@ -21488,7 +21488,7 @@
      "ber": 0.0
     },
     {
-     "received_dbm": -25.429920658752934,
+     "received_dbm": -25.42992065875294,
      "snr_db": 24.860921080972886,
      "ber": 0.0
     },
@@ -21499,21 +21499,21 @@
     },
     {
      "received_dbm": -19.42992065875294,
-     "snr_db": 29.22560332148465,
+     "snr_db": 29.225603321484645,
      "ber": 0.0
     },
     {
      "received_dbm": -16.429920658752938,
-     "snr_db": 30.75538427502623,
+     "snr_db": 30.755384275026223,
      "ber": 0.0
     },
     {
      "received_dbm": -13.429920658752941,
-     "snr_db": 31.764562944014926,
+     "snr_db": 31.76456294401492,
      "ber": 0.0
     },
     {
-     "received_dbm": -10.429920658752938,
+     "received_dbm": -10.429920658752941,
      "snr_db": 32.397670266633874,
      "ber": 0.0
     },
@@ -21531,17 +21531,17 @@
    "points": [
     {
      "received_dbm": -57.9667528076985,
-     "snr_db": -34.534032149778625,
-     "ber": 0.23374104379358568
+     "snr_db": -34.53403214977902,
+     "ber": 0.23374104379358573
     },
     {
      "received_dbm": -54.9667528076985,
-     "snr_db": -41.985246750091285,
+     "snr_db": -41.98524675009131,
      "ber": 0.23410769399824335
     },
     {
      "received_dbm": -51.9667528076985,
-     "snr_db": -25.20429738889858,
+     "snr_db": -25.204297388898578,
      "ber": 0.2324837442731259
     },
     {
@@ -21556,18 +21556,18 @@
     },
     {
      "received_dbm": -42.9667528076985,
-     "snr_db": -2.3869944768917177,
-     "ber": 0.19949441274162846
+     "snr_db": -2.386994476891721,
+     "ber": 0.1994944127416285
     },
     {
      "received_dbm": -39.9667528076985,
-     "snr_db": 10.833901286645332,
-     "ber": 0.042817092351318836
+     "snr_db": 10.83390128664533,
+     "ber": 0.04281709235131889
     },
     {
      "received_dbm": -36.9667528076985,
-     "snr_db": 13.948988157660033,
-     "ber": 0.009604812019516629
+     "snr_db": 13.948988157660029,
+     "ber": 0.009604812019516684
     },
     {
      "received_dbm": -33.9667528076985,
@@ -21575,7 +21575,7 @@
      "ber": 0.000630886409385023
     },
     {
-     "received_dbm": -30.966752807698494,
+     "received_dbm": -30.966752807698498,
      "snr_db": 19.83275825077056,
      "ber": 4.312607812473335e-06
     },
@@ -21605,8 +21605,8 @@
      "ber": 0.0
     },
     {
-     "received_dbm": -12.966752807698496,
-     "snr_db": 31.87837499725388,
+     "received_dbm": -12.966752807698498,
+     "snr_db": 31.87837499725387,
      "ber": 0.0
     },
     {
@@ -21628,27 +21628,27 @@
     },
     {
      "received_dbm": -56.089381359911826,
-     "snr_db": -25.777012295955153,
+     "snr_db": -25.777012295954993,
      "ber": 0.16372585859749134
     },
     {
      "received_dbm": -53.08938135991183,
-     "snr_db": -33.95270440862013,
-     "ber": 0.16393359557263665
+     "snr_db": -33.95270440862176,
+     "ber": 0.16393359557263668
     },
     {
      "received_dbm": -50.08938135991183,
-     "snr_db": -9.308286568488182,
+     "snr_db": -9.308286568488187,
      "ber": 0.1614379730756073
     },
     {
      "received_dbm": -47.08938135991183,
-     "snr_db": -8.220881975496834,
+     "snr_db": -8.220881975496837,
      "ber": 0.16102046970496206
     },
     {
      "received_dbm": -44.089381359911826,
-     "snr_db": -23.4080161632508,
+     "snr_db": -23.408016163250792,
      "ber": 0.163616095641994
     },
     {
@@ -21658,11 +21658,11 @@
     },
     {
      "received_dbm": -38.08938135991183,
-     "snr_db": 12.038593551467356,
+     "snr_db": 12.038593551467354,
      "ber": 0.09296612997984949
     },
     {
-     "received_dbm": -35.089381359911826,
+     "received_dbm": -35.08938135991183,
      "snr_db": 15.205372042480803,
      "ber": 0.05536978734570811
     },
@@ -21673,12 +21673,12 @@
     },
     {
      "received_dbm": -29.089381359911833,
-     "snr_db": 21.596517078459808,
+     "snr_db": 21.596517078459804,
      "ber": 0.0025361246239249033
     },
     {
      "received_dbm": -26.08938135991183,
-     "snr_db": 24.306741561599615,
+     "snr_db": 24.306741561599612,
      "ber": 9.911652546142531e-05
     },
     {
@@ -21688,7 +21688,7 @@
     },
     {
      "received_dbm": -20.08938135991183,
-     "snr_db": 28.847356531067376,
+     "snr_db": 28.847356531067373,
      "ber": 4.410051953248247e-10
     },
     {
@@ -21697,12 +21697,12 @@
      "ber": 9.477603886883419e-14
     },
     {
-     "received_dbm": -14.08938135991183,
+     "received_dbm": -14.089381359911833,
      "snr_db": 31.58063293986819,
      "ber": 3.700743415417188e-17
     },
     {
-     "received_dbm": -11.08938135991183,
+     "received_dbm": -11.089381359911831,
      "snr_db": 32.25971159490466,
      "ber": 0.0
     }
@@ -21715,17 +21715,17 @@
    "points": [
     {
      "received_dbm": -59.57542709741774,
-     "snr_db": -32.64423701277342,
+     "snr_db": -32.6442370127734,
      "ber": 0.12448170399262382
     },
     {
-     "received_dbm": -56.57542709741773,
-     "snr_db": -30.588079205859252,
-     "ber": 0.12447353585833389
+     "received_dbm": -56.575427097417744,
+     "snr_db": -30.588079205858154,
+     "ber": 0.12447353585833387
     },
     {
-     "received_dbm": -53.57542709741773,
-     "snr_db": -33.854456138439524,
+     "received_dbm": -53.575427097417744,
+     "snr_db": -33.85445613844042,
      "ber": 0.12448565836403523
     },
     {
@@ -21745,7 +21745,7 @@
     },
     {
      "received_dbm": -41.575427097417744,
-     "snr_db": -0.9761578009675556,
+     "snr_db": -0.9761578009675554,
      "ber": 0.12272538533738266
     },
     {
@@ -21756,26 +21756,26 @@
     {
      "received_dbm": -35.57542709741774,
      "snr_db": 14.638112065499367,
-     "ber": 0.09663089041641276
+     "ber": 0.09663089041641278
     },
     {
      "received_dbm": -32.57542709741774,
      "snr_db": 17.336753819049104,
-     "ber": 0.07972820852398355
+     "ber": 0.07972820852398356
     },
     {
-     "received_dbm": -29.575427097417734,
+     "received_dbm": -29.575427097417737,
      "snr_db": 19.97577375881613,
      "ber": 0.056910807618616555
     },
     {
      "received_dbm": -26.575427097417737,
      "snr_db": 23.637683719541343,
-     "ber": 0.022165339304305906
+     "ber": 0.022165339304305934
     },
     {
      "received_dbm": -23.575427097417737,
-     "snr_db": 26.41380753605568,
+     "snr_db": 26.413807536055685,
      "ber": 0.005383374360681981
     },
     {
@@ -21790,12 +21790,12 @@
     },
     {
      "received_dbm": -14.575427097417737,
-     "snr_db": 31.539709143903416,
+     "snr_db": 31.53970914390341,
      "ber": 9.885484935273636e-06
     },
     {
      "received_dbm": -11.575427097417737,
-     "snr_db": 32.28733130491721,
+     "snr_db": 32.28733130491722,
      "ber": 1.891468611542324e-06
     }
    ]
@@ -21917,7 +21917,7 @@
     ],
     "notes": {
      "title": "1.1 A laser, a power meter and a spectrum",
-     "body": "A laser [[laser]] puts out one milliwatt at 1550 nm. Three instruments read it: a power meter\n[[pm_tx]], an optical spectrum analyser [[osa]], and a second meter [[pm_rx]] behind a 3 dB\nattenuator [[att]].\n\n## dBm\n\nOptical power is quoted against one milliwatt, on a log scale:\n\n$$P_\\text{dBm} = 10\\log_{10}\\frac{P}{1\\ \\text{mW}}, \\qquad P = 1\\ \\text{mW}\\times10^{P_\\text{dBm}/10}$$\n\nSo 0 dBm is 1 mW, +10 dBm is 10 mW and \u221230 dBm is 1 \u00b5W. A loss in dB *subtracts*: 3 dB halves\nthe power, which is why [[pm_rx]] reads \u22123.00 dBm, 0.501 mW.\n\n## What the analyser draws\n\nAn OSA sweeps a narrow filter across the band and reports the power that falls in it. The\nfilter's width is the **resolution bandwidth** (RBW), 12.5 GHz here (0.1 nm at 1550 nm).\n\nThis laser's linewidth is 100 kHz, five orders of magnitude narrower than the filter. So the line\non screen is the *filter's* shape, not the laser's, and its height is the laser's whole power:\n0 dBm. Converting a width in frequency to one in wavelength:\n\n$$\\Delta\\lambda \\approx \\frac{\\lambda^2}{c}\\,\\Delta\\nu \\quad\\Rightarrow\\quad 12.5\\ \\text{GHz} \\approx 0.1\\ \\text{nm}$$\n\n## Try this\n\n- Set [[laser]] to +3 dBm. What do the two meters read, in mW?\n- Widen the resolution bandwidth of [[osa]] to 50 GHz. The line gets wider; does it get taller?\n- Change [[att]] to 10 dB, then 20 dB. Each 10 dB is a factor of ten."
+     "body": "A laser [[laser]] puts out one milliwatt at 1550 nm. Three instruments read it: a power meter\n[[pm_tx]], an optical spectrum analyser [[osa]], and a second meter [[pm_rx]] behind a 3 dB\nattenuator [[att]].\n\n## dBm\n\nOptical power is quoted against one milliwatt, on a log scale:\n\n$$P_\\text{dBm} = 10\\log_{10}\\frac{P}{1\\ \\text{mW}}, \\qquad P = 1\\ \\text{mW}\\times10^{P_\\text{dBm}/10}$$\n\nSo 0 dBm is 1 mW, +10 dBm is 10 mW and \u221230 dBm is 1 \u00b5W. A loss in dB *subtracts*: 3 dB halves\nthe power, which is why [[pm_rx]] reads \u22123.00 dBm, 0.501 mW.\n\n## What the analyser draws\n\nAn OSA sweeps a narrow filter across the band and reports the power that falls in it. The\nfilter's width is the **resolution bandwidth** (RBW), 12.5 GHz here (0.1 nm at 1550 nm).\n\nThis laser's linewidth is 100 kHz, five orders of magnitude narrower than the filter. So the line\non screen is the *filter's* shape, not the laser's, and its height is the laser's whole power:\n0 dBm. Converting a width in frequency to one in wavelength:\n\n$$\\Delta\\lambda \\approx \\frac{\\lambda^2}{c}\\,\\Delta\\nu \\quad\\Rightarrow\\quad 12.5\\ \\text{GHz} \\approx 0.1\\ \\text{nm}$$\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Set [[laser]] to +3 dBm, [[laser.power=3]]. What do the two meters read, in mW?\n- Widen the resolution bandwidth of [[osa]] to 50 GHz, [[osa.resolution_bandwidth=50]]. The line\n  gets wider; does it get taller?\n- Change [[att]] to 10 dB, then 20 dB: [[att.attenuation=10]] [[att.attenuation=20]]. Each 10 dB\n  is a factor of ten."
     },
     "annotations": [
      {
@@ -21961,7 +21961,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M43 35L51 62M43 35L85 35M77 62L85 62M43 35L85 10\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M17 29h26v12h-26zM85 4h26v12h-26zM85 29h26v12h-26zM51 56h26v12h-26zM85 56h26v12h-26z\"/></svg>"
   },
   "loss-budget": {
    "title": "1.2 Loss budget",
@@ -22077,7 +22078,7 @@
     ],
     "notes": {
      "title": "1.2 A loss budget",
-     "body": "The first sum anyone designing a link does. A 0 dBm laser [[laser]] goes through a patch\nconnector [[patch_tx]], 50 km of fibre [[span]] and another connector [[patch_rx]] to a\nmeter [[pm_rx]].\n\n## Loss in fibre\n\nPower falls exponentially with length, which is a straight line in decibels:\n\n$$P(L) = P(0)\\,10^{-\\alpha L/10} \\quad\\Leftrightarrow\\quad P_\\text{dBm}(L) = P_\\text{dBm}(0) - \\alpha L$$\n\nwith $\\alpha$ in dB/km: 0.2 dB/km is typical of standard fibre at 1550 nm, so 50 km costs 10 dB.\n\n## The budget\n\nBecause everything is in dB, the budget is an addition:\n\n$$P_\\text{rx} = P_\\text{tx} - \\alpha L - \\sum L_\\text{conn} = 0 - 10 - 2\\times0.5 = -11\\ \\text{dBm}$$\n\nThe **margin** is what is left over the receiver's sensitivity. A receiver that needs\n\u221220 dBm leaves 9 dB here, and a designer would keep 3 dB of it for ageing and repairs.\n\n## Sweep it\n\nOpen the **Sweep** button, choose [[span]] and its length, and run 0 to 100 km. The meter\nfalls 5 dB every 25 km, from \u22121 dBm (the connectors alone) to \u221221 dBm:\n\n| Length | 0 km | 25 km | 50 km | 75 km | 100 km |\n| :-- | :-- | :-- | :-- | :-- | :-- |\n| Received | \u22121 dBm | \u22126 dBm | \u221211 dBm | \u221216 dBm | \u221221 dBm |\n\n## Try this\n\n- At 1310 nm fibre loses about 0.35 dB/km. Change [[span]]'s attenuation and find the length\n  that leaves \u221220 dBm.\n- Add a 1:8 splitter: how much shorter must the fibre be for the same received power?"
+     "body": "The first sum anyone designing a link does. A 0 dBm laser [[laser]] goes through a patch\nconnector [[patch_tx]], 50 km of fibre [[span]] and another connector [[patch_rx]] to a\nmeter [[pm_rx]].\n\n## Loss in fibre\n\nPower falls exponentially with length, which is a straight line in decibels:\n\n$$P(L) = P(0)\\,10^{-\\alpha L/10} \\quad\\Leftrightarrow\\quad P_\\text{dBm}(L) = P_\\text{dBm}(0) - \\alpha L$$\n\nwith $\\alpha$ in dB/km: 0.2 dB/km is typical of standard fibre at 1550 nm, so 50 km costs 10 dB.\n\n## The budget\n\nBecause everything is in dB, the budget is an addition:\n\n$$P_\\text{rx} = P_\\text{tx} - \\alpha L - \\sum L_\\text{conn} = 0 - 10 - 2\\times0.5 = -11\\ \\text{dBm}$$\n\nThe **margin** is what is left over the receiver's sensitivity. A receiver that needs\n\u221220 dBm leaves 9 dB here, and a designer would keep 3 dB of it for ageing and repairs.\n\n## Sweep it\n\nOpen the **Sweep** button, choose [[span]] and its length, and run 0 to 100 km. The meter\nfalls 5 dB every 25 km, from \u22121 dBm (the connectors alone) to \u221221 dBm:\n\n| Length | 0 km | 25 km | 50 km | 75 km | 100 km |\n| :-- | :-- | :-- | :-- | :-- | :-- |\n| Received | \u22121 dBm | \u22126 dBm | \u221211 dBm | \u221216 dBm | \u221221 dBm |\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- At 1310 nm fibre loses about 0.35 dB/km. Set [[span]]'s attenuation to that,\n  [[span.attenuation=0.35]], and sweep its length to find what leaves \u221220 dBm:\n  [[sweep:span.length=0..60]].\n- Add a 1:8 splitter: how much shorter must the fibre be for the same received power?"
     },
     "annotations": [
      {
@@ -22131,7 +22132,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M74 35L79 36M23 36L29 36M99 36L105 36M49 36L54 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 32h19v9h-19zM29 32h19v9h-19zM54 32h19v9h-19zM79 32h19v9h-19zM105 32h19v9h-19z\"/></svg>"
   },
   "mzm-curve": {
    "title": "1.3 MZM transfer curve",
@@ -22225,7 +22227,7 @@
     ],
     "notes": {
      "title": "1.3 The Mach\u2013Zehnder transfer curve",
-     "body": "A Mach\u2013Zehnder modulator [[mzm]] splits the light of [[laser]] into two arms, shifts the phase\nof one against the other with a voltage, and recombines them. A DC source [[bias]] sets that\nvoltage and [[pm_out]] measures what comes out.\n\n## The cosine\n\nThe two arms interfere. With a phase difference $\\Delta\\phi = \\pi V/V_\\pi$,\n\n$$P_\\text{out} = P_\\text{in}\\cos^2\\left(\\frac{\\Delta\\phi}{2}\\right) = P_\\text{in}\\cos^2\\left(\\frac{\\pi V}{2V_\\pi}\\right)$$\n\n$V_\\pi$ is the voltage that takes the output from full to dark: 4 V here.\n\n## Bias points\n\n| Drive | Name | Output |\n| :-- | :-- | :-- |\n| $0$ | peak | 0 dBm |\n| $V_\\pi/2 = 2$ V | quadrature | \u22123 dBm |\n| $V_\\pi = 4$ V | null | \u221230 dBm |\n\nQuadrature is where the curve is steepest and most nearly straight, so an analogue or a small\ndigital signal is biased there. An on\u2013off keyed signal swings from peak to null instead.\n\n## Extinction ratio\n\nA real modulator never goes fully dark: its arms do not split exactly 50/50. The **extinction\nratio** says how dark,\n\n$$\\mathrm{ER} = 10\\log_{10}\\frac{P_\\text{max}}{P_\\text{min}}$$\n\n30 dB on [[mzm]], which is why the null reads \u221230 dBm and not $-\\infty$.\n\n## Sweep it\n\nOpen **Sweep**, pick [[bias]] and its voltage, and run 0 to 8 V in 0.25 V steps. The curve\nfalls to the null at 4 V and comes back at 8 V: the cosine is periodic in $2V_\\pi$.\n\n## Try this\n\n- Lower the extinction ratio of [[mzm]] to 15 dB. Which bias points move?\n- Set $V_\\pi$ to 2 V and find the new quadrature point."
+     "body": "A Mach\u2013Zehnder modulator [[mzm]] splits the light of [[laser]] into two arms, shifts the phase\nof one against the other with a voltage, and recombines them. A DC source [[bias]] sets that\nvoltage and [[pm_out]] measures what comes out.\n\n## The cosine\n\nThe two arms interfere. With a phase difference $\\Delta\\phi = \\pi V/V_\\pi$,\n\n$$P_\\text{out} = P_\\text{in}\\cos^2\\left(\\frac{\\Delta\\phi}{2}\\right) = P_\\text{in}\\cos^2\\left(\\frac{\\pi V}{2V_\\pi}\\right)$$\n\n$V_\\pi$ is the voltage that takes the output from full to dark: 4 V here.\n\n## Bias points\n\n| Drive | Name | Output |\n| :-- | :-- | :-- |\n| $0$ | peak | 0 dBm |\n| $V_\\pi/2 = 2$ V | quadrature | \u22123 dBm |\n| $V_\\pi = 4$ V | null | \u221230 dBm |\n\nQuadrature is where the curve is steepest and most nearly straight, so an analogue or a small\ndigital signal is biased there. An on\u2013off keyed signal swings from peak to null instead.\n\n## Extinction ratio\n\nA real modulator never goes fully dark: its arms do not split exactly 50/50. The **extinction\nratio** says how dark,\n\n$$\\mathrm{ER} = 10\\log_{10}\\frac{P_\\text{max}}{P_\\text{min}}$$\n\n30 dB on [[mzm]], which is why the null reads \u221230 dBm and not $-\\infty$.\n\n## Sweep it\n\nOpen **Sweep**, pick [[bias]] and its voltage, and run 0 to 8 V in 0.25 V steps. The curve\nfalls to the null at 4 V and comes back at 8 V: the cosine is periodic in $2V_\\pi$.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Lower the extinction ratio of [[mzm]] to 15 dB, [[mzm.extinction_ratio=15]], and sweep the bias\n  again, [[sweep:bias.voltage=0..8]]. Which bias points move?\n- Set $V_\\pi$ to 2 V, [[mzm.v_pi=2]], and find the new quadrature point."
     },
     "annotations": [
      {
@@ -22279,7 +22281,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--electrical)\" d=\"M37 55L47 37\"/><path stroke=\"var(--optical)\" d=\"M37 17L47 32M81 35L91 35\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 10h33v15h-33zM4 47h33v15h-33zM47 27h33v15h-33zM91 27h33v15h-33z\"/></svg>"
   },
   "pulse-spreading": {
    "title": "1.4 A pulse spreading in fibre",
@@ -22420,7 +22423,7 @@
     ],
     "notes": {
      "title": "1.4 A pulse spreading in fibre",
-     "body": "A Gaussian pulse [[pulse]] with $T_0 = 10$ ps goes through two 5 km pieces of standard fibre\n[[fibre_a]] [[fibre_b]]. Three oscilloscopes, [[launch]], [[after_5km]] and [[after_10km]],\ndraw it on one time axis in the **Scope** tab. Loss is set to zero so that dispersion is the\nonly thing happening.\n\n## Why it spreads\n\nA short pulse is made of many frequencies, and in fibre each travels at its own speed. That is\ngroup-velocity dispersion, written as $D$ in ps/(nm\u00b7km) on a datasheet and $\\beta_2$ in the\nequations:\n\n$$\\beta_2 = -\\frac{D\\,\\lambda^2}{2\\pi c} \\approx -21.7\\ \\text{ps}^2/\\text{km} \\quad (D = 17,\\ \\lambda = 1550\\ \\text{nm})$$\n\n## How fast\n\nThe distance over which dispersion matters is the **dispersion length**,\n\n$$L_D = \\frac{T_0^2}{|\\beta_2|} = \\frac{(10\\ \\text{ps})^2}{21.7\\ \\text{ps}^2/\\text{km}} = 4.6\\ \\text{km}$$\n\nand an unchirped Gaussian widens as\n\n$$\\frac{T_1}{T_0} = \\sqrt{1 + \\left(\\frac{z}{L_D}\\right)^2}$$\n\n| Scope | $z$ | $T_1/T_0$ | FWHM ($1.665\\,T$) |\n| :-- | :-- | :-- | :-- |\n| [[launch]] | 0 | 1 | 16.65 ps |\n| [[after_5km]] | 5 km | 1.48 | 24.6 ps |\n| [[after_10km]] | 10 km | 2.39 | 39.8 ps |\n\nThe scopes' FWHM readings are these numbers. The area under each trace is the same energy, so as\nthe pulse widens its peak falls by the same factor.\n\n## Try this\n\n- Halve the width of [[pulse]] to 5 ps. $L_D$ falls four times: how wide is it after 10 km?\n- Set [[fibre_b]]'s dispersion to \u221217. What does [[after_10km]] show, and why?\n- Tick *Show instantaneous frequency* in the Scope tab: dispersion leaves the pulse chirped. In standard fibre blue\n  travels faster, so the leading edge is bluer than the tail."
+     "body": "A Gaussian pulse [[pulse]] with $T_0 = 10$ ps goes through two 5 km pieces of standard fibre\n[[fibre_a]] [[fibre_b]]. Three oscilloscopes, [[launch]], [[after_5km]] and [[after_10km]],\ndraw it on one time axis in the **Scope** tab. Loss is set to zero so that dispersion is the\nonly thing happening.\n\n## Why it spreads\n\nA short pulse is made of many frequencies, and in fibre each travels at its own speed. That is\ngroup-velocity dispersion, written as $D$ in ps/(nm\u00b7km) on a datasheet and $\\beta_2$ in the\nequations:\n\n$$\\beta_2 = -\\frac{D\\,\\lambda^2}{2\\pi c} \\approx -21.7\\ \\text{ps}^2/\\text{km} \\quad (D = 17,\\ \\lambda = 1550\\ \\text{nm})$$\n\n## How fast\n\nThe distance over which dispersion matters is the **dispersion length**,\n\n$$L_D = \\frac{T_0^2}{|\\beta_2|} = \\frac{(10\\ \\text{ps})^2}{21.7\\ \\text{ps}^2/\\text{km}} = 4.6\\ \\text{km}$$\n\nand an unchirped Gaussian widens as\n\n$$\\frac{T_1}{T_0} = \\sqrt{1 + \\left(\\frac{z}{L_D}\\right)^2}$$\n\n| Scope | $z$ | $T_1/T_0$ | FWHM ($1.665\\,T$) |\n| :-- | :-- | :-- | :-- |\n| [[launch]] | 0 | 1 | 16.65 ps |\n| [[after_5km]] | 5 km | 1.48 | 24.6 ps |\n| [[after_10km]] | 10 km | 2.39 | 39.8 ps |\n\nThe scopes' FWHM readings are these numbers. The area under each trace is the same energy, so as\nthe pulse widens its peak falls by the same factor.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Halve the width of [[pulse]] to 5 ps, [[pulse.width=5]]. $L_D$ falls four times: how wide is it\n  after 10 km?\n- Set [[fibre_b]]'s dispersion to \u221217, [[fibre_b.dispersion=-17]]. What does [[after_10km]] show,\n  and why?\n- Tick *Show instantaneous frequency* in the Scope tab: dispersion leaves the pulse chirped. In standard fibre blue\n  travels faster, so the leading edge is bluer than the tail."
     },
     "annotations": [
      {
@@ -22474,7 +22477,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M124 10L91 59M81 10L47 59M37 13L47 13M81 10L91 13M37 13L4 59\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 5h33v15h-33zM47 5h33v15h-33zM91 5h33v15h-33zM4 52h33v15h-33zM47 52h33v15h-33zM91 52h33v15h-33z\"/></svg>"
   },
   "chirp-compression": {
    "title": "1.5 Chirped pulse compression",
@@ -22629,7 +22633,7 @@
     ],
     "notes": {
      "title": "1.5 Chirped pulse compression",
-     "body": "Two Gaussian pulses with the same $T_0 = 10$ ps but opposite chirp, [[up]] ($C = +2$) and\n[[down]] ($C = -2$), go through identical 1.84 km fibres [[fibre_up]] [[fibre_down]]. The\n**Scope** tab overlays the launched pulse [[launch]] and both outputs [[up_out]] [[down_out]].\n\n## Chirp\n\nA chirped pulse has a frequency that changes across it. With\n\n$$A(0, T) = \\sqrt{P_0}\\,\\exp\\left(-\\frac{1 - jC}{2}\\,\\frac{T^2}{T_0^2}\\right)$$\n\nthe instantaneous frequency is $\\delta f = C\\,T/(2\\pi T_0^2)$: for $C > 0$ the tail is bluer than\nthe head (an up-chirp). Tick *Show instantaneous frequency* in the\nScope tab to see that straight line.\n\n## The sign matters\n\nIn standard fibre $\\beta_2 < 0$, and blue light travels *faster*. An up-chirped pulse has its\nblue at the back, which catches up with the red at the front: the pulse first narrows. A\ndown-chirped pulse is already arranged the wrong way and spreads faster than an unchirped one.\n\n$$\\frac{T_1}{T_0} = \\sqrt{\\left(1 + \\frac{C\\beta_2 z}{T_0^2}\\right)^2 + \\left(\\frac{\\beta_2 z}{T_0^2}\\right)^2}$$\n\nThe narrowest point is at $z = L_D\\,C/(1 + C^2) = 0.4\\,L_D = 1.84$ km, where the width is\n$T_0/\\sqrt{1+C^2}$:\n\n| Scope | $C$ | $T_1/T_0$ | FWHM |\n| :-- | :-- | :-- | :-- |\n| [[launch]] | \u2014 | 1 | 16.65 ps |\n| [[up_out]] | +2 | 0.447 | 7.45 ps |\n| [[down_out]] | \u22122 | 1.84 | 30.7 ps |\n\nThis is how a directly modulated laser's chirp limits its reach, and how pulse compressors and\nchirped-pulse amplifiers work.\n\n## Try this\n\n- Make [[fibre_up]] twice as long. The pulse passes its narrowest point and spreads again.\n- Set the chirp of [[up]] to 0. Now both outputs spread the same way."
+     "body": "Two Gaussian pulses with the same $T_0 = 10$ ps but opposite chirp, [[up]] ($C = +2$) and\n[[down]] ($C = -2$), go through identical 1.84 km fibres [[fibre_up]] [[fibre_down]]. The\n**Scope** tab overlays the launched pulse [[launch]] and both outputs [[up_out]] [[down_out]].\n\n## Chirp\n\nA chirped pulse has a frequency that changes across it. With\n\n$$A(0, T) = \\sqrt{P_0}\\,\\exp\\left(-\\frac{1 - jC}{2}\\,\\frac{T^2}{T_0^2}\\right)$$\n\nthe instantaneous frequency is $\\delta f = C\\,T/(2\\pi T_0^2)$: for $C > 0$ the tail is bluer than\nthe head (an up-chirp). Tick *Show instantaneous frequency* in the\nScope tab to see that straight line.\n\n## The sign matters\n\nIn standard fibre $\\beta_2 < 0$, and blue light travels *faster*. An up-chirped pulse has its\nblue at the back, which catches up with the red at the front: the pulse first narrows. A\ndown-chirped pulse is already arranged the wrong way and spreads faster than an unchirped one.\n\n$$\\frac{T_1}{T_0} = \\sqrt{\\left(1 + \\frac{C\\beta_2 z}{T_0^2}\\right)^2 + \\left(\\frac{\\beta_2 z}{T_0^2}\\right)^2}$$\n\nThe narrowest point is at $z = L_D\\,C/(1 + C^2) = 0.4\\,L_D = 1.84$ km, where the width is\n$T_0/\\sqrt{1+C^2}$:\n\n| Scope | $C$ | $T_1/T_0$ | FWHM |\n| :-- | :-- | :-- | :-- |\n| [[launch]] | \u2014 | 1 | 16.65 ps |\n| [[up_out]] | +2 | 0.447 | 7.45 ps |\n| [[down_out]] | \u22122 | 1.84 | 30.7 ps |\n\nThis is how a directly modulated laser's chirp limits its reach, and how pulse compressors and\nchirped-pulse amplifiers work.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Make [[fibre_up]] twice as long, [[fibre_up.length=3.68]]. The pulse passes its narrowest point\n  and spreads again.\n- Set the chirp of [[up]] to 0, [[up.chirp=0]]. Now both outputs spread the same way."
     },
     "annotations": [
      {
@@ -22683,7 +22687,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M79 59L87 61M41 61L49 61M41 11L49 11M41 11L87 36M79 8L87 11\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M11 4h29v13h-29zM11 55h29v13h-29zM49 4h29v13h-29zM87 4h29v13h-29zM49 55h29v13h-29zM87 55h29v13h-29zM87 29h29v13h-29z\"/></svg>"
   },
   "soliton": {
    "title": "1.6 The fundamental soliton",
@@ -22826,7 +22831,7 @@
     ],
     "notes": {
      "title": "1.6 The fundamental soliton",
-     "body": "A hyperbolic-secant pulse [[soliton]] with $T_0 = 10$ ps is launched at exactly the power that\nmakes it a soliton, into two identical 14.5 km fibres: [[kerr_on]] with the Kerr effect and\n[[kerr_off]] without it. The **Scope** tab overlays the launch [[launch]] and the two outputs\n[[with_kerr]] [[dispersion_only]].\n\n## Two chirps that cancel\n\nDispersion alone spreads the pulse and chirps it (in anomalous fibre, blue ahead). The Kerr\neffect makes the refractive index depend on intensity, $n = n_0 + n_2 I$, so the pulse imposes\na phase on itself,\n\n$$\\phi_\\text{NL}(T) = \\gamma\\,|A(T)|^2\\,z$$\n\nwhich chirps it the *other* way. At the right peak power the two chirps cancel at every point of\nthe pulse and it travels unchanged.\n\n## The soliton condition\n\n$$N^2 = \\frac{\\gamma P_0 T_0^2}{|\\beta_2|} = 1 \\quad\\Rightarrow\\quad P_0 = \\frac{|\\beta_2|}{\\gamma T_0^2} = \\frac{21.7\\ \\text{ps}^2/\\text{km}}{1.3\\ \\text{W}^{-1}\\text{km}^{-1}\\times(10\\ \\text{ps})^2} = 167\\ \\text{mW}$$\n\nThe fibre is two soliton periods long, $z_0 = \\frac{\\pi}{2}L_D = 7.24$ km each.\n\n| Scope | FWHM | Peak |\n| :-- | :-- | :-- |\n| [[launch]] | 17.6 ps ($1.763\\,T_0$) | 167 mW |\n| [[with_kerr]] | 17.6 ps | 167 mW |\n| [[dispersion_only]] | 49.5 ps | 65 mW |\n\n## Try this\n\n- Double the peak power of [[soliton]] (+3 dB). Now $N = \\sqrt2$: the pulse narrows and breathes.\n- Quadruple it (+6 dB) for $N = 2$, and set [[kerr_on]] to 3.62 km ($z_0/2$). A second-order\n  soliton splits and re-forms once a period.\n- Put 0.2 dB/km of loss on [[kerr_on]]. As the power falls, the soliton slowly widens."
+     "body": "A hyperbolic-secant pulse [[soliton]] with $T_0 = 10$ ps is launched at exactly the power that\nmakes it a soliton, into two identical 14.5 km fibres: [[kerr_on]] with the Kerr effect and\n[[kerr_off]] without it. The **Scope** tab overlays the launch [[launch]] and the two outputs\n[[with_kerr]] [[dispersion_only]].\n\n## Two chirps that cancel\n\nDispersion alone spreads the pulse and chirps it (in anomalous fibre, blue ahead). The Kerr\neffect makes the refractive index depend on intensity, $n = n_0 + n_2 I$, so the pulse imposes\na phase on itself,\n\n$$\\phi_\\text{NL}(T) = \\gamma\\,|A(T)|^2\\,z$$\n\nwhich chirps it the *other* way. At the right peak power the two chirps cancel at every point of\nthe pulse and it travels unchanged.\n\n## The soliton condition\n\n$$N^2 = \\frac{\\gamma P_0 T_0^2}{|\\beta_2|} = 1 \\quad\\Rightarrow\\quad P_0 = \\frac{|\\beta_2|}{\\gamma T_0^2} = \\frac{21.7\\ \\text{ps}^2/\\text{km}}{1.3\\ \\text{W}^{-1}\\text{km}^{-1}\\times(10\\ \\text{ps})^2} = 167\\ \\text{mW}$$\n\nThe fibre is two soliton periods long, $z_0 = \\frac{\\pi}{2}L_D = 7.24$ km each.\n\n| Scope | FWHM | Peak |\n| :-- | :-- | :-- |\n| [[launch]] | 17.6 ps ($1.763\\,T_0$) | 167 mW |\n| [[with_kerr]] | 17.6 ps | 167 mW |\n| [[dispersion_only]] | 49.5 ps | 65 mW |\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Double the peak power of [[soliton]] (+3 dB), [[soliton.peak_power=25.23]]. Now $N = \\sqrt2$:\n  the pulse narrows and breathes.\n- Quadruple it (+6 dB) for $N = 2$, [[soliton.peak_power=28.24]], and set [[kerr_on]] to 3.62 km\n  ($z_0/2$), [[kerr_on.length=3.62]]. A second-order soliton splits and re-forms once a period.\n- Put 0.2 dB/km of loss on [[kerr_on]], [[kerr_on.attenuation=0.2]]. As the power falls, the\n  soliton slowly widens."
     },
     "annotations": [
      {
@@ -22880,7 +22885,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M79 59L87 61M41 36L49 61M41 36L49 11M41 36L87 36M79 8L87 11\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M11 29h29v13h-29zM49 4h29v13h-29zM49 55h29v13h-29zM87 29h29v13h-29zM87 4h29v13h-29zM87 55h29v13h-29z\"/></svg>"
   },
   "splitters": {
    "title": "1.7 Splitters and couplers",
@@ -23084,7 +23090,7 @@
     ],
     "notes": {
      "title": "1.7 Splitters, couplers and a combiner",
-     "body": "Three ways to divide or join light. A 1:4 splitter [[split4]] shares [[laser_a]] four ways.\nA directional coupler [[tap]] takes 10 % of [[laser_b]] off to a monitor. A combiner\n[[combiner]] puts one quarter of the first laser and the through port of the coupler onto one\nfibre, and [[pm_sum]] measures them together. The spectrum [[osa]] keeps apart what the meter\nadds: two lines, 1 nm apart, each at its own power.\n\n## Splitting costs 3 dB per halving\n\nAn ideal $1{:}N$ splitter gives each output $1/N$ of the power:\n\n$$L_\\text{split} = 10\\log_{10}N \\quad\\Rightarrow\\quad 1{:}4 = 6.02\\ \\text{dB}, \\quad 1{:}32 = 15.05\\ \\text{dB}$$\n\n[[pm_quarter]] reads \u22126.02 dBm, 0.25 mW. A passive optical network's 1:32 split costs more than\n70 km of fibre.\n\n## A coupler conserves power\n\nA coupler with power coupling $\\kappa$ sends $\\kappa$ across and keeps $1-\\kappa$ on the straight\npath:\n\n$$P_\\text{cross} = \\kappa P_\\text{in}, \\qquad P_\\text{through} = (1-\\kappa)\\,P_\\text{in}$$\n\nWith $\\kappa = 0.1$, the monitor [[pm_tap]] gets \u221210 dBm and the through port keeps 0.9 mW\n(\u22120.46 dBm). The two add back to the input: nothing is lost in an ideal coupler.\n\n## Powers add in milliwatts\n\nThe combiner joins two *different* wavelengths, 1550 and 1551 nm, so their powers simply add:\n\n$$P_\\text{sum} = 0.25 + 0.90 = 1.15\\ \\text{mW} = +0.61\\ \\text{dBm}$$\n\nAdding the dBm values, \u22126.02 + (\u22120.46), would be meaningless. Two beams at the *same* wavelength\nwould interfere instead, which is why [[combiner]] refuses them: that needs a coupler.\n\n## Try this\n\n- Change [[split4]]'s excess loss to 0.5 dB, as a real splitter has.\n- Set the coupling of [[tap]] to 0.5 for a 3 dB coupler. What does [[pm_sum]] read?\n- Set [[laser_b]] to 1550 nm and run: read the combiner's message in the Log tab."
+     "body": "Three ways to divide or join light. A 1:4 splitter [[split4]] shares [[laser_a]] four ways.\nA directional coupler [[tap]] takes 10 % of [[laser_b]] off to a monitor. A combiner\n[[combiner]] puts one quarter of the first laser and the through port of the coupler onto one\nfibre, and [[pm_sum]] measures them together. The spectrum [[osa]] keeps apart what the meter\nadds: two lines, 1 nm apart, each at its own power.\n\n## Splitting costs 3 dB per halving\n\nAn ideal $1{:}N$ splitter gives each output $1/N$ of the power:\n\n$$L_\\text{split} = 10\\log_{10}N \\quad\\Rightarrow\\quad 1{:}4 = 6.02\\ \\text{dB}, \\quad 1{:}32 = 15.05\\ \\text{dB}$$\n\n[[pm_quarter]] reads \u22126.02 dBm, 0.25 mW. A passive optical network's 1:32 split costs more than\n70 km of fibre.\n\n## A coupler conserves power\n\nA coupler with power coupling $\\kappa$ sends $\\kappa$ across and keeps $1-\\kappa$ on the straight\npath:\n\n$$P_\\text{cross} = \\kappa P_\\text{in}, \\qquad P_\\text{through} = (1-\\kappa)\\,P_\\text{in}$$\n\nWith $\\kappa = 0.1$, the monitor [[pm_tap]] gets \u221210 dBm and the through port keeps 0.9 mW\n(\u22120.46 dBm). The two add back to the input: nothing is lost in an ideal coupler.\n\n## Powers add in milliwatts\n\nThe combiner joins two *different* wavelengths, 1550 and 1551 nm, so their powers simply add:\n\n$$P_\\text{sum} = 0.25 + 0.90 = 1.15\\ \\text{mW} = +0.61\\ \\text{dBm}$$\n\nAdding the dBm values, \u22126.02 + (\u22120.46), would be meaningless. Two beams at the *same* wavelength\nwould interfere instead, which is why [[combiner]] refuses them: that needs a coupler.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Change [[split4]]'s excess loss to 0.5 dB, [[split4.excess_loss=0.5]], as a real splitter has.\n- Set the coupling of [[tap]] to 0.5 for a 3 dB coupler, [[tap.coupling=0.5]]. What does\n  [[pm_sum]] read?\n- Set [[laser_b]] to 1550 nm, [[laser_b.wavelength=1550]], and [[run]]: read the combiner's\n  message in the Log tab."
     },
     "annotations": [
      {
@@ -23138,7 +23144,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M61 9L67 25M61 44L67 28M85 27L90 64M61 7L90 8M85 27L90 27M61 47L90 45M38 8L43 8M38 45L43 45\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M20 4h18v8h-18zM20 41h18v8h-18zM43 4h18v8h-18zM43 41h18v8h-18zM67 23h18v8h-18zM90 4h18v8h-18zM90 41h18v8h-18zM90 23h18v8h-18zM90 60h18v8h-18z\"/></svg>"
   },
   "ook-eye": {
    "title": "2.1 Direct detection, eye diagram",
@@ -23352,7 +23359,7 @@
     ],
     "notes": {
      "title": "Direct detection: reading an eye",
-     "body": "A 10 Gb/s pseudo-random pattern [[prbs]] drives a Mach\u2013Zehnder modulator [[mzm]] that switches\nthe laser [[tx]] on and off. After 20 km of fibre [[fib]], a PIN photodiode [[pin]] and a\nfilter [[lpf]] turn the light back into a current. The eye [[eye]] folds that current over\ntwo bit periods, and [[ber]] counts errors against the original pattern.\n\n## The modulator\n\nDriven push\u2013pull, an MZM transmits\n\n$$P_\\text{out} = P_\\text{in}\\cos^2\\left(\\frac{\\pi V}{2V_\\pi}\\right)$$\n\nso a drive swinging between $0$ and $V_\\pi$ takes the light from full to nearly dark. How dark\nis set by the extinction ratio, $\\mathrm{ER} = 10\\log_{10}(P_1/P_0)$.\n\n## The fibre\n\nPower falls exponentially with length: $P(L) = P(0)\\,10^{-\\alpha L/10}$, with $\\alpha$ in dB/km.\nAt 0.2 dB/km, 20 km costs 4 dB. Chromatic dispersion spreads each pulse by roughly\n\n$$\\Delta\\tau \\approx D\\,L\\,\\Delta\\lambda$$\n\nWith $D = 17$ ps/(nm\u00b7km) and the 0.08 nm a 10 Gb/s signal occupies, that is about 27 ps,\na quarter of the 100 ps bit slot.\n\n## The photodiode and its noise\n\nThe photocurrent is $I = \\mathcal{R}P$. Two noises ride on it: shot noise, which grows with the\ncurrent, and the thermal noise of the load resistor, which does not.\n\n$$\\sigma^2 = 2q\\,(I + I_d)\\,B + \\frac{4k_BT}{R_L}\\,B$$\n\n## From the eye to a bit error rate\n\nWith the mean and spread of the one and zero rails read off the eye,\n\n$$Q = \\frac{I_1 - I_0}{\\sigma_1 + \\sigma_0}, \\qquad \\mathrm{BER} = \\frac{1}{2}\\,\\mathrm{erfc}\\left(\\frac{Q}{\\sqrt{2}}\\right)$$\n\n$Q = 6$ is the classic target: a BER of about $10^{-9}$.\n\n## Try this\n\n- Stretch [[fib]] to 60, 80 and 100 km. Does the eye lose height first, or width?\n- Lower the power of [[tx]] until errors appear. That power is the receiver's sensitivity.\n- Narrow [[lpf]] to 3 GHz. Less noise gets through, but neighbouring bits start to overlap."
+     "body": "A 10 Gb/s pseudo-random pattern [[prbs]] drives a Mach\u2013Zehnder modulator [[mzm]] that switches\nthe laser [[tx]] on and off. After 20 km of fibre [[fib]], a PIN photodiode [[pin]] and a\nfilter [[lpf]] turn the light back into a current. The eye [[eye]] folds that current over\ntwo bit periods, and [[ber]] counts errors against the original pattern.\n\n## The modulator\n\nDriven push\u2013pull, an MZM transmits\n\n$$P_\\text{out} = P_\\text{in}\\cos^2\\left(\\frac{\\pi V}{2V_\\pi}\\right)$$\n\nso a drive swinging between $0$ and $V_\\pi$ takes the light from full to nearly dark. How dark\nis set by the extinction ratio, $\\mathrm{ER} = 10\\log_{10}(P_1/P_0)$.\n\n## The fibre\n\nPower falls exponentially with length: $P(L) = P(0)\\,10^{-\\alpha L/10}$, with $\\alpha$ in dB/km.\nAt 0.2 dB/km, 20 km costs 4 dB. Chromatic dispersion spreads each pulse by roughly\n\n$$\\Delta\\tau \\approx D\\,L\\,\\Delta\\lambda$$\n\nWith $D = 17$ ps/(nm\u00b7km) and the 0.08 nm a 10 Gb/s signal occupies, that is about 27 ps,\na quarter of the 100 ps bit slot.\n\n## The photodiode and its noise\n\nThe photocurrent is $I = \\mathcal{R}P$. Two noises ride on it: shot noise, which grows with the\ncurrent, and the thermal noise of the load resistor, which does not.\n\n$$\\sigma^2 = 2q\\,(I + I_d)\\,B + \\frac{4k_BT}{R_L}\\,B$$\n\n## From the eye to a bit error rate\n\nWith the mean and spread of the one and zero rails read off the eye,\n\n$$Q = \\frac{I_1 - I_0}{\\sigma_1 + \\sigma_0}, \\qquad \\mathrm{BER} = \\frac{1}{2}\\,\\mathrm{erfc}\\left(\\frac{Q}{\\sqrt{2}}\\right)$$\n\n$Q = 6$ is the classic target: a BER of about $10^{-9}$.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Stretch [[fib]] to 60, 80 and 100 km: [[fib.length=60]] [[fib.length=80]] [[fib.length=100]].\n  Does the eye lose height first, or width?\n- Lower the power of [[tx]] until errors appear, [[sweep:tx.power=-30..0]]. That power is the\n  receiver's sensitivity.\n- Narrow [[lpf]] to 3 GHz, [[lpf.bandwidth=3]]. Less noise gets through, but neighbouring bits\n  start to overlap."
     },
     "annotations": [
      {
@@ -23416,7 +23423,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M19 40L109 53M19 40L22 40\"/><path stroke=\"var(--electrical)\" d=\"M106 40L109 51M106 40L109 29M89 40L92 40M36 40L39 42\"/><path stroke=\"var(--optical)\" d=\"M54 40L57 40M36 20L39 39M71 39L74 40\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 37h15v7h-15zM22 37h15v7h-15zM22 17h15v7h-15zM39 37h15v7h-15zM57 37h15v7h-15zM74 37h15v7h-15zM92 37h15v7h-15zM109 26h15v7h-15zM109 49h15v7h-15z\"/></svg>"
   },
   "receiver-sensitivity": {
    "title": "2.2 Receiver sensitivity, PIN and APD",
@@ -23753,7 +23761,7 @@
     ],
     "notes": {
      "title": "2.2 Receiver sensitivity: PIN against APD",
-     "body": "A 10 Gb/s on\u2013off keyed signal [[tx]] [[mzm]] goes through a variable attenuator [[att]] and is\nsplit three ways [[split]]: one copy to a power meter [[pm_rx]], one to a PIN photodiode\n[[pin]], and one to an avalanche photodiode [[apd]]. Each receiver has the same 7 GHz filter\nand an error counter, so the only difference between them is the detector. Their eyes,\n[[eye_pin]] and [[eye_apd]], are in the Eye tab: raise [[att]] and watch the PIN's close first.\n\n## What limits a PIN receiver\n\nThe photocurrent is $I = \\mathcal{R}P$. At low power the dominant noise is the thermal noise of\nthe load resistor, which does not depend on the signal at all:\n\n$$\\sigma_T^2 = \\frac{4k_BT}{R_L}\\,B$$\n\nSo $Q$ falls in proportion to the received power: halve the power and $Q$ halves.\n\n## What an APD changes\n\nAn avalanche photodiode multiplies the photocurrent by $M$ before the load sees it, so the signal\ngrows $M$ times while thermal noise stays put. The multiplication is random, which costs an\nexcess noise factor on the shot noise:\n\n$$\\sigma_s^2 = 2q\\,M^2F(M)\\,\\mathcal{R}P\\,B, \\qquad F(M) = kM + \\left(2 - \\frac{1}{M}\\right)(1 - k)$$\n\n$k$ is the ionisation ratio, 0.5 on [[apd]] (InGaAs).\n\n## Sensitivity\n\nThe **sensitivity** is the received power for $Q = 6$, a bit error rate of $10^{-9}$.\nOpen **Sweep**, choose [[att]] and its attenuation, and run 4 to 30 dB:\n\n| Receiver | Sensitivity at $Q = 6$ |\n| :-- | :-- |\n| PIN [[pin]] | \u221219.2 dBm |\n| APD [[apd]], $M = 10$ | \u221228.1 dBm |\n\nThe APD buys almost 9 dB, which is 45 km of fibre at 0.2 dB/km.\n\n## The optimum gain\n\nMore gain is not always better: signal grows as $M$, shot noise as $M^2F(M) \\approx kM^3$. At\n[[att]] = 20 dB (\u221227.8 dBm) the APD's $Q$ is 0.8 at $M = 1$, 6.4 at 10, peaks at 7.3 near\n$M = 20$ and falls back to 6.3 at 40.\n\n## Try this\n\n- Sweep the gain of [[apd]] from 1 to 40 at [[att]] = 20 dB, and find the peak.\n- Set its ionisation ratio to 0.02 (silicon). Where does the best gain move?\n- Narrow [[lpf_pin]] to 5 GHz. Thermal noise falls with $B$; does the eye stay open?"
+     "body": "A 10 Gb/s on\u2013off keyed signal [[tx]] [[mzm]] goes through a variable attenuator [[att]] and is\nsplit three ways [[split]]: one copy to a power meter [[pm_rx]], one to a PIN photodiode\n[[pin]], and one to an avalanche photodiode [[apd]]. Each receiver has the same 7 GHz filter\nand an error counter, so the only difference between them is the detector. Their eyes,\n[[eye_pin]] and [[eye_apd]], are in the Eye tab: raise [[att]] and watch the PIN's close first.\n\n## What limits a PIN receiver\n\nThe photocurrent is $I = \\mathcal{R}P$. At low power the dominant noise is the thermal noise of\nthe load resistor, which does not depend on the signal at all:\n\n$$\\sigma_T^2 = \\frac{4k_BT}{R_L}\\,B$$\n\nSo $Q$ falls in proportion to the received power: halve the power and $Q$ halves.\n\n## What an APD changes\n\nAn avalanche photodiode multiplies the photocurrent by $M$ before the load sees it, so the signal\ngrows $M$ times while thermal noise stays put. The multiplication is random, which costs an\nexcess noise factor on the shot noise:\n\n$$\\sigma_s^2 = 2q\\,M^2F(M)\\,\\mathcal{R}P\\,B, \\qquad F(M) = kM + \\left(2 - \\frac{1}{M}\\right)(1 - k)$$\n\n$k$ is the ionisation ratio, 0.5 on [[apd]] (InGaAs).\n\n## Sensitivity\n\nThe **sensitivity** is the received power for $Q = 6$, a bit error rate of $10^{-9}$.\nOpen **Sweep**, choose [[att]] and its attenuation, and run 4 to 30 dB:\n\n| Receiver | Sensitivity at $Q = 6$ |\n| :-- | :-- |\n| PIN [[pin]] | \u221219.2 dBm |\n| APD [[apd]], $M = 10$ | \u221228.1 dBm |\n\nThe APD buys almost 9 dB, which is 45 km of fibre at 0.2 dB/km.\n\n## The optimum gain\n\nMore gain is not always better: signal grows as $M$, shot noise as $M^2F(M) \\approx kM^3$. At\n[[att]] = 20 dB (\u221227.8 dBm) the APD's $Q$ is 0.8 at $M = 1$, 6.4 at 10, peaks at 7.3 near\n$M = 20$ and falls back to 6.3 at 40.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Sweep the gain of [[apd]] from 1 to 40 at [[att]] = 20 dB, [[sweep:apd.gain=1..40]], and find\n  the peak.\n- Set its ionisation ratio to 0.02 (silicon), [[apd.ionization_ratio=0.02]]. Where does the best\n  gain move?\n- Narrow [[lpf_pin]] to 5 GHz, [[lpf_pin.bandwidth=5]]. Thermal noise falls with $B$; does the eye\n  stay open?"
     },
     "annotations": [
      {
@@ -23817,7 +23825,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M16 21L97 52M16 21L97 37M16 21L19 21\"/><path stroke=\"var(--electrical)\" d=\"M93 51L97 51M93 36L97 35M93 51L112 51M93 36L112 36M78 51L81 51M78 36L81 36M31 21L19 37\"/><path stroke=\"var(--optical)\" d=\"M62 35L66 51M31 36L35 36M16 36L19 35M62 37L66 36M62 35L66 21M47 36L50 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 18h12v5h-12zM19 18h12v5h-12zM4 33h12v5h-12zM19 33h12v5h-12zM35 33h12v5h-12zM50 33h12v5h-12zM66 18h12v5h-12zM66 33h12v5h-12zM66 49h12v5h-12zM81 33h12v5h-12zM97 33h12v5h-12zM112 33h12v5h-12zM81 49h12v5h-12zM97 49h12v5h-12zM112 49h12v5h-12z\"/></svg>"
   },
   "dml-reach": {
    "title": "2.3 DML chirp and reach",
@@ -24202,7 +24211,7 @@
     ],
     "notes": {
      "title": "2.3 The reach of a directly modulated laser",
-     "body": "The same 10 Gb/s pattern [[prbs]] leaves two transmitters. On top, the drive current of a\ndirectly modulated laser [[dml]] is switched. Below, a CW laser [[cw]] is switched by a\nMach\u2013Zehnder [[mzm]]. The two are matched: the same average power and the same extinction ratio\n(4.84 dB), so the only difference is how the light was modulated. Each goes through 20 km of\nstandard fibre into an identical receiver. Compare the two eyes, [[eye_dml]] and\n[[eye_ext]], in the Eye tab.\n\n## Why a DML chirps\n\nThe light comes out when the carrier density in the laser moves, and the refractive index moves\nwith the carriers. So every change in power is also a change in frequency. The rate equations\ngive it as\n\n$$\\Delta\\nu(t) = \\frac{\\alpha}{4\\pi}\\left(\\frac{d}{dt}\\ln P(t) + \\kappa\\,P(t)\\right)$$\n\nThe first term is the **transient** chirp, at every edge. The second is the **adiabatic** chirp:\na one sits at a different frequency from a zero. $\\alpha$ is the linewidth enhancement factor,\n4 on [[dml]]. The oscilloscope [[chirp]] shows it: the frequency swings by about 21 GHz on the\nrising edges.\n\n## What dispersion does with it\n\nEach part of a bit now travels at its own speed. A frequency excursion $\\Delta\\nu$ is a\nwavelength excursion $\\Delta\\lambda = \\lambda^2\\Delta\\nu/c$, which dispersion turns into a delay:\n\n$$\\Delta\\tau = D\\,L\\,\\Delta\\lambda \\approx 17 \\times 20 \\times 0.17\\ \\text{nm} \\approx 58\\ \\text{ps}$$\n\nThat is more than half a 100 ps bit slot.\n\n| Transmitter | $Q$ after 20 km |\n| :-- | :-- |\n| [[dml]] | 2.7 |\n| [[cw]] + [[mzm]] | 39.8 |\n\nA Mach\u2013Zehnder driven push\u2013pull changes only the amplitude of the field, so it does not chirp.\nThat is why long-reach links use external modulation, and why 10G DMLs are sold for 10 to\n20 km.\n\n## Try this\n\n- Shorten [[fibre_dml]] to 0, 5 and 10 km. The eye at 5 km is better than back to back: the\n  fibre first undoes some of the laser's ringing.\n- Raise [[dml]]'s bias to 120 mA. It rings faster; does the $Q$ at 20 km improve?\n- Set both fibres' dispersion to 0. What is left of the gap is the laser's ringing, not its\n  chirp."
+     "body": "The same 10 Gb/s pattern [[prbs]] leaves two transmitters. On top, the drive current of a\ndirectly modulated laser [[dml]] is switched. Below, a CW laser [[cw]] is switched by a\nMach\u2013Zehnder [[mzm]]. The two are matched: the same average power and the same extinction ratio\n(4.84 dB), so the only difference is how the light was modulated. Each goes through 20 km of\nstandard fibre into an identical receiver. Compare the two eyes, [[eye_dml]] and\n[[eye_ext]], in the Eye tab.\n\n## Why a DML chirps\n\nThe light comes out when the carrier density in the laser moves, and the refractive index moves\nwith the carriers. So every change in power is also a change in frequency. The rate equations\ngive it as\n\n$$\\Delta\\nu(t) = \\frac{\\alpha}{4\\pi}\\left(\\frac{d}{dt}\\ln P(t) + \\kappa\\,P(t)\\right)$$\n\nThe first term is the **transient** chirp, at every edge. The second is the **adiabatic** chirp:\na one sits at a different frequency from a zero. $\\alpha$ is the linewidth enhancement factor,\n4 on [[dml]]. The oscilloscope [[chirp]] shows it: the frequency swings by about 21 GHz on the\nrising edges.\n\n## What dispersion does with it\n\nEach part of a bit now travels at its own speed. A frequency excursion $\\Delta\\nu$ is a\nwavelength excursion $\\Delta\\lambda = \\lambda^2\\Delta\\nu/c$, which dispersion turns into a delay:\n\n$$\\Delta\\tau = D\\,L\\,\\Delta\\lambda \\approx 17 \\times 20 \\times 0.17\\ \\text{nm} \\approx 58\\ \\text{ps}$$\n\nThat is more than half a 100 ps bit slot.\n\n| Transmitter | $Q$ after 20 km |\n| :-- | :-- |\n| [[dml]] | 2.7 |\n| [[cw]] + [[mzm]] | 39.8 |\n\nA Mach\u2013Zehnder driven push\u2013pull changes only the amplitude of the field, so it does not chirp.\nThat is why long-reach links use external modulation, and why 10G DMLs are sold for 10 to\n20 km.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Shorten [[fibre_dml]] to 0, 5 and 10 km: [[fibre_dml.length=0]] [[fibre_dml.length=5]]\n  [[fibre_dml.length=10]]. The eye at 5 km is better than back to back: the fibre first undoes\n  some of the laser's ringing.\n- Raise [[dml]]'s bias to 120 mA, [[dml.bias_current=120]]. It rings faster; does the $Q$ at 20 km\n  improve?\n- Set both fibres' dispersion to 0. What is left of the gap is the laser's ringing, not its\n  chirp."
     },
     "annotations": [
      {
@@ -24266,7 +24275,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M16 36L97 21M16 36L97 52M16 36L19 21M16 36L19 51\"/><path stroke=\"var(--electrical)\" d=\"M93 21L97 20M93 51L97 51M31 21L35 21M93 21L112 21M93 51L112 51M78 21L81 21M78 51L81 51M31 51L35 52\"/><path stroke=\"var(--optical)\" d=\"M47 21L50 31M47 21L50 21M47 51L50 51M31 41L35 51M62 20L66 21M62 51L66 51\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 33h12v5h-12zM19 18h12v5h-12zM35 18h12v5h-12zM19 49h12v5h-12zM19 38h12v5h-12zM35 49h12v5h-12zM50 28h12v5h-12zM50 18h12v5h-12zM66 18h12v5h-12zM81 18h12v5h-12zM97 18h12v5h-12zM112 18h12v5h-12zM50 49h12v5h-12zM66 49h12v5h-12zM81 49h12v5h-12zM97 49h12v5h-12zM112 49h12v5h-12z\"/></svg>"
   },
   "mode-partition": {
    "title": "2.4 Laser noise: mode partition",
@@ -24791,7 +24801,7 @@
     ],
     "notes": {
      "title": "2.4 Laser noise: mode partition in a Fabry\u2013Perot laser",
-     "body": "One 2.5 Gb/s pattern modulates three lasers at 1550 nm, each through 3 km of standard fibre\ninto the same receiver:\n\n- [[tx_dfb]], a single-frequency DFB laser;\n- [[tx_fp_steady]], a seven-mode Fabry\u2013Perot laser with its noise switched off (its modes sit at\n  their steady powers);\n- [[tx_fp]], the same Fabry\u2013Perot laser with its noise on.\n\nEach receiver has its eye: [[eye_fp]] is the one whose rails thicken.\n\n## Many modes, one reservoir\n\nA Fabry\u2013Perot cavity supports a comb of longitudinal modes, 1.1 nm apart here, and the gain\nkeeps several of them lasing. They all draw on the same carriers, so when one mode gains power\nanother loses it. The *sum* is quiet. Each mode on its own is not.\n\n## Dispersion splits them\n\nEach mode travels at its own group velocity. Seven modes span $6 \\times 1.1 = 6.6$ nm, so after\n3 km at 17 ps/(nm\u00b7km) they arrive\n\n$$\\Delta\\tau = D\\,L\\,\\Delta\\lambda = 17 \\times 3 \\times 6.6 \\approx 340\\ \\text{ps}$$\n\napart, most of a 400 ps bit. That alone smears the eye, and the steady laser [[tx_fp_steady]]\nshows how much.\n\n## Partition noise\n\nOnce the modes no longer arrive together, the power they were trading no longer cancels at the\ndetector. What is left is noise proportional to the signal itself, so turning up the power\ncannot beat it. The textbook estimate (Ogawa; a rule of thumb, not this model) is a relative\nnoise of\n\n$$r_\\text{mpn} = \\frac{k}{\\sqrt2}\\left[1 - e^{-(\\pi B D L \\sigma_\\lambda)^2}\\right]$$\n\nwith $k$ the partition coefficient and $\\sigma_\\lambda$ the laser's rms spectral width. It sets a\nceiling on $Q$ of about $1/r_\\text{mpn}$, whatever the received power.\n\n| Laser | $Q$ after 3 km |\n| :-- | :-- |\n| [[tx_dfb]] | 104 |\n| [[tx_fp_steady]] | 28.6 |\n| [[tx_fp]] | 13.0 |\n\nThe difference between the last two rows is partition noise and nothing else.\n\n## Try this\n\n- Raise the power of [[tx_fp]] by 10 dB. Its $Q$ barely moves: a noise floor, not a power limit.\n- Set [[fibre_fp]]'s dispersion to 0, as at 1310 nm. The modes arrive together and $Q$ doubles,\n  to about 26; what is left is the laser's total intensity noise. That is why Fabry\u2013Perot lasers\n  live in the O-band.\n- Cut [[tx_fp]]'s modes from 7 to 3."
+     "body": "One 2.5 Gb/s pattern modulates three lasers at 1550 nm, each through 3 km of standard fibre\ninto the same receiver:\n\n- [[tx_dfb]], a single-frequency DFB laser;\n- [[tx_fp_steady]], a seven-mode Fabry\u2013Perot laser with its noise switched off (its modes sit at\n  their steady powers);\n- [[tx_fp]], the same Fabry\u2013Perot laser with its noise on.\n\nEach receiver has its eye: [[eye_fp]] is the one whose rails thicken.\n\n## Many modes, one reservoir\n\nA Fabry\u2013Perot cavity supports a comb of longitudinal modes, 1.1 nm apart here, and the gain\nkeeps several of them lasing. They all draw on the same carriers, so when one mode gains power\nanother loses it. The *sum* is quiet. Each mode on its own is not.\n\n## Dispersion splits them\n\nEach mode travels at its own group velocity. Seven modes span $6 \\times 1.1 = 6.6$ nm, so after\n3 km at 17 ps/(nm\u00b7km) they arrive\n\n$$\\Delta\\tau = D\\,L\\,\\Delta\\lambda = 17 \\times 3 \\times 6.6 \\approx 340\\ \\text{ps}$$\n\napart, most of a 400 ps bit. That alone smears the eye, and the steady laser [[tx_fp_steady]]\nshows how much.\n\n## Partition noise\n\nOnce the modes no longer arrive together, the power they were trading no longer cancels at the\ndetector. What is left is noise proportional to the signal itself, so turning up the power\ncannot beat it. The textbook estimate (Ogawa; a rule of thumb, not this model) is a relative\nnoise of\n\n$$r_\\text{mpn} = \\frac{k}{\\sqrt2}\\left[1 - e^{-(\\pi B D L \\sigma_\\lambda)^2}\\right]$$\n\nwith $k$ the partition coefficient and $\\sigma_\\lambda$ the laser's rms spectral width. It sets a\nceiling on $Q$ of about $1/r_\\text{mpn}$, whatever the received power.\n\n| Laser | $Q$ after 3 km |\n| :-- | :-- |\n| [[tx_dfb]] | 104 |\n| [[tx_fp_steady]] | 28.6 |\n| [[tx_fp]] | 13.0 |\n\nThe difference between the last two rows is partition noise and nothing else.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Raise the power of [[tx_fp]] by 10 dB, [[tx_fp.power=10]]. Its $Q$ barely moves: a noise floor,\n  not a power limit.\n- Set [[fibre_fp]]'s dispersion to 0, [[fibre_fp.dispersion=0]], as at 1310 nm. The modes arrive together and $Q$ doubles,\n  to about 26; what is left is the laser's total intensity noise. That is why Fabry\u2013Perot lasers\n  live in the O-band.\n- Cut [[tx_fp]]'s modes from 7 to 3, [[tx_fp.modes=3]]."
     },
     "annotations": [
      {
@@ -24845,7 +24855,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M15 50L100 23M15 50L100 41M15 50L100 32M15 50L18 50\"/><path stroke=\"var(--electrical)\" d=\"M97 22L100 22M97 41L100 40M97 31L100 31M97 22L113 22M97 41L113 41M97 31L113 31M83 22L86 22M83 41L86 41M83 31L86 31M28 50L45 23M28 50L45 41M28 50L45 32\"/><path stroke=\"var(--optical)\" d=\"M56 22L59 22M56 41L59 41M56 31L59 31M42 22L45 22M42 41L45 40M42 31L45 31M69 22L72 22M69 40L72 41M69 31L72 31\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 47h11v5h-11zM18 47h11v5h-11zM31 20h11v5h-11zM45 20h11v5h-11zM59 20h11v5h-11zM72 20h11v5h-11zM86 20h11v5h-11zM100 20h11v5h-11zM113 20h11v5h-11zM31 29h11v5h-11zM45 29h11v5h-11zM59 29h11v5h-11zM72 29h11v5h-11zM86 29h11v5h-11zM100 29h11v5h-11zM113 29h11v5h-11zM31 38h11v5h-11zM45 38h11v5h-11zM59 38h11v5h-11zM72 38h11v5h-11zM86 38h11v5h-11zM100 38h11v5h-11zM113 38h11v5h-11z\"/></svg>"
   },
   "pam4-lane": {
    "title": "2.5 PAM4 lane with an equaliser",
@@ -25066,7 +25077,7 @@
     ],
     "notes": {
      "title": "2.5 A 53 Gb/s PAM4 lane with an equaliser",
-     "body": "A PAM4 driver [[pam4]] turns every two bits of [[prbs]] into one of four voltages, and a\nMach\u2013Zehnder [[mzm]] writes them onto 1310 nm light at 26.5625 GBd: 53 Gb/s, one lane of a\n200G data-centre link. The receiver [[pin]] has only 7 GHz of bandwidth [[lpf]], about a quarter\nof the symbol rate. The eye [[eye]] shows the result, and two equalisers measure it: [[eq_off]]\nwith one tap (no equalisation) and [[eq]] with nine feed-forward taps and two of decision\nfeedback.\n\n## Four levels on a cosine\n\nThe modulator's power is $\\cos^2$ of its voltage, so equally spaced volts give unequal steps of\npower and the outer eyes close first. The driver **pre-distorts**: it puts each level at the\nvoltage whose power is evenly spaced,\n\n$$V_k = \\frac{2V_\\pi}{\\pi}\\arccos\\sqrt{P_k/P_\\text{max}}$$\n\n## Inter-symbol interference\n\nA filter narrower than the symbol rate spreads each symbol into its neighbours. Sampled at the\nbest instant, what arrives is\n\n$$y_n = h_0 a_n + \\sum_{k \\ne 0} h_k a_{n-k} + \\text{noise}$$\n\nand the sum is the ISI. With four levels only a third of the eye height is left between them, so\nISI that a two-level signal would survive closes PAM4.\n\n## The equaliser\n\nThe feed-forward equaliser is a short filter that inverts the channel,\n$z_n = \\sum_j c_j y_{n-j}$, trained to minimise the error. The decision-feedback part subtracts\nthe ISI of symbols already decided, $z_n - \\sum_k b_k \\hat a_{n-k}$. A DFE cannot reach a\n*precursor*: a symbol it has not decided yet.\n\n| Receiver | SNR | Symbol errors |\n| :-- | :-- | :-- |\n| [[eq_off]] | 9.9 dB | 609 / 4096 |\n| [[eq]] | 38.7 dB | 0 / 4096 |\n\n## Try this\n\n- Turn off predistortion on [[pam4]]. Which of the three eyes closes first?\n- Widen [[lpf]] to 20 GHz and see how much the equaliser still has to do.\n- Set [[eq]] to 3 feed-forward taps and no feedback."
+     "body": "A PAM4 driver [[pam4]] turns every two bits of [[prbs]] into one of four voltages, and a\nMach\u2013Zehnder [[mzm]] writes them onto 1310 nm light at 26.5625 GBd: 53 Gb/s, one lane of a\n200G data-centre link. The receiver [[pin]] has only 7 GHz of bandwidth [[lpf]], about a quarter\nof the symbol rate. The eye [[eye]] shows the result, and two equalisers measure it: [[eq_off]]\nwith one tap (no equalisation) and [[eq]] with nine feed-forward taps and two of decision\nfeedback.\n\n## Four levels on a cosine\n\nThe modulator's power is $\\cos^2$ of its voltage, so equally spaced volts give unequal steps of\npower and the outer eyes close first. The driver **pre-distorts**: it puts each level at the\nvoltage whose power is evenly spaced,\n\n$$V_k = \\frac{2V_\\pi}{\\pi}\\arccos\\sqrt{P_k/P_\\text{max}}$$\n\n## Inter-symbol interference\n\nA filter narrower than the symbol rate spreads each symbol into its neighbours. Sampled at the\nbest instant, what arrives is\n\n$$y_n = h_0 a_n + \\sum_{k \\ne 0} h_k a_{n-k} + \\text{noise}$$\n\nand the sum is the ISI. With four levels only a third of the eye height is left between them, so\nISI that a two-level signal would survive closes PAM4.\n\n## The equaliser\n\nThe feed-forward equaliser is a short filter that inverts the channel,\n$z_n = \\sum_j c_j y_{n-j}$, trained to minimise the error. The decision-feedback part subtracts\nthe ISI of symbols already decided, $z_n - \\sum_k b_k \\hat a_{n-k}$. A DFE cannot reach a\n*precursor*: a symbol it has not decided yet.\n\n| Receiver | SNR | Symbol errors |\n| :-- | :-- | :-- |\n| [[eq_off]] | 9.9 dB | 609 / 4096 |\n| [[eq]] | 38.7 dB | 0 / 4096 |\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Turn off predistortion on [[pam4]], [[pam4.predistort=false]]. Which of the three eyes closes\n  first?\n- Widen [[lpf]] to 20 GHz, [[lpf.bandwidth=20]], and see how much the equaliser still has to do.\n- Set [[eq]] to 3 feed-forward taps and no feedback: [[eq.ffe_taps=3]] [[eq.dfe_taps=0]]."
     },
     "annotations": [
      {
@@ -25120,7 +25131,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M20 29L108 51M20 29L108 37M20 29L25 29\"/><path stroke=\"var(--electrical)\" d=\"M103 36L108 49M103 36L108 35M103 36L108 22M82 36L87 36M41 29L46 37\"/><path stroke=\"var(--optical)\" d=\"M41 43L46 35M62 36L66 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 25h16v7h-16zM25 25h16v7h-16zM25 39h16v7h-16zM46 32h16v7h-16zM66 32h16v7h-16zM87 32h16v7h-16zM108 19h16v7h-16zM108 32h16v7h-16zM108 46h16v7h-16z\"/></svg>"
   },
   "cwdm4": {
    "title": "2.6 CWDM4 in the O-band",
@@ -25833,7 +25845,7 @@
     ],
     "notes": {
      "title": "2.6 CWDM4: four lanes in the O-band",
-     "body": "Four 25.78 Gb/s lanes on the coarse WDM grid, [[tx0]] to [[tx3]] at 1331, 1311, 1291 and 1271\nnm, are combined by [[mux]], sent through 10 km of standard fibre [[fibre]] with no amplifier,\nsplit by [[demux]] and received on four PIN receivers. This is how a 100G data-centre optic\ncarries its four lanes. The spectrum is on [[osa]], and each lane's eye, [[eye0]] to [[eye3]],\nin the Eye tab.\n\n## The coarse grid\n\nITU-T G.694.2 places channels 20 nm apart in *wavelength* (dense WDM is uniform in frequency\ninstead). Each 20 nm slot leaves about 13 nm of passband, wide enough for a laser with no\ntemperature control to drift in, which is what makes CWDM optics cheap. [[mux]] steps its\nchannels in nanometres for this.\n\n## Why the O-band\n\nStandard fibre's dispersion crosses zero near 1310 nm. Close to that point it grows linearly\nwith the slope $S_0 \\approx 0.092$ ps/(nm\u00b2\u00b7km):\n\n$$D(\\lambda) \\approx S_0\\,(\\lambda - \\lambda_0)$$\n\n| Lane | $\\lambda$ | $D$ [ps/(nm\u00b7km)] | $Q$ |\n| :-- | :-- | :-- | :-- |\n| [[ber0]] | 1331 nm | +1.9 | 25.3 |\n| [[ber1]] | 1311 nm | +0.1 | 26.0 |\n| [[ber2]] | 1291 nm | \u22121.7 | 25.9 |\n| [[ber3]] | 1271 nm | \u22123.6 | 20.3 |\n\nThe lane furthest from the zero loses the most. With the slope set to zero all four read about\n26.\n\n## The budget\n\nFibre loss is higher here, about 0.35 dB/km, so 10 km costs 3.5 dB. Per lane:\n\n$$0\\ \\text{dBm} - 3\\ (\\text{modulator}) - 2\\ (\\text{mux}) - 3.5\\ (\\text{fibre}) - 2\\ (\\text{demux}) \\approx -10.5\\ \\text{dBm}$$\n\n## Try this\n\n- Set [[fibre]]'s dispersion slope to 0 and compare the four $Q$ values.\n- Lengthen [[fibre]] to 40 km. Which lane fails first, and why?\n- Move [[tx3]] by 7 nm and watch [[demux]] cut it off."
+     "body": "Four 25.78 Gb/s lanes on the coarse WDM grid, [[tx0]] to [[tx3]] at 1331, 1311, 1291 and 1271\nnm, are combined by [[mux]], sent through 10 km of standard fibre [[fibre]] with no amplifier,\nsplit by [[demux]] and received on four PIN receivers. This is how a 100G data-centre optic\ncarries its four lanes. The spectrum is on [[osa]], and each lane's eye, [[eye0]] to [[eye3]],\nin the Eye tab.\n\n## The coarse grid\n\nITU-T G.694.2 places channels 20 nm apart in *wavelength* (dense WDM is uniform in frequency\ninstead). Each 20 nm slot leaves about 13 nm of passband, wide enough for a laser with no\ntemperature control to drift in, which is what makes CWDM optics cheap. [[mux]] steps its\nchannels in nanometres for this.\n\n## Why the O-band\n\nStandard fibre's dispersion crosses zero near 1310 nm. Close to that point it grows linearly\nwith the slope $S_0 \\approx 0.092$ ps/(nm\u00b2\u00b7km):\n\n$$D(\\lambda) \\approx S_0\\,(\\lambda - \\lambda_0)$$\n\n| Lane | $\\lambda$ | $D$ [ps/(nm\u00b7km)] | $Q$ |\n| :-- | :-- | :-- | :-- |\n| [[ber0]] | 1331 nm | +1.9 | 25.3 |\n| [[ber1]] | 1311 nm | +0.1 | 26.0 |\n| [[ber2]] | 1291 nm | \u22121.7 | 25.9 |\n| [[ber3]] | 1271 nm | \u22123.6 | 20.3 |\n\nThe lane furthest from the zero loses the most. With the slope set to zero all four read about\n26.\n\n## The budget\n\nFibre loss is higher here, about 0.35 dB/km, so 10 km costs 3.5 dB. Per lane:\n\n$$0\\ \\text{dBm} - 3\\ (\\text{modulator}) - 2\\ (\\text{mux}) - 3.5\\ (\\text{fibre}) - 2\\ (\\text{demux}) \\approx -10.5\\ \\text{dBm}$$\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Set [[fibre]]'s dispersion slope to 0, [[fibre.dispersion_slope=0]], and compare the four $Q$\n  values.\n- Lengthen [[fibre]] to 40 km, [[fibre.length=40]]. Which lane fails first, and why?\n- Move [[tx3]] by 7 nm, [[tx3.wavelength=1278]], and watch [[demux]] cut it off."
     },
     "annotations": [
      {
@@ -25887,7 +25899,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M15 54L100 19M15 54L100 28M15 54L100 37M15 54L100 46M15 54L18 54\"/><path stroke=\"var(--electrical)\" d=\"M97 18L100 17M97 27L100 26M97 36L100 35M97 45L100 44M97 18L113 18M97 27L113 27M97 36L113 36M97 45L113 45M83 18L86 18M83 27L86 27M83 36L86 36M83 45L86 45M28 54L18 19M28 54L18 28M28 54L18 37M28 54L18 46\"/><path stroke=\"var(--optical)\" d=\"M56 31L59 31M42 31L45 31M28 18L31 30M28 27L31 31M28 36L31 32M28 45L31 33M15 18L18 17M15 27L18 26M15 36L18 35M15 45L18 44M56 31L59 18M69 30L72 18M69 31L72 27M69 32L72 36M69 33L72 45\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 52h11v5h-11zM18 52h11v5h-11zM31 29h11v5h-11zM59 29h11v5h-11zM4 15h11v5h-11zM18 15h11v5h-11zM4 25h11v5h-11zM18 25h11v5h-11zM4 34h11v5h-11zM18 34h11v5h-11zM4 43h11v5h-11zM18 43h11v5h-11zM45 29h11v5h-11zM59 15h11v5h-11zM72 15h11v5h-11zM86 15h11v5h-11zM100 15h11v5h-11zM113 15h11v5h-11zM72 25h11v5h-11zM86 25h11v5h-11zM100 25h11v5h-11zM113 25h11v5h-11zM72 34h11v5h-11zM86 34h11v5h-11zM100 34h11v5h-11zM113 34h11v5h-11zM72 43h11v5h-11zM86 43h11v5h-11zM100 43h11v5h-11zM113 43h11v5h-11z\"/></svg>"
   },
   "gpon": {
    "title": "2.7 GPON downstream, 1:32",
@@ -26140,7 +26153,7 @@
     ],
     "notes": {
      "title": "2.7 GPON downstream: one fibre, 32 homes",
-     "body": "A passive optical network shares one fibre between many homes with no powered equipment in the\nstreet. The optical line terminal at the exchange, [[olt]] with [[mzm]], sends 2.488 Gb/s at\n1490 nm through 20 km of feeder fibre [[feeder]] to a 1:32 splitter [[split32]]. Every home's\nONU receives the whole stream and keeps its own part. One ONU is drawn here: a meter [[pm_onu]]\nand an APD receiver [[apd]], whose eye is [[eye]].\n\n## The split is the budget\n\nAn ideal $1{:}N$ splitter costs $10\\log_{10}N$:\n\n$$1{:}32 \\;\\Rightarrow\\; 15.05\\ \\text{dB}$$\n\nplus about 1.5 dB of excess in a real planar splitter. That is more than the 5 dB of the 20 km\nfeeder at 0.25 dB/km.\n\n$$P_\\text{ONU} = 3 - 3\\ (\\text{modulator}) - 5\\ (\\text{feeder}) - 16.55\\ (\\text{split}) = -21.55\\ \\text{dBm}$$\n\n[[pm_onu]] reads \u221221.56 dBm. A GPON class B+ ONU must work at \u221228 dBm, which is why ONUs use an\nAPD (lesson 2.2), and the link here has 6.5 dB to spare: [[ber]] reads $Q = 35.6$.\n\n## Two directions, two wavelengths\n\nDownstream is 1490 nm and broadcast. Upstream is 1310 nm, and the ONUs take turns: each sends a\nshort burst in its own time slot. A burst arrives at the OLT with a power that depends on that\nhome's distance and splitter, so the upstream receiver has to settle on each burst's level within\na few bits. That needs a **burst-mode receiver**, which is not in the palette yet.\n\n## Try this\n\n- Add 3 dB to the excess loss of [[split32]]: that is a 1:64 split. What is left of the margin?\n- Lengthen [[feeder]] to 40 km. Does the APD still hold $Q = 6$?\n- Swap [[apd]] for a PIN photodiode and find the longest feeder that still works."
+     "body": "A passive optical network shares one fibre between many homes with no powered equipment in the\nstreet. The optical line terminal at the exchange, [[olt]] with [[mzm]], sends 2.488 Gb/s at\n1490 nm through 20 km of feeder fibre [[feeder]] to a 1:32 splitter [[split32]]. Every home's\nONU receives the whole stream and keeps its own part. One ONU is drawn here: a meter [[pm_onu]]\nand an APD receiver [[apd]], whose eye is [[eye]].\n\n## The split is the budget\n\nAn ideal $1{:}N$ splitter costs $10\\log_{10}N$:\n\n$$1{:}32 \\;\\Rightarrow\\; 15.05\\ \\text{dB}$$\n\nplus about 1.5 dB of excess in a real planar splitter. That is more than the 5 dB of the 20 km\nfeeder at 0.25 dB/km.\n\n$$P_\\text{ONU} = 3 - 3\\ (\\text{modulator}) - 5\\ (\\text{feeder}) - 16.55\\ (\\text{split}) = -21.55\\ \\text{dBm}$$\n\n[[pm_onu]] reads \u221221.56 dBm. A GPON class B+ ONU must work at \u221228 dBm, which is why ONUs use an\nAPD (lesson 2.2), and the link here has 6.5 dB to spare: [[ber]] reads $Q = 35.6$.\n\n## Two directions, two wavelengths\n\nDownstream is 1490 nm and broadcast. Upstream is 1310 nm, and the ONUs take turns: each sends a\nshort burst in its own time slot. A burst arrives at the OLT with a power that depends on that\nhome's distance and splitter, so the upstream receiver has to settle on each burst's level within\na few bits. That needs a **burst-mode receiver**, which is not in the palette yet.\n\n## Try this\n\nEach button sets one value through the inspector; [[run]] runs the link again.\n\n- Add 3 dB to the excess loss of [[split32]], [[split32.excess_loss=4.5]]: that is a 1:64 split.\n  What is left of the margin?\n- Lengthen [[feeder]] to 40 km, [[feeder.length=40]]. Does the APD still hold $Q = 6$?\n- Swap [[apd]] for a PIN photodiode and find the longest feeder that still works."
     },
     "annotations": [
      {
@@ -26194,7 +26207,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M16 31L97 42M16 31L19 31\"/><path stroke=\"var(--electrical)\" d=\"M93 41L97 40M93 41L112 41M78 41L81 41M31 31L19 42\"/><path stroke=\"var(--optical)\" d=\"M62 42L66 41M31 41L35 41M16 41L19 40M62 40L66 31M47 40L50 41\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 28h12v5h-12zM19 28h12v5h-12zM4 38h12v5h-12zM19 38h12v5h-12zM35 38h12v5h-12zM50 38h12v5h-12zM66 28h12v5h-12zM66 38h12v5h-12zM81 38h12v5h-12zM97 38h12v5h-12zM112 38h12v5h-12z\"/></svg>"
   },
   "edfa-basics": {
    "title": "3.1 One EDFA, before and after",
@@ -26399,7 +26413,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M29 36L68 36M29 36L36 57M92 36L99 57M92 36L99 36M29 36L36 15M92 36L99 15\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 30h25v11h-25zM68 30h25v11h-25zM36 9h25v11h-25zM36 52h25v11h-25zM99 9h25v11h-25zM99 52h25v11h-25zM99 30h25v11h-25z\"/></svg>"
   },
   "amplified-chain": {
    "title": "3.2 A chain of amplified spans",
@@ -26953,7 +26968,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M28 19L31 20M56 19L59 20M83 19L86 20M110 19L113 20M28 42L31 43M56 42L59 43M83 42L86 43M110 42L113 43M42 20L31 36M124 43L113 34M42 20L31 29M69 20L59 29M124 20L113 29M124 43L113 52M15 20L18 20M42 20L45 20M69 20L72 20M97 20L100 20M124 20L18 43M42 43L45 43M69 43L72 43M97 43L100 43\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 18h11v5h-11zM18 18h11v5h-11zM31 18h11v5h-11zM31 27h11v5h-11zM31 34h11v5h-11zM45 18h11v5h-11zM59 18h11v5h-11zM59 27h11v5h-11zM72 18h11v5h-11zM86 18h11v5h-11zM100 18h11v5h-11zM113 18h11v5h-11zM113 27h11v5h-11zM18 40h11v5h-11zM31 40h11v5h-11zM45 40h11v5h-11zM59 40h11v5h-11zM72 40h11v5h-11zM86 40h11v5h-11zM100 40h11v5h-11zM113 40h11v5h-11zM113 50h11v5h-11zM113 31h11v5h-11z\"/></svg>"
   },
   "wdm-osa": {
    "title": "3.3 WDM spectrum, 4 channels",
@@ -27436,7 +27452,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M15 57L18 57\"/><path stroke=\"var(--electrical)\" d=\"M29 57L31 16M29 57L31 26M29 57L31 35M29 57L31 45\"/><path stroke=\"var(--optical)\" d=\"M70 29L72 30M97 29L99 30M56 30L58 30M83 30L85 30M43 15L45 29M43 25L45 30M43 35L45 29M43 44L45 29M15 15L31 14M15 25L31 24M15 35L31 34M15 44L31 44M110 30L113 17M110 30L113 42M110 30L113 31\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 55h11v5h-11zM18 55h11v5h-11zM45 27h11v5h-11zM4 12h11v5h-11zM31 12h11v5h-11zM4 22h11v5h-11zM31 22h11v5h-11zM4 32h11v5h-11zM31 32h11v5h-11zM4 42h11v5h-11zM31 42h11v5h-11zM58 27h11v5h-11zM72 27h11v5h-11zM85 27h11v5h-11zM99 27h11v5h-11zM113 14h11v5h-11zM113 28h11v5h-11zM113 40h11v5h-11z\"/></svg>"
   },
   "dwdm-link": {
    "title": "3.4 DWDM link, 8 \u00d7 10 Gb/s",
@@ -28231,7 +28248,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M13 65L115 46M13 65L14 65\"/><path stroke=\"var(--electrical)\" d=\"M114 46L115 45M104 46L105 46M23 65L24 7M23 65L24 15M23 65L24 22M23 65L24 29M23 65L24 37M23 65L24 44M23 65L24 51M23 65L24 59\"/><path stroke=\"var(--optical)\" d=\"M43 32L45 32M63 32L65 32M83 32L85 39M94 40L95 32M33 7L34 31M33 14L34 32M33 21L34 33M33 29L34 33M33 36L34 31M33 43L34 31M33 51L34 31M33 58L34 31M13 7L24 6M13 14L24 13M13 21L24 21M13 29L24 28M13 36L24 35M13 43L24 43M13 51L24 50M13 58L24 57M83 32L85 19M83 32L85 26M94 40L95 46M73 32L75 32M53 32L55 32\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 63h9v4h-9zM14 63h9v4h-9zM34 30h9v4h-9zM4 5h9v4h-9zM24 5h9v4h-9zM4 12h9v4h-9zM24 12h9v4h-9zM4 19h9v4h-9zM24 19h9v4h-9zM4 27h9v4h-9zM24 27h9v4h-9zM4 34h9v4h-9zM24 34h9v4h-9zM4 41h9v4h-9zM24 41h9v4h-9zM4 49h9v4h-9zM24 49h9v4h-9zM4 56h9v4h-9zM24 56h9v4h-9zM45 30h9v4h-9zM55 30h9v4h-9zM65 30h9v4h-9zM75 30h9v4h-9zM85 17h9v4h-9zM85 24h9v4h-9zM85 37h9v4h-9zM95 30h9v4h-9zM95 44h9v4h-9zM105 44h9v4h-9zM115 44h9v4h-9z\"/></svg>"
   },
   "launch-power": {
    "title": "3.5 Optimum launch power",
@@ -28884,7 +28902,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M11 23L107 50M11 23L13 23\"/><path stroke=\"var(--electrical)\" d=\"M105 49L107 49M105 49L117 49M96 49L98 49M21 23L13 30\"/><path stroke=\"var(--optical)\" d=\"M21 29L23 29M39 29L42 29M68 29L70 29M96 29L98 29M39 42L42 43M68 42L70 43M49 29L51 29M77 29L79 29M105 29L107 29M49 42L51 43M77 42L79 43M11 29L13 29M86 43L89 43M86 43L89 49M30 29L23 23M30 29L32 29M58 29L60 29M86 29L89 29M115 29L32 43M58 43L60 43\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 21h7v3h-7zM13 21h7v3h-7zM4 27h7v3h-7zM13 27h7v3h-7zM23 27h7v3h-7zM23 21h7v3h-7zM32 27h7v3h-7zM42 27h7v3h-7zM51 27h7v3h-7zM60 27h7v3h-7zM70 27h7v3h-7zM79 27h7v3h-7zM89 27h7v3h-7zM98 27h7v3h-7zM107 27h7v3h-7zM32 41h7v3h-7zM42 41h7v3h-7zM51 41h7v3h-7zM60 41h7v3h-7zM70 41h7v3h-7zM79 41h7v3h-7zM89 41h7v3h-7zM89 48h7v3h-7zM98 48h7v3h-7zM107 48h7v3h-7zM117 48h7v3h-7z\"/></svg>"
   },
   "fwm-dsf": {
    "title": "3.6 Four-wave mixing on G.653 fibre",
@@ -29184,7 +29203,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M74 35L79 19M74 37L79 53M23 11L29 33M23 28L29 35M23 44L29 37M23 61L29 39M99 18L105 19M99 51L105 53M49 36L54 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M29 32h19v9h-19zM4 7h19v9h-19zM4 23h19v9h-19zM4 40h19v9h-19zM4 57h19v9h-19zM54 32h19v9h-19zM79 15h19v9h-19zM105 15h19v9h-19zM79 48h19v9h-19zM105 48h19v9h-19z\"/></svg>"
   },
   "roadm": {
    "title": "3.9 A ROADM add/drop node",
@@ -29999,7 +30019,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M51 47L110 39M10 44L69 39M10 44L12 44M51 47L53 47\"/><path stroke=\"var(--electrical)\" d=\"M108 39L110 38M67 39L69 38M108 39L118 39M67 39L77 39M100 39L101 39M59 39L61 39M18 44L12 20M18 44L12 26M18 44L12 31M18 44L12 36M59 47L53 53\"/><path stroke=\"var(--optical)\" d=\"M83 28L85 28M35 27L36 28M75 27L77 28M18 20L20 27M18 25L20 28M18 31L20 28M18 36L20 29M10 20L12 19M10 25L12 25M10 31L12 30M10 36L12 36M51 52L53 52M43 28L36 20M51 27L69 20M92 28L93 39M51 28L53 39M27 28L28 28M51 27L69 28M59 52L45 28M43 28L45 27\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 43h6v3h-6zM12 43h6v3h-6zM20 26h6v3h-6zM4 18h6v3h-6zM12 18h6v3h-6zM4 24h6v3h-6zM12 24h6v3h-6zM4 29h6v3h-6zM12 29h6v3h-6zM4 35h6v3h-6zM12 35h6v3h-6zM28 26h6v3h-6zM36 26h6v3h-6zM36 18h6v3h-6zM45 26h6v3h-6zM53 37h6v3h-6zM61 37h6v3h-6zM69 37h6v3h-6zM77 37h6v3h-6zM45 45h6v3h-6zM53 45h6v3h-6zM45 51h6v3h-6zM53 51h6v3h-6zM69 26h6v3h-6zM77 26h6v3h-6zM69 18h6v3h-6zM85 26h6v3h-6zM93 37h6v3h-6zM101 37h6v3h-6zM110 37h6v3h-6zM118 37h6v3h-6z\"/></svg>"
   },
   "raman": {
    "title": "3.10 Distributed Raman amplification",
@@ -30273,7 +30294,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M61 18L67 18M61 54L67 54M88 18L94 27M88 54L94 63M88 18L94 9M88 54L94 45M34 18L40 18M34 54L40 54\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M13 13h21v9h-21zM40 13h21v9h-21zM67 13h21v9h-21zM94 4h21v9h-21zM94 22h21v9h-21zM13 49h21v9h-21zM40 49h21v9h-21zM67 49h21v9h-21zM94 40h21v9h-21zM94 59h21v9h-21z\"/></svg>"
   },
   "qpsk-b2b": {
    "title": "4.1 QPSK back to back",
@@ -30697,7 +30719,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M13 24L16 24\"/><path stroke=\"var(--electrical)\" d=\"M38 23L41 32M38 24L41 33M99 31L102 31M99 33L102 32\"/><path stroke=\"var(--optical)\" d=\"M63 32L65 32M38 32L41 31M75 32L90 48M75 32L78 48M75 32L90 31M87 24L90 33M50 32L53 32\"/><path stroke=\"var(--symbol)\" d=\"M112 32L115 40M26 24L29 24M26 24L102 33M112 32L115 23M26 24L115 24\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 22h9v4h-9zM16 22h9v4h-9zM29 22h9v4h-9zM29 30h9v4h-9zM41 30h9v4h-9zM53 30h9v4h-9zM65 30h9v4h-9zM78 46h9v4h-9zM90 46h9v4h-9zM78 22h9v4h-9zM90 30h9v4h-9zM102 30h9v4h-9zM115 22h9v4h-9zM115 38h9v4h-9z\"/></svg>"
   },
   "coherent-sdfec": {
    "title": "4.3 Coherent link, soft-decision FEC",
@@ -31053,7 +31076,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M21 37L45 64M21 35L25 36\"/><path stroke=\"var(--electrical)\" d=\"M62 35L66 36M62 37L66 38M103 35L4 61M103 37L4 63\"/><path stroke=\"var(--optical)\" d=\"M62 9L66 34M83 36L107 9M83 36L86 35M103 9L86 37\"/><path stroke=\"var(--soft)\" d=\"M42 63L45 62\"/><path stroke=\"var(--symbol)\" d=\"M21 63L66 63M42 36L45 36M21 63L25 63M42 36L4 65\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 32h17v8h-17zM25 32h17v8h-17zM45 32h17v8h-17zM45 5h17v8h-17zM66 32h17v8h-17zM107 5h17v8h-17zM86 5h17v8h-17zM86 32h17v8h-17zM4 59h17v8h-17zM25 59h17v8h-17zM45 59h17v8h-17zM66 59h17v8h-17z\"/></svg>"
   },
   "dualpol": {
    "title": "4.4 Dual polarisation, 256 Gb/s",
@@ -31719,7 +31743,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M13 20L15 20M13 50L15 50\"/><path stroke=\"var(--electrical)\" d=\"M35 19L37 27M35 21L37 28M35 49L37 42M35 50L37 43M79 34L82 26M79 34L82 27M79 35L82 41M79 36L82 42\"/><path stroke=\"var(--optical)\" d=\"M24 34L37 26M24 36L37 41M46 27L49 34M46 42L49 36M57 35L60 35M68 35L71 34M79 42L71 36M13 35L15 35\"/><path stroke=\"var(--symbol)\" d=\"M91 27L82 52M113 27L115 27M113 42L115 50M102 34L104 27M102 36L104 42M24 20L26 20M24 50L26 50M91 27L93 34M91 42L93 36M24 20L82 28M24 50L82 43M113 27L115 19M24 20L115 21M113 42L115 42M24 50L115 43\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 33h9v4h-9zM15 33h9v4h-9zM4 18h9v4h-9zM15 18h9v4h-9zM26 18h9v4h-9zM37 26h9v4h-9zM4 48h9v4h-9zM15 48h9v4h-9zM26 48h9v4h-9zM37 40h9v4h-9zM49 33h9v4h-9zM60 33h9v4h-9zM71 40h9v4h-9zM71 33h9v4h-9zM82 26h9v4h-9zM82 40h9v4h-9zM82 50h9v4h-9zM93 33h9v4h-9zM104 26h9v4h-9zM115 18h9v4h-9zM115 26h9v4h-9zM104 40h9v4h-9zM115 40h9v4h-9zM115 48h9v4h-9z\"/></svg>"
   },
   "acquisition": {
    "title": "4.5 Acquiring a carrier 20 GHz away",
@@ -32115,7 +32140,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M13 28L16 28\"/><path stroke=\"var(--electrical)\" d=\"M63 35L65 35M63 37L65 37M38 27L41 36M38 29L41 37M87 35L90 35M87 36L90 36M75 35L78 35M75 36L78 37\"/><path stroke=\"var(--optical)\" d=\"M38 36L41 35M50 36L53 35M63 28L53 37\"/><path stroke=\"var(--symbol)\" d=\"M112 35L115 44M26 28L29 28M99 36L102 36M26 28L90 37M112 35L115 27M26 28L115 29\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 26h9v4h-9zM16 26h9v4h-9zM29 26h9v4h-9zM29 34h9v4h-9zM41 34h9v4h-9zM53 26h9v4h-9zM53 34h9v4h-9zM65 34h9v4h-9zM78 34h9v4h-9zM90 34h9v4h-9zM102 34h9v4h-9zM115 26h9v4h-9zM115 42h9v4h-9z\"/></svg>"
   },
   "zr400": {
    "title": "4.6a 400ZR over one span",
@@ -32866,7 +32892,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M11 23L13 23M11 49L13 49\"/><path stroke=\"var(--electrical)\" d=\"M77 35L79 29M77 36L79 30M77 36L79 42M77 37L79 43M30 23L32 30M30 24L32 31M30 48L32 42M30 49L32 43M86 29L89 29M86 30L89 30M86 41L89 41M86 42L89 42\"/><path stroke=\"var(--optical)\" d=\"M58 35L60 36M49 36L51 36M30 35L32 29M30 37L32 41M68 36L70 23M39 30L42 35M39 42L42 37M21 36L23 36M68 36L70 35M77 42L70 37\"/><path stroke=\"var(--symbol)\" d=\"M105 35L107 30M105 37L107 42M21 23L23 23M21 49L23 49M96 30L98 35M96 42L98 37M21 23L89 31M21 49L89 43M115 30L117 29M21 23L117 30M115 42L117 42M21 49L117 43\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M13 34h7v3h-7zM23 34h7v3h-7zM4 22h7v3h-7zM13 22h7v3h-7zM23 22h7v3h-7zM32 28h7v3h-7zM4 47h7v3h-7zM13 47h7v3h-7zM23 47h7v3h-7zM32 41h7v3h-7zM42 34h7v3h-7zM51 34h7v3h-7zM60 34h7v3h-7zM70 22h7v3h-7zM70 41h7v3h-7zM70 34h7v3h-7zM79 28h7v3h-7zM89 28h7v3h-7zM79 41h7v3h-7zM89 41h7v3h-7zM98 34h7v3h-7zM107 28h7v3h-7zM117 28h7v3h-7zM107 41h7v3h-7zM117 41h7v3h-7z\"/></svg>"
   },
   "zr800": {
    "title": "4.6b 800ZR over one span",
@@ -33617,7 +33644,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M11 23L13 23M11 49L13 49\"/><path stroke=\"var(--electrical)\" d=\"M77 35L79 29M77 36L79 30M77 36L79 42M77 37L79 43M30 23L32 30M30 24L32 31M30 48L32 42M30 49L32 43M86 29L89 29M86 30L89 30M86 41L89 41M86 42L89 42\"/><path stroke=\"var(--optical)\" d=\"M58 35L60 36M49 36L51 36M30 35L32 29M30 37L32 41M68 36L70 23M39 30L42 35M39 42L42 37M21 36L23 36M68 36L70 35M77 42L70 37\"/><path stroke=\"var(--symbol)\" d=\"M105 35L107 30M105 37L107 42M21 23L23 23M21 49L23 49M96 30L98 35M96 42L98 37M21 23L89 31M21 49L89 43M115 30L117 29M21 23L117 30M115 42L117 42M21 49L117 43\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M13 34h7v3h-7zM23 34h7v3h-7zM4 22h7v3h-7zM13 22h7v3h-7zM23 22h7v3h-7zM32 28h7v3h-7zM4 47h7v3h-7zM13 47h7v3h-7zM23 47h7v3h-7zM32 41h7v3h-7zM42 34h7v3h-7zM51 34h7v3h-7zM60 34h7v3h-7zM70 22h7v3h-7zM70 41h7v3h-7zM70 34h7v3h-7zM79 28h7v3h-7zM89 28h7v3h-7zM79 41h7v3h-7zM89 41h7v3h-7zM98 34h7v3h-7zM107 28h7v3h-7zM117 28h7v3h-7zM107 41h7v3h-7zM117 41h7v3h-7z\"/></svg>"
   },
   "loop": {
    "title": "4.7 A recirculating loop",
@@ -33800,7 +33828,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M23 36L29 36M99 51L29 36M49 37L54 19M99 19L79 53M74 19L79 19M49 35L105 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 32h19v9h-19zM29 32h19v9h-19zM54 15h19v9h-19zM79 15h19v9h-19zM79 48h19v9h-19zM105 32h19v9h-19z\"/></svg>"
   },
   "pcs": {
    "title": "4.8 Probabilistic shaping, 16-QAM",
@@ -34457,7 +34486,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M15 45L18 45M15 18L18 18\"/><path stroke=\"var(--electrical)\" d=\"M42 44L45 54M42 46L45 55M42 17L45 27M42 19L45 28M97 53L100 53M97 55L100 54M97 26L100 26M97 28L100 27\"/><path stroke=\"var(--optical)\" d=\"M69 54L72 54M69 27L72 27M42 54L45 53M42 27L45 26M83 54L86 53M83 45L86 55M83 27L86 26M83 18L86 28M56 54L59 54M56 27L59 27\"/><path stroke=\"var(--symbol)\" d=\"M110 54L113 54M110 27L113 27M28 45L31 45M28 18L31 18M28 45L100 55M28 18L100 28M110 54L113 44M28 45L113 46M110 27L113 17M28 18L113 19\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 15h11v5h-11zM18 15h11v5h-11zM31 15h11v5h-11zM31 25h11v5h-11zM45 25h11v5h-11zM59 25h11v5h-11zM72 25h11v5h-11zM72 15h11v5h-11zM86 25h11v5h-11zM100 25h11v5h-11zM113 15h11v5h-11zM113 25h11v5h-11zM4 43h11v5h-11zM18 43h11v5h-11zM31 43h11v5h-11zM31 52h11v5h-11zM45 52h11v5h-11zM59 52h11v5h-11zM72 52h11v5h-11zM72 43h11v5h-11zM86 52h11v5h-11zM100 52h11v5h-11zM113 43h11v5h-11zM113 52h11v5h-11z\"/></svg>"
   },
   "coupler-length": {
    "title": "5.1 Directional coupler against length",
@@ -34690,7 +34720,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M23 32L29 32M49 32L54 32M74 30L105 15M74 33L105 49M49 32L29 57M74 30L79 15M74 33L79 49\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 27h19v9h-19zM29 27h19v9h-19zM29 53h19v9h-19zM54 27h19v9h-19zM79 11h19v9h-19zM105 11h19v9h-19zM79 44h19v9h-19zM105 44h19v9h-19z\"/></svg>"
   },
   "mzi": {
    "title": "5.2 MZI interleaver",
@@ -34890,7 +34921,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M29 31L36 31M60 31L68 31M92 29L99 10M92 33L99 52M60 31L36 62\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 25h25v11h-25zM36 25h25v11h-25zM36 57h25v11h-25zM68 25h25v11h-25zM99 4h25v11h-25zM99 46h25v11h-25z\"/></svg>"
   },
   "ring": {
    "title": "5.3 Ring resonator filter",
@@ -35089,7 +35121,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M29 31L36 31M92 33L99 52M60 31L36 62M92 29L99 10M60 31L68 31\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 25h25v11h-25zM36 25h25v11h-25zM36 57h25v11h-25zM68 25h25v11h-25zM99 4h25v11h-25zM99 46h25v11h-25z\"/></svg>"
   },
   "birefringent-ring": {
    "title": "5.4 A birefringent ring",
@@ -35348,7 +35381,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M23 32L29 32M99 50L105 49M49 32L29 57M99 17L105 15M74 33L79 49M74 30L79 15M49 32L54 32\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 27h19v9h-19zM29 27h19v9h-19zM29 53h19v9h-19zM54 27h19v9h-19zM79 11h19v9h-19zM105 11h19v9h-19zM79 44h19v9h-19zM105 44h19v9h-19z\"/></svg>"
   },
   "chip-couplers": {
    "title": "5.5 Edge and grating couplers",
@@ -35685,7 +35719,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M20 41L25 41M20 13L25 13M62 13L66 13M41 41L46 41M82 41L87 41M103 41L108 48M41 41L25 59M41 41L4 59M82 13L87 13M103 41L108 34M41 13L46 13M62 41L66 41\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 10h16v7h-16zM25 10h16v7h-16zM46 10h16v7h-16zM66 10h16v7h-16zM87 10h16v7h-16zM4 37h16v7h-16zM25 37h16v7h-16zM25 55h16v7h-16zM4 55h16v7h-16zM46 37h16v7h-16zM66 37h16v7h-16zM87 37h16v7h-16zM108 30h16v7h-16zM108 44h16v7h-16z\"/></svg>"
   },
   "pdk-splitter": {
    "title": "5.6 A splitter from a foundry kit",
@@ -35987,7 +36022,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M62 35L66 18M62 37L66 54M79 17L82 7M79 19L82 15M79 17L82 22M79 17L82 30M79 53L82 42M79 55L82 50M79 53L82 57M79 53L82 65M46 36L49 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M33 33h13v6h-13zM49 33h13v6h-13zM66 16h13v6h-13zM66 51h13v6h-13zM82 4h13v6h-13zM82 12h13v6h-13zM82 19h13v6h-13zM82 27h13v6h-13zM82 39h13v6h-13zM82 47h13v6h-13zM82 55h13v6h-13zM82 62h13v6h-13z\"/></svg>"
   },
   "fbg-strain": {
    "title": "6.1 FBG strain gauge and thermometer",
@@ -36251,7 +36287,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M23 35L29 35M49 35L29 60M99 34L105 12M99 37L105 35M74 34L79 12M74 37L79 35M49 35L54 35\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 31h19v9h-19zM29 31h19v9h-19zM29 56h19v9h-19zM54 31h19v9h-19zM79 31h19v9h-19zM79 7h19v9h-19zM105 7h19v9h-19zM105 31h19v9h-19z\"/></svg>"
   },
   "fbg-drop": {
    "title": "6.2 FBG and circulator: a drop port",
@@ -36543,7 +36580,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M41 34L46 33M82 33L46 35M62 33L66 34M20 24L25 33M20 44L25 35M62 35L87 55M82 35L108 34M62 35L66 55M82 35L87 17\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 21h16v7h-16zM4 40h16v7h-16zM25 30h16v7h-16zM46 30h16v7h-16zM66 30h16v7h-16zM66 51h16v7h-16zM87 51h16v7h-16zM87 14h16v7h-16zM108 30h16v7h-16z\"/></svg>"
   },
   "tilted-grating": {
    "title": "6.3 Tilted grating refractometer",
@@ -36800,7 +36838,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M23 32L29 32M99 17L105 15M49 32L29 57M99 50L105 49M49 32L54 32M74 30L79 15M74 33L79 49\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 27h19v9h-19zM29 27h19v9h-19zM29 53h19v9h-19zM54 27h19v9h-19zM79 11h19v9h-19zM105 11h19v9h-19zM79 44h19v9h-19zM105 44h19v9h-19z\"/></svg>"
   },
   "lpg-pair": {
    "title": "6.4 Long-period grating pair",
@@ -37051,7 +37090,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M23 32L29 32M74 30L79 15M74 33L79 49M49 32L29 57M99 15L105 15M99 49L105 49M49 32L54 32\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 27h19v9h-19zM29 27h19v9h-19zM29 53h19v9h-19zM54 27h19v9h-19zM79 11h19v9h-19zM79 44h19v9h-19zM105 11h19v9h-19zM105 44h19v9h-19z\"/></svg>"
   },
   "otdr": {
    "title": "6.5 OTDR: finding a break",
@@ -37175,7 +37215,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M37 50L47 50M81 48L91 22\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 43h33v15h-33zM47 43h33v15h-33zM91 14h33v15h-33z\"/></svg>"
   },
   "metro-ring": {
    "title": "7.1 Metro ring: filter narrowing",
@@ -37618,7 +37659,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M13 24L16 37M13 36L16 35M13 24L29 37M26 35L29 35M13 24L41 37M38 35L41 35M13 24L53 37M50 35L53 35M13 24L65 37M63 35L65 35M13 24L78 37M75 35L78 35M13 24L90 37M87 35L90 35M13 24L102 37M99 35L102 35M26 35L22 48M112 35L115 36M13 36L4 48\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 34h9v4h-9zM4 46h9v4h-9zM4 22h9v4h-9zM16 34h9v4h-9zM22 46h9v4h-9zM29 34h9v4h-9zM41 34h9v4h-9zM53 34h9v4h-9zM65 34h9v4h-9zM78 34h9v4h-9zM90 34h9v4h-9zM102 34h9v4h-9zM115 34h9v4h-9z\"/></svg>"
   },
   "submarine": {
    "title": "7.2 Submarine segment, 6000 km",
@@ -37920,7 +37962,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M62 36L66 36M41 8L46 35M41 16L46 37M41 24L46 35M41 32L46 35M41 40L46 35M41 48L46 35M41 56L46 35M41 64L46 35M82 36L87 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M46 32h16v7h-16zM26 4h16v7h-16zM26 12h16v7h-16zM26 20h16v7h-16zM26 28h16v7h-16zM26 37h16v7h-16zM26 45h16v7h-16zM26 53h16v7h-16zM26 61h16v7h-16zM66 32h16v7h-16zM87 32h16v7h-16z\"/></svg>"
   },
   "zr-dwdm": {
    "title": "7.3 400ZR over a DWDM line",
@@ -38776,7 +38819,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M10 26L12 26M10 46L12 46\"/><path stroke=\"var(--electrical)\" d=\"M86 35L88 30M86 36L88 31M86 36L88 41M86 37L88 42M25 25L27 31M25 26L27 32M25 46L27 41M25 47L27 42M94 30L95 30M94 31L95 31M94 40L95 40M94 41L95 41\"/><path stroke=\"var(--optical)\" d=\"M48 36L50 36M71 36L72 36M56 36L57 36M25 36L27 30M25 36L27 40M40 28L42 35M40 36L42 36M40 44L42 36M71 36L65 28M78 36L80 26M33 31L34 36M33 41L34 36M17 36L19 36M63 36L65 36M78 36L80 36M86 41L80 36\"/><path stroke=\"var(--symbol)\" d=\"M109 36L111 31M109 36L111 41M17 26L19 26M17 46L19 46M101 31L103 36M101 41L103 36M17 26L95 32M17 46L95 42M116 31L118 30M17 26L118 31M116 41L118 41M17 46L118 42\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M12 35h6v3h-6zM19 35h6v3h-6zM4 25h6v3h-6zM12 25h6v3h-6zM19 25h6v3h-6zM27 30h6v3h-6zM4 45h6v3h-6zM12 45h6v3h-6zM19 45h6v3h-6zM27 40h6v3h-6zM34 35h6v3h-6zM42 35h6v3h-6zM34 27h6v3h-6zM34 42h6v3h-6zM50 35h6v3h-6zM57 35h6v3h-6zM65 35h6v3h-6zM65 27h6v3h-6zM72 35h6v3h-6zM80 25h6v3h-6zM80 40h6v3h-6zM80 35h6v3h-6zM88 30h6v3h-6zM95 30h6v3h-6zM88 40h6v3h-6zM95 40h6v3h-6zM103 35h6v3h-6zM111 30h6v3h-6zM118 30h6v3h-6zM111 40h6v3h-6zM118 40h6v3h-6z\"/></svg>"
   },
   "rof": {
    "title": "7.4 Radio over fibre",
@@ -38957,7 +39001,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--electrical)\" d=\"M99 36L105 36M23 19L29 37\"/><path stroke=\"var(--optical)\" d=\"M49 36L54 36M23 53L29 35M74 35L79 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 15h19v9h-19zM4 48h19v9h-19zM29 32h19v9h-19zM54 32h19v9h-19zM79 32h19v9h-19zM105 32h19v9h-19z\"/></svg>"
   },
   "free-space": {
    "title": "7.5 Free-space optical link",
@@ -39223,7 +39268,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--binary)\" d=\"M20 26L108 48M20 26L25 26\"/><path stroke=\"var(--electrical)\" d=\"M103 46L108 45M103 46L108 26M82 46L87 46M41 26L25 48\"/><path stroke=\"var(--optical)\" d=\"M41 46L46 46M20 46L25 45M62 46L66 46M62 46L66 26\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 22h16v7h-16zM25 22h16v7h-16zM4 43h16v7h-16zM25 43h16v7h-16zM46 43h16v7h-16zM66 22h16v7h-16zM66 43h16v7h-16zM87 43h16v7h-16zM108 43h16v7h-16zM108 22h16v7h-16z\"/></svg>"
   },
   "lidar": {
    "title": "7.6 FMCW LiDAR",
@@ -39437,7 +39483,8 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--electrical)\" d=\"M106 30L110 30\"/><path stroke=\"var(--optical)\" d=\"M53 42L57 42M35 29L75 30M71 42L75 30M89 29L93 30M18 30L22 30M35 31L39 42\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 27h14v6h-14zM22 27h14v6h-14zM39 39h14v6h-14zM57 39h14v6h-14zM75 27h14v6h-14zM93 27h14v6h-14zM110 27h14v6h-14z\"/></svg>"
   },
   "qkd": {
    "title": "7.7 Quantum key distribution (BB84)",
@@ -39584,8 +39631,14 @@
       "tone": "metric"
      }
     ]
-   }
+   },
+   "thumb": "<svg viewBox=\"0 0 128 72\" width=\"64\" height=\"36\" fill=\"none\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke=\"var(--optical)\" d=\"M29 36L36 36M92 34L99 34M60 36L99 38M60 36L68 36\"/><path fill=\"var(--node-fill)\" stroke=\"var(--ink-3)\" d=\"M4 30h25v11h-25zM36 30h25v11h-25zM68 30h25v11h-25zM99 30h25v11h-25z\"/></svg>"
   }
+ },
+ "whatsNew": {
+  "version": "0.17.0",
+  "date": "2026-10-07",
+  "body": "- A Maiman App shortcut with the app icon that opens the studio with Python alone (run `python tools/make_shortcut.py` once).\n- Examples in seven phases, from first light to real-world systems, now with distributed Raman amplification. The Examples menu is grouped by phase.\n- Lessons, notes, frames and arrows on the canvas.\n- Opening or starting a project now clears every instrument."
  },
  "project": {
   "schema_version": 1,

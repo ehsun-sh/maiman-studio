@@ -70,6 +70,23 @@ jobs:
       - name: Install Electron
         run: npm ci
 
+      - name: Check the window opens a project from the command line
+        run: |
+          exe=build/backend/maiman-backend/maiman-backend
+          [ -f "$exe.exe" ] && exe="$exe.exe"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get install -y xvfb >/dev/null
+            # Electron fetches its binary on first use, not at install; then
+            # its sandbox helper has to be made setuid root, which npm cannot
+            # do, or Chromium refuses to start rather than run unsandboxed.
+            node -e "require('electron')"
+            sudo chown root:root node_modules/electron/dist/chrome-sandbox
+            sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
+            xvfb-run -a node smoke.js "$exe" --window
+          else
+            node smoke.js "$exe" --window
+          fi
+
       - name: Package
         run: npm run dist
         env:

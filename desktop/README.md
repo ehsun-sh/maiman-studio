@@ -23,9 +23,33 @@ Electron (main.js)
   ([maiman-backend.spec](maiman-backend.spec)), Python and NumPy included, so the person installing
   needs neither.
 - **The page keeps its own menus and shortcuts.** On Windows and Linux the native menu bar is
-  hidden, because the studio draws its own. On macOS the native menu carries only what macOS needs
-  (cut, copy, paste, quit) and claims none of the studio's shortcuts: Cmd+Z and Cmd+= − 0 are the
+  hidden until `Alt` is pressed, because the studio draws its own. The native menu carries only
+  what the studio cannot do from inside a page — **File → Open Recent**, Quit, and on macOS cut,
+  copy and paste — and claims none of the studio's shortcuts: Cmd+Z and Cmd+= − 0 are the
   canvas's undo and zoom.
+
+## Files, recent files and quitting
+
+```
+page (index.html) ── window.maimanDesktop ── preload.js ── IPC ── main.js ── the filesystem
+```
+
+- **A narrow bridge.** [preload.js](preload.js) runs with `contextIsolation` and gives the page
+  five calls: `save`, `open`, `openPath`, `recent` and `onOpenFile`. The page gets no filesystem of
+  its own; `openPath` reads only `.maiman` files. In a browser the bridge is absent and the page
+  uses the browser's file pickers, as it always has.
+- **Save and Open are the operating system's dialogs.** Save writes back to the file the project
+  came from; Save as asks.
+- **Recent files** are kept in the app's user-data folder (`recent.json`, eight entries) and in the
+  operating system's recent documents. **File → Open Recent** lists them, and so does the studio's
+  Welcome panel, through the bridge.
+- **`.maiman` files open in the app.** The installers register the extension (`fileAssociations`
+  in [package.json](package.json)), so a double-click opens the file — in the running window if
+  there is one. A path on the command line does the same.
+- **The title follows the project**, `●` and all; on macOS the close button shows the dot too.
+- **Quitting asks first.** Closing the window, `Cmd`/`Ctrl`+`Q` and the menu's Quit all ask the
+  page's own `confirmQuit()`, the same question the browser asks before a tab with unsaved work
+  closes. The server is stopped only once the window has agreed.
 
 ## Running it from a checkout
 
@@ -61,6 +85,8 @@ PyInstaller cannot cross-compile, so each platform is built on that platform.
 pip install .. pyinstaller        # the engine, and the tool that freezes it
 npm run backend                   # → build/backend/maiman-backend/
 node smoke.js build/backend/maiman-backend/maiman-backend   # serves the page, runs a link
+npm ci && node smoke.js build/backend/maiman-backend/maiman-backend --window
+                                  # opens ook_eye.maiman from the command line
 npm run dist                      # → dist/
 ```
 
@@ -73,6 +99,10 @@ npm run dist                      # → dist/
 The [Desktop workflow](../.github/workflows/desktop.yml) does all of this on Windows, macOS and
 Linux runners, on any pull request that touches the desktop build, on demand, and on every
 published release — where it attaches the installers to the release.
+
+`smoke.js --window` starts the app on `examples/maiman/ook_eye.maiman`, as a double-click would,
+and checks that the window title names the file; on a Linux machine with no display run it under
+`xvfb-run -a`. The workflow runs it on all three platforms before packaging.
 
 `version` in `package.json` must match the engine's; `tests/test_packaging.py` checks it.
 

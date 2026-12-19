@@ -14,6 +14,7 @@ optical field, two photocurrents back, and symbols out again.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -637,12 +638,104 @@ TEMPLATES: dict[str, tuple[str, Path]] = {
 }
 
 
+#: The card a block is drawn as on the canvas, in canvas units (the page's NODE_W, NODE_H).
+NODE_W, NODE_H = 116, 52
+#: A thumbnail's drawing box, in its own units; the page shows it at 64 x 36 px.
+THUMB_W, THUMB_H = 128, 72
+
+
+def thumbnail(project: dict[str, Any], catalogue: dict[str, Any] | None = None) -> str:
+    """A small picture of a project's schematic, as an inline SVG string.
+
+    The block boxes and the wires and nothing else: no text, which would be
+    illegible at 64 x 36 px, and wires coloured by the kind of port they leave,
+    the one thing a schematic says at a glance. Colours are the page's own
+    tokens (``var(--optical)``) so the picture follows the theme. Whole numbers
+    in a 128 x 72 box keep it under 2 kB for the largest example.
+    """
+    catalogue = catalogue if catalogue is not None else manifests()
+    nodes = [n for n in project.get("nodes", []) if "ui" in n]
+    if not nodes:
+        return ""
+    left = min(n["ui"]["x"] for n in nodes)
+    top = min(n["ui"]["y"] for n in nodes)
+    right = max(n["ui"]["x"] for n in nodes) + NODE_W
+    bottom = max(n["ui"]["y"] for n in nodes) + NODE_H
+    pad = 4
+    scale = min((THUMB_W - 2 * pad) / (right - left), (THUMB_H - 2 * pad) / (bottom - top))
+    off_x = (THUMB_W - (right - left) * scale) / 2
+    off_y = (THUMB_H - (bottom - top) * scale) / 2
+
+    def at(x: float, y: float) -> tuple[int, int]:
+        return round(off_x + (x - left) * scale), round(off_y + (y - top) * scale)
+
+    by_id = {n["id"]: n for n in nodes}
+
+    def port(node_id: str, name: str, side: str) -> tuple[int, int] | None:
+        node = by_id.get(node_id)
+        if node is None or node["type"] not in catalogue:
+            return None
+        names = list(catalogue[node["type"]]["ports"][side])
+        index = names.index(name) if name in names else 0
+        y = node["ui"]["y"] + NODE_H * (index + 1) / (len(names) + 1)
+        x = node["ui"]["x"] + (NODE_W if side == "outputs" else 0)
+        return at(x, y)
+
+    w, h = max(1, round(NODE_W * scale)), max(1, round(NODE_H * scale))
+    corners = (at(n["ui"]["x"], n["ui"]["y"]) for n in nodes)
+    boxes = "".join(f"M{x} {y}h{w}v{h}h-{w}z" for x, y in corners)
+    wires: dict[str, list[str]] = {}
+    for edge in project.get("edges", []):
+        (src, src_port), (dst, dst_port) = edge["from"], edge["to"]
+        start, end = port(src, src_port, "outputs"), port(dst, dst_port, "inputs")
+        if start is None or end is None:
+            continue
+        kind = catalogue[by_id[src]["type"]]["ports"]["outputs"].get(src_port, "optical")
+        wires.setdefault(kind, []).append(f"M{start[0]} {start[1]}L{end[0]} {end[1]}")
+    paths = "".join(
+        f'<path stroke="var(--{kind})" d="{"".join(segments)}"/>'
+        for kind, segments in sorted(wires.items())
+    )
+    return (
+        f'<svg viewBox="0 0 {THUMB_W} {THUMB_H}" width="64" height="36" fill="none" '
+        f'stroke-width="1.5" aria-hidden="true">{paths}'
+        f'<path fill="var(--node-fill)" stroke="var(--ink-3)" d="{boxes}"/></svg>'
+    )
+
+
 def templates() -> dict[str, Any]:
     """Every template, as the page reads it. Call after the projects are written."""
-    return {
-        key: {"title": title, "project": json.loads(path.read_text(encoding="utf-8"))}
-        for key, (title, path) in TEMPLATES.items()
-    }
+    catalogue = manifests()
+    out = {}
+    for key, (title, path) in TEMPLATES.items():
+        project = json.loads(path.read_text(encoding="utf-8"))
+        out[key] = {"title": title, "project": project, "thumb": thumbnail(project, catalogue)}
+    return out
+
+
+RELEASES = Path(__file__).resolve().parents[2] / "docs" / "releases.md"
+
+
+def whats_new(version: str | None = None) -> dict[str, str]:
+    """The release notes for ``version`` (this engine's, by default), as the page shows them.
+
+    Taken from ``docs/releases.md`` -- the one place they are written -- as the
+    Markdown between that version's heading and the next, without the install
+    line, which is for someone who has not installed it yet.
+    """
+    import maiman
+
+    version = version or maiman.__version__
+    text = RELEASES.read_text(encoding="utf-8")
+    match = re.search(
+        rf"^## {re.escape(version)}(?: \(([^)]*)\))?\s*$(.*?)(?=^## |\Z)", text, re.M | re.S
+    )
+    if match is None:
+        return {"version": version, "date": "", "body": ""}
+    body = "\n".join(
+        line for line in match.group(2).strip().splitlines() if not line.startswith("`pip install")
+    ).strip()
+    return {"version": version, "date": match.group(1) or "", "body": body}
 
 
 def main() -> None:
@@ -776,6 +869,7 @@ def main() -> None:
         "spectrum": spectrum,
         "sensitivity": sensitivity,
         "templates": templates(),
+        "whatsNew": whats_new(),
         # The graph itself, in the same `.maiman` document format the session
         # server accepts. The interface draws its schematic from this and posts
         # it back to run it, so the blocks on the canvas, the values in the

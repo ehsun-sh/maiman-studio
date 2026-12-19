@@ -19,6 +19,21 @@ engine installs it: there is nothing to build and no checkout to be standing in.
 
 ![The Maiman Studio schematic editor on its graphite ground](images/studio-graphite.png)
 
+## The first visit
+
+The first time the studio opens in a browser session it shows the **Welcome** panel over an empty
+canvas: start a new project, open a file, take the five-minute tour, reopen one of the last eight
+files you worked on, or pick an example by phase from its thumbnail. **Help → Welcome** brings it
+back, and *Show at start* turns it off; with it off the studio opens on the flagship coherent link,
+as it used to. A reload in the same session goes straight back to what you were editing.
+
+**Help → Take the tour** builds the smallest link there is, a laser, 80 km of fibre and a power
+meter, one step at a time with the part to click lit up. It ends on the meter's reading from the
+run: −16.00 dBm, which is 80 km at 0.2 dB/km. `Esc` leaves it.
+
+When the engine has been updated since your last visit, **What's new** shows that version's notes
+from the release notes once; **Help → What's new** shows them again.
+
 ## The canvas draws the document
 
 The blocks, the wires and the parameter values are not written into the page. They are read from
@@ -48,6 +63,25 @@ description instead of three kept in agreement by hand.
   everything.
 - **Fold the side panels** with `Ctrl`+`B` (palette) and `Ctrl`+`Shift`+`B` (inspector), or the
   chevron in each panel's corner. Below 940 px they start folded and open over the canvas.
+- **Arrange by signal flow** (`Ctrl`+`Shift`+`L`, in the Edit menu) lays the blocks out left to
+  right in the order the signal reaches them, sources first, and moves frames with the blocks
+  inside them. One `Ctrl`+`Z` puts the old layout back.
+- **Group into a subcircuit** (`Ctrl`+`G`) puts two or more selected blocks in one box. Every port
+  wired to something outside the selection, and every input left unwired inside it, becomes a
+  port of the box, named after where it goes: `fib.in`, `lpf.out`. Double-click the box to work
+  inside it; the breadcrumb at the top of the canvas, or `Esc`, comes back out. `Ctrl`+`Shift`+`G`
+  ungroups. A subcircuit is a drawing: it runs, sweeps and saves as the blocks inside it, with the
+  same labels and so the same numbers (see [Project files](projects.md#subcircuits)).
+
+Every block card carries its category's glyph: a diode with arrows out for a source, a coil for
+fibre, a triangle for an amplifier, arrows in for a receiver, a meter arc for a measurement, Σ for
+the DSP. A long name takes two lines. Zoomed out below 55 % the card drops its caption line, and
+below 35 % the glyph, so what is left is still legible.
+
+Hovering a block or a wire picks its wires out and dims the rest; selecting does the same until
+the selection changes. **View → Wires → Orthogonal** draws wires as right-angled runs with rounded
+corners and a small bridge where one crosses another; **Curved**, the default, is the bezier the
+schematics have always used. The choice is kept.
 
 **Run** carries a small count of the inputs the engine will refuse — every hollow port — with each
 one named in its tooltip. Run still runs: the engine's answer is the one that counts.
@@ -103,6 +137,11 @@ lesson is a link: click it and the block is selected on the canvas. The toolbar'
 arrow tools put your own explanations on the canvas, and **Notes → Edit** writes a lesson of your
 own; both are saved in the `.maiman` file and never change what the engine runs. See
 [Project files](projects.md#the-format).
+
+A lesson can also act. In a lesson's text, `[[fib.length=60]]` is a button that sets that
+parameter through the inspector, as if you had typed it, so `Ctrl`+`Z` takes it back;
+`[[run]]` runs the link; `[[sweep:span.length=0..60]]` fills in the sweep form and runs it. The
+"Try this" steps of the first-light and direct-detection examples are written this way.
 
 ## Runs
 
@@ -251,8 +290,15 @@ other browsers Save downloads the file, as it always has. The log says which hap
 **Your work is not lost to a closed tab.** A `●` before the project name, in the title bar and the
 browser tab, means it has changes that are not saved; closing the tab then asks first, and so do
 New, an example and Open. Half a second after every edit the project is also kept in the
-browser's storage, so after a crash or an accidental reload the canvas offers it back — *Recover*
-or *Discard* — and **File → Recover autosaved project** reopens it later. Saving clears it.
+browser's storage. A reload puts it straight back; after a crash, in a new browser session, the
+canvas offers it — *Recover* or *Discard* — and **File → Recover autosaved project** reopens it
+later. Saving clears it.
+
+The Welcome panel lists the last eight files you opened or saved. In Chrome and Edge it reopens
+them in place, after asking the browser for permission; in other browsers it names them so you
+can open them again. The desktop app keeps the same list in **File → Open Recent** and in the
+operating system's recent documents, opens `.maiman` files double-clicked in the file manager,
+and asks about unsaved changes before it quits.
 
 The Examples menu opens complete projects, one submenu per phase of
 [the examples roadmap](EXAMPLES_ROADMAP.md): first light, direct-detection links, amplified and

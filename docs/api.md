@@ -176,6 +176,32 @@ the same numbers the studio showed, because it is the same engine.
 Only explicitly-set parameters are written, as in the file itself, and
 parameters a component has retired are dropped the way loading drops them.
 
+### `maiman.flatten_subcircuits`
+
+```python
+flatten_subcircuits(data: dict[str, Any]) -> dict[str, Any]
+```
+
+The same document with every subcircuit replaced by the blocks inside it.
+
+A subcircuit is a drawing: blocks grouped into one box, with the ports that
+were wired across the group's edge exposed on it. The engine has no such
+component and needs none -- the inner blocks are lifted into the parent,
+each wire to an exposed port is redirected to the inner port it stands for,
+and what runs is exactly the graph that was there before grouping.
+
+**Inner blocks keep their labels.** A label seeds its block's random stream
+(`SimulationContext.rng`), so a prefix would give every noisy block
+new noise and grouping would change the numbers. Labels are therefore
+unique across the whole document, inside subcircuits or not, and results
+come back keyed by the same labels the blocks have in the drawing. A clash
+is refused here rather than resolved, because a silent rename would also
+be a silent change of noise.
+
+Nested subcircuits are flattened from the inside out; a port of an outer
+subcircuit may name a port of one inside it. A document without any is
+returned unchanged (the same object).
+
 ## Reading a result against theory
 
 ### `maiman.theoretical_ber`

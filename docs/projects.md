@@ -73,6 +73,37 @@ runs exactly as it would without.
 A project must be runnable headless with no interface installed. Every shipped project is tested
 for exactly that: it loads, it runs, and it carries its canvas layout.
 
+## Subcircuits
+
+A node whose `type` is `Subcircuit` is a group of blocks drawn as one box. It carries the blocks
+inside it and the ports it shows:
+
+```json
+{
+  "id": "receiver",
+  "type": "Subcircuit",
+  "subgraph": {"nodes": [...], "edges": [...]},
+  "ports": {
+    "inputs": {"fiber.in": ["fiber", "in"]},
+    "outputs": {"lpf.out": ["lpf", "out"]}
+  },
+  "ui": {"x": 400, "y": 200}
+}
+```
+
+Wires outside it name its ports (`["receiver", "fiber.in"]`); each port names the inner block's
+port it stands for. A subcircuit may hold another, and a port of the outer one may name a port of
+the inner one.
+
+The engine has no subcircuit component. `graph_from_dict` (and so `load`, the server and the
+command line) calls `flatten_subcircuits` first, which lifts the inner blocks into the parent and
+redirects every wire to the port it stands for, so what runs is exactly the graph that was there
+before grouping. Inner blocks **keep their labels**: a label seeds its block's random stream, so
+prefixing it would give every noisy block new noise and grouping would change the numbers. Labels
+are therefore unique across the whole file, inside subcircuits or not, and a clash is refused when
+the file is loaded. Results come back keyed by those same labels. `to_python` writes the flat
+graph.
+
 ## Opening a file never runs code
 
 A project file only ever **names** components. Resolving those names by importing a dotted path out

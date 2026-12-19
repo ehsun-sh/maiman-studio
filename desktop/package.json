@@ -32,6 +32,7 @@
     "files": [
       "main.js",
       "backend.js",
+      "preload.js",
       "package.json"
     ],
     "extraResources": [
@@ -66,6 +67,15 @@
         "AppImage",
         "deb"
       ]
-    }
+    },
+    "fileAssociations": [
+      {
+        "ext": "maiman",
+        "name": "Maiman project",
+        "description": "Maiman Studio project",
+        "role": "Editor",
+        "mimeType": "application/x-maiman"
+      }
+    ]
   }
 }

@@ -42,6 +42,11 @@ TIME_BUDGET_MS = 4000
 
 THEME_DEFAULT = 'sessionStorage.getItem("maiman-theme") || "light"'
 
+#: A first visit opens the Welcome panel over an empty canvas, and to headless
+#: Chrome every visit is a first one. The screenshots show the flagship, as a
+#: visitor sees it once Show at start is off, so the copy has the panel turned off.
+WELCOME_START = 'if (!showAtStart()) return "off";'
+
 CANDIDATES = (
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -96,10 +101,17 @@ def main() -> None:
             "the studio page's theme bootstrap has changed; update THEME_DEFAULT to match, "
             "or the graphite capture will silently be a second paper one"
         )
-
-    capture(browser, STUDIO, OUTPUT / "studio-paper.png")
+    if WELCOME_START not in source:
+        raise SystemExit(
+            "the studio page's Welcome start has changed; update WELCOME_START to match, "
+            "or both captures will be of the Welcome panel"
+        )
+    source = source.replace(WELCOME_START, 'return "off";')
 
     with tempfile.TemporaryDirectory() as work:
+        paper = Path(work) / "paper.html"
+        paper.write_text(source, encoding="utf-8")
+        capture(browser, paper, OUTPUT / "studio-paper.png")
         forced = Path(work) / "graphite.html"
         forced.write_text(source.replace(THEME_DEFAULT, '"dark"'), encoding="utf-8")
         capture(browser, forced, OUTPUT / "studio-graphite.png")

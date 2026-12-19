@@ -186,10 +186,13 @@ def editing_checks(page: Any) -> None:
     check("an edit is autosaved within a second", saved)
     page.reload()
     page.wait_for_timeout(500)
+    # Since Phase 4 a reload in the same session is a return visit (4.1), which
+    # puts the autosaved project back without asking; a new session offers it.
+    check(
+        "a reload puts the unsaved project back, marked changed", "●" in page.title(), page.title()
+    )
     bar = state(page, "!document.getElementById('recover-bar').hidden")
-    check("a reload offers the unsaved project back", bar)
-    page.click("#recover-yes")
-    check("Recover reopens it, marked changed", "●" in page.title(), page.title())
+    check("and does not also offer it", not bar)
 
 
 def main() -> int:
@@ -208,6 +211,9 @@ def main() -> int:
         launch = playwright.chromium.launch
         browser = launch(executable_path=args.browser) if args.browser else launch()
         page = browser.new_page(viewport={"width": 1440, "height": 900})
+        # The checks start on the flagship, as a return visit does; a first
+        # visit opens the Welcome panel over an empty canvas instead.
+        page.add_init_script("localStorage.setItem('maiman-welcome', 'off')")
         errors: list[str] = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(STUDIO.as_uri())

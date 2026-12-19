@@ -610,6 +610,8 @@ def test_a_lesson_names_only_blocks_its_project_has(path: Path) -> None:
     texts = [document.get("notes", {}).get("body", "")]
     texts += [mark.get("text", "") for mark in document.get("annotations", [])]
     named = {ref for text in texts for ref in re.findall(r"\[\[([A-Za-z0-9_\-]+)\]\]", text)}
+    # `[[run]]` is a lesson action, not a block (the studio's test checks the actions).
+    named -= {"run"}
     assert named <= labels, f"{path.name} names {sorted(named - labels)}, which it does not have"
 
 
@@ -679,3 +681,117 @@ def test_the_command_line_writes_the_script(tmp_path: Path) -> None:
     assert main(["export-python", str(source), "-o", str(out)]) == 0
     assert "results = link.run()" in out.read_text(encoding="utf-8")
     assert main(["export-python", str(tmp_path / "missing.maiman")]) == 1
+
+
+# --------------------------------------------------------------------------
+# Subcircuits
+# --------------------------------------------------------------------------
+
+
+def _ook_link() -> dict:
+    path = Path(__file__).resolve().parent.parent / "examples" / "maiman" / "ook_link.maiman"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _grouped(document: dict, inside: set[str], sub_id: str = "receiver") -> dict:
+    """``document`` with the blocks ``inside`` grouped into one subcircuit, by hand."""
+    nodes = [n for n in document["nodes"] if n["id"] not in inside]
+    inner = [n for n in document["nodes"] if n["id"] in inside]
+    edges, inner_edges = [], []
+    inputs: dict[str, list[str]] = {}
+    outputs: dict[str, list[str]] = {}
+    for edge in document["edges"]:
+        src, dst = edge["from"], edge["to"]
+        if src[0] in inside and dst[0] in inside:
+            inner_edges.append(edge)
+            continue
+        if dst[0] in inside:
+            name = f"{dst[0]}.{dst[1]}"
+            inputs[name] = list(dst)
+            dst = [sub_id, name]
+        if src[0] in inside:
+            name = f"{src[0]}.{src[1]}"
+            outputs[name] = list(src)
+            src = [sub_id, name]
+        edges.append({"from": src, "to": dst})
+    nodes.append(
+        {
+            "id": sub_id,
+            "type": "Subcircuit",
+            "subgraph": {"nodes": inner, "edges": inner_edges},
+            "ports": {"inputs": inputs, "outputs": outputs},
+            "ui": {"x": 400, "y": 200},
+        }
+    )
+    return {**document, "nodes": nodes, "edges": edges}
+
+
+def test_a_subcircuit_runs_as_its_flat_graph() -> None:
+    """Grouping is a drawing: the same blocks, the same labels, the same noise, the same numbers."""
+    from maiman.server import run_project
+
+    flat = _ook_link()
+    grouped = _grouped(flat, {"fiber", "pin", "lpf"})
+    assert [n["id"] for n in grouped["nodes"]][-1] == "receiver"
+    assert run_project(grouped)["results"] == run_project(flat)["results"]
+
+
+def test_subcircuits_nest() -> None:
+    from maiman.server import run_project
+
+    flat = _ook_link()
+    once = _grouped(flat, {"pin", "lpf"}, "front_end")
+    twice = _grouped(once, {"fiber", "front_end"}, "receiver")
+    assert run_project(twice)["results"] == run_project(flat)["results"]
+
+
+def test_a_subcircuit_round_trips_through_save_and_load(tmp_path: Path) -> None:
+    """The file keeps the group as drawn; loading it runs the flat graph."""
+    from maiman.project import flatten_subcircuits
+
+    grouped = _grouped(_ook_link(), {"fiber", "pin", "lpf"})
+    path = tmp_path / "grouped.maiman"
+    path.write_text(json.dumps(grouped, indent=2), encoding="utf-8")
+    again = json.loads(path.read_text(encoding="utf-8"))
+    assert again == grouped
+    graph = load(path)
+    assert {c.label for c in graph.components} == {n["id"] for n in _ook_link()["nodes"]}
+    flat = flatten_subcircuits(again)
+    assert sorted(map(json.dumps, flat["edges"])) == sorted(map(json.dumps, _ook_link()["edges"]))
+    plain = _ook_link()
+    assert flatten_subcircuits(plain) is plain
+
+
+def test_a_subcircuit_that_does_not_add_up_is_refused() -> None:
+    """A clash of labels, a port that names nothing, and a wire to no port are each named."""
+    from maiman.project import ProjectError, flatten_subcircuits
+
+    grouped = _grouped(_ook_link(), {"fiber", "pin", "lpf"})
+    clash = json.loads(json.dumps(grouped))
+    clash["nodes"][0]["id"] = "pin"
+    with pytest.raises(ProjectError, match="labelled 'pin'"):
+        flatten_subcircuits(clash)
+
+    stray = json.loads(json.dumps(grouped))
+    stray["nodes"][-1]["ports"]["inputs"]["fiber.in"] = ["nowhere", "in"]
+    with pytest.raises(ProjectError, match="not inside it"):
+        flatten_subcircuits(stray)
+
+    unknown = json.loads(json.dumps(grouped))
+    for edge in unknown["edges"]:
+        if edge["to"][0] == "receiver":
+            edge["to"] = ["receiver", "no_such_port"]
+    with pytest.raises(ProjectError, match="no port 'no_such_port'"):
+        flatten_subcircuits(unknown)
+
+
+def test_a_grouped_project_exports_the_flat_script() -> None:
+    from maiman.project import to_python
+
+    grouped = _grouped(_ook_link(), {"fiber", "pin", "lpf"})
+    source = to_python(grouped)
+    assert "Subcircuit" not in source
+    flat = to_python(_ook_link())
+    lines = sorted(source.splitlines())
+    assert lines == sorted(flat.splitlines())
+    compile(source, "grouped.py", "exec")
