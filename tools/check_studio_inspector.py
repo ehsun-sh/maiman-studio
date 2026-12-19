@@ -200,6 +200,9 @@ def main() -> int:
             launch = playwright.chromium.launch
             browser = launch(executable_path=args.browser) if args.browser else launch()
             page = browser.new_page(viewport={"width": 1440, "height": 900})
+            # The checks start on the flagship, as a return visit does; a first
+            # visit opens the Welcome panel over an empty canvas instead.
+            page.add_init_script("localStorage.setItem('maiman-welcome', 'off')")
             errors: list[str] = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)

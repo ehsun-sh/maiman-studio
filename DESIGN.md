@@ -1006,6 +1006,130 @@ whatever changed its size.
 Pin, Diff, Restore and its undo, every export, the dock, a marker, the eye
 panel, the theory request, a surface and a goal seek with its undo.
 
+## 8l. Phase 4: first run and polish
+
+Phase 4 of [the UX plan](docs/ux-plan.md): a first visit that knows what to do,
+blocks recognisable at a glance, lessons that act, subcircuits, and a desktop
+build that behaves like a desktop application. Numbered 8l for the same reason
+as 8i to 8k (the plan asked for "§12").
+
+### The first visit, and the ones after it
+
+A first visit in a browser session opens the Welcome panel over an empty canvas
+(Start, Recent, Examples by phase); a reload in the same session is a return
+visit and puts the autosaved project back without asking, marked changed. A new
+session still *offers* the autosave (§8i): a new session is where a stale slot
+is most likely, and opening it unasked would bury the panel. *Show at start*
+off restores the old behaviour, the flagship on load. The browser checks and
+`docs/capture_screenshots.py` turn the panel off, because both are about the
+flagship.
+
+The example thumbnails are drawn by the exporter (`thumbnail()` in
+`examples/python/export_ui_data.py`) as one path of boxes and one path of wires
+per port kind, in token colours and whole numbers in a 128 × 72 box. The largest,
+the 400ZR DWDM link, is 1263 bytes; the test's ceiling is 2 kB. The flagship is
+not a template file, so the page draws its card with a JavaScript copy of the
+same function; a test holds the two to byte-identical output on three templates.
+
+The tour's closing card reads the power meter's `power_dbm` from the run, so the
+"−16.00 dBm" in it is the engine's; the arithmetic beside it (80 km × 0.2 dB/km)
+is the fibre's own parameters, read back. A test runs the three-block graph
+through `run_project` and the page's `tourClosing()` on the result.
+
+### Cards: glyphs, two-line names, level of detail
+
+One 16-unit stroke glyph per category, 14 and one for Subcircuit, in the
+category's port hue, shared by the card and the palette row. A name longer than
+14 characters wraps to two lines at a space and the card grows from 52 to 64;
+`portPos` spreads the ports over the card's own height. Beyond two lines the
+second is cut with an ellipsis and the tooltip has the name, as before.
+
+The plan asked for 70 % and 45 %. Measured at 1440 × 900, an example opens beside
+its lesson at 58 to 65 %, where the 10 px captions are 6 px on screen and still
+read; at 70 % every example would have opened without them. At 50 % they are
+5 px and only texture. So the caption goes below 55 % and the glyph below 35 %,
+where the 11.5 px titles stop holding and are drawn larger.
+
+### Wires
+
+Hovering or selecting a block or a wire draws its wires at 2.5 and the rest at
+40 %. Orthogonal routing (`View → Wires`, kept per browser) bends at the midpoint
+with 6-unit rounded corners; a wire whose end is less than 12 units to the right
+of its start loops under both cards instead, which is §9's backward wire. The
+threshold is 12, not a card width: the flagship's tightest forward wires are
+24 units long and jogged at a larger one. A later wire bridges an earlier
+perpendicular segment with a 6-unit half circle. Curved wires get no bridges:
+two curves cross obliquely and are told apart without one.
+
+### Arrange
+
+`Edit → Arrange by signal flow` ranks blocks Kahn's way (a feedback wire breaks
+its cycle where it is found), orders each rank by the mean row of its feeders,
+and squeezes empty rows out. One undo snapshot; frames move with the blocks they
+enclose. The pitch is 160 × 80, not the grid's 138 × 190: 138 leaves 22 units
+between cards, too little for a bend and a bridge, and 190 was for three
+hand-laid rows of one link, where a layered layout makes many short ones.
+
+### Lessons that act
+
+`[[label.param=value]]`, `[[run]]` and `[[sweep:label.param=from..to]]` are
+parsed by one function, `parseLessonAction`, which the renderer and the test
+both use. A set goes through `applyParamEdit`, so it is one undo and marks the
+field edited like any edit. The "Try this" sections of every phase 1 and 2
+lesson are actions now; a test checks that every action in every lesson names a
+block of its project, a parameter of that block, and a value of the
+parameter's kind inside its range.
+
+### Subcircuits
+
+The engine flattens a `Subcircuit` when a project is loaded
+(`maiman.flatten_subcircuits`), so nothing new runs and a grouped project
+exports the flat script. The plan said to prefix inner labels with the
+subcircuit's id. They are kept instead: labels seed the noise
+(`ctx.rng(type, label)`), so a prefix would make grouping change the numbers,
+and "grouping is a drawing change" is the property a test checks (grouped and
+ungrouped `ook_eye` give equal results). The price is that labels must be unique
+across the whole document, which the loader enforces and paste keeps
+(`renameInside`).
+
+Inner positions are kept in each inner node's `ui`, as the top level's are,
+rather than a separate `layout`. Entering a subcircuit swaps the canvas's nodes,
+wires, marks and undo history for the inside and keeps the outside in a stack
+frame; leaving folds an edit inside into one undo step outside. Runs, sweeps and
+saves always use the whole document, whatever level is showing.
+
+### What's new, and the string table
+
+`DATA.whatsNew` is the section of `docs/releases.md` for the version the page was
+exported with, without the install line. It is shown once when the version the
+server reports (or, off disk, the page's own) differs from the last one seen.
+
+**Not done in full:** the plan asked for *every* user-facing string of the page
+in `STRINGS`, with a test against hard-coded sentences. Only the parts Phase 4
+added read through `t()` (Welcome, tour, crumbs, arrange, subcircuits, lesson
+actions, what's new), and the test covers those functions and that every key
+used is defined. The rest of the page, some hundreds of sentences, is still
+inline. Moving it is mechanical but touches every panel, and is left for its
+own change.
+
+### Desktop
+
+A `preload.js` with `contextIsolation` exposes five calls (`save`, `open`,
+`openPath`, `recent`, `onOpenFile`) and no filesystem. `openPath` opens only
+`.maiman` files. The recent list lives in the app's user data and in the OS
+recent documents; the Welcome panel reads it through the bridge. Closing the
+window or Quit asks the page's own `confirmQuit()`, so the question is the one
+the browser asks. `smoke.js --window` opens `ook_eye.maiman` from the command
+line and checks the window title; it runs in the desktop workflow, under Xvfb
+on Linux.
+
+### Checked
+
+The three `tools/check_studio_*.py` scripts pass with the Welcome default; the
+Welcome, tour, grouping, entering and leaving, ungroup, undo, duplicate, lesson
+actions and reload were walked in Chromium against a session server, on both
+grounds, with no script errors.
+
 ## 9. Decisions worth not re-litigating
 
 - **Paper is the default**, and it is stamped before first paint so a dark host
@@ -1015,8 +1139,9 @@ panel, the theory request, a surface and a goal seek with its undo.
   *tighter* bezier control offset than a forward one; scaling the offset with
   the span throws the curve outside the canvas on exactly the wire that already
   travels furthest.
-- **Node labels truncate with the full name in a tooltip.** A fixed-width box
-  that lets long names spill across neighbours is worse than one that clips.
+- **Node labels wrap to two lines, then truncate with the full name in a
+  tooltip.** A fixed-width box that lets long names spill across neighbours is
+  worse than one that clips (§8l).
 - **Hover on paper adds ink, not light.** Lightening a hover on a white ground
   moves it towards invisible.
 
