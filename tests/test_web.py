@@ -9,7 +9,9 @@ a browser's question, answered by hand (web/README.md), not by CI.
 
 from __future__ import annotations
 
+import base64
 import importlib.util
+import io
 import json
 import sys
 import zipfile
@@ -110,7 +112,7 @@ def test_build_writes_a_static_site(builder: ModuleType, tmp_path: Path) -> None
     out = tmp_path / "web"
     builder.build(out, "https://example.invalid/pyodide/")
     names = {p.name for p in out.iterdir()}
-    assert {"index.html", "maiman-web.js", "engine-worker.js", "maiman-engine.zip", "_headers"} <= (
+    assert {"index.html", "maiman-web.js", "engine-worker.js", "maiman-engine.json", "_headers"} <= (
         names
     )
 
@@ -120,7 +122,9 @@ def test_build_writes_a_static_site(builder: ModuleType, tmp_path: Path) -> None
     assert 'data-pyodide="https://example.invalid/pyodide/"' in page
     assert page.index('<meta charset="utf-8">') < 200
 
-    with zipfile.ZipFile(out / "maiman-engine.zip") as archive:
+    engine = json.loads((out / "maiman-engine.json").read_text(encoding="ascii"))
+    assert engine["format"] == "zip"
+    with zipfile.ZipFile(io.BytesIO(base64.b64decode(engine["base64"]))) as archive:
         contents = set(archive.namelist())
     assert {"maiman_web.py", "maiman/__init__.py", "maiman/server.py"} <= contents
     assert "maiman/data/pcs_block_order.npy" in contents

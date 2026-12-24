@@ -45,7 +45,18 @@ async function load(config) {
   status("engine");
   const response = await fetch(config.engine);
   if (!response.ok) throw new Error(`engine archive: ${response.status} ${response.statusText}`);
-  py.unpackArchive(await response.arrayBuffer(), "zip", { extractDir: "/home/pyodide/engine" });
+  /* A zip, base64 in JSON (see ENGINE in tools/build_web.py): a download
+     manager in the browser would grab a binary file and leave us nothing. */
+  const text = await response.text();
+  let engine;
+  try { engine = JSON.parse(text); } catch {
+    throw new Error(`engine archive: ${text.length ? "not JSON" : "empty response"} ` +
+                    "(a download manager may have taken it)");
+  }
+  const binary = atob(engine.base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  py.unpackArchive(bytes, engine.format, { extractDir: "/home/pyodide/engine" });
   py.runPython("import sys; sys.path.insert(0, '/home/pyodide/engine')");
 
   /* Importing maiman registers every component, which is most of the work of
