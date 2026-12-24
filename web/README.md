@@ -21,7 +21,7 @@ adds one script ahead of the studio's own, and changes nothing else in the page.
 | `web/maiman-web.js` | Wraps `window.fetch`. Requests to `/api/*` go to the worker; everything else goes out as usual. Builds the `Response` objects, including the NDJSON stream that `/api/run/stream` returns, and handles Stop. |
 | `web/engine-worker.js` | A module Web Worker. Loads Pyodide (CPython 3.14 as WebAssembly), numpy and the engine zip, then answers each request. |
 | `web/maiman_web.py` | Python side of that. Calls the same `maiman.server` functions the HTTP handler calls (`run_project`, `run_sweep`, ...), so results and error messages are the same. |
-| `tools/build_web.py` | Writes `build/web/`: the studio page with the shim injected, the two scripts, `maiman-engine.zip` (the package plus the bridge, about 0.5 MB) and `_headers` for Cloudflare Pages. |
+| `tools/build_web.py` | Writes `build/web/`: the studio page with the shim injected, the two scripts, `maiman-engine.json` (a zip of the package plus the bridge, base64 in JSON, about 0.7 MB and 0.5 MB compressed; see below) and `_headers` for Cloudflare Pages. |
 
 **Stop.** When the page is cross-origin isolated (the build's `_headers` asks
 for it, and `--serve` sends it), a SharedArrayBuffer lets the worker raise
@@ -59,6 +59,13 @@ container. A real deployment gets Pyodide's own numpy 2.4.6.
   3.5 s for native Python running the points one after another.
 - **Stop** during tilted_grating: with isolation the next run started 30 ms
   later; without it, 4.7 s later, after the engine reloaded.
+
+**Download managers.** Internet Download Manager's browser extension takes
+over any request answered as `application/octet-stream` for a URL with an
+extension, and hands the page an empty response. Served as `maiman-engine.zip`
+the engine never loaded in Edge with IDM installed, and every run ended with
+"the run ended without a result". It leaves JSON alone, hence the base64. If
+the engine still cannot load, the run now says so in the log instead.
 
 ## Not done yet
 

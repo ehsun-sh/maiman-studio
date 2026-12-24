@@ -19,7 +19,7 @@
   const script = document.currentScript;
   const PYODIDE = (script && script.dataset.pyodide) ||
                   "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
-  const ENGINE = new URL((script && script.dataset.engine) || "maiman-engine.zip",
+  const ENGINE = new URL((script && script.dataset.engine) || "maiman-engine.json",
                          location.href).href;
   const WORKER = new URL("engine-worker.js", script ? script.src : location.href).href;
 
@@ -143,8 +143,19 @@
           say(`Engine in browser · ${job.path.replace("/api/", "")} took ` +
               `${(ms / 1000).toFixed(2)} s`);
         }
-        if (job.end) job.end();
-        else job.resolve(new Response(message.body, {
+        if (job.end) {
+          /* A stream the worker could not run at all (the engine never
+             loaded, or the worker itself failed) comes back as a status and
+             a JSON error, not as lines. Hand that on as the stream's error
+             line, or the studio sees an empty stream and can only say the
+             run ended without a result. */
+          if (message.status !== 200 && message.body) {
+            let error = message.body;
+            try { error = JSON.parse(message.body).error || error; } catch { /* as is */ }
+            job.line(JSON.stringify({ error, status: message.status }));
+          }
+          job.end();
+        } else job.resolve(new Response(message.body, {
           status: message.status,
           headers: { "Content-Type": "application/json; charset=utf-8" },
         }));

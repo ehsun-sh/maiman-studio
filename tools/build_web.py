@@ -22,10 +22,13 @@ A prototype: see web/README.md for what it is and is not yet.
 from __future__ import annotations
 
 import argparse
+import base64
 import contextlib
 import functools
 import hashlib
 import http.server
+import io
+import json
 import shutil
 import sys
 import zipfile
@@ -40,9 +43,18 @@ STUDIO = PACKAGE / "studio" / "index.html"
 #: CPython 3.14, inside the package's supported range.
 PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
 
+#: The engine: a zip of the package, base64 inside a JSON file. Not a .zip,
+#: nor any binary file: download managers (Internet Download Manager in Edge,
+#: for one) take over any request answered as application/octet-stream for a
+#: URL with an extension, .zip, .pyz and .dat alike, and hand the page an empty
+#: response. The engine then never loads and every run ends without a result.
+#: They leave JSON alone, and every static host serves .json as JSON. Hosts
+#: compress JSON, so base64 costs little on the wire.
+ENGINE = "maiman-engine.json"
+
 #: Asks the browser for cross-origin isolation (SharedArrayBuffer, so Stop can
 #: interrupt a run). `credentialless` rather than `require-corp` so the
-#: Pyodide CDN does not have to opt in. The engine zip is the one file that
+#: Pyodide CDN does not have to opt in. The engine archive is the one file that
 #: changes with every build, so it is the one that is not cached for long.
 HEADERS = """\
 /*
@@ -53,14 +65,18 @@ HEADERS = """\
 /index.html
   Cache-Control: no-cache
 
-/maiman-engine.zip
+/maiman-engine.json
   Cache-Control: no-cache
 """
 
 
 def engine_archive(target: Path) -> str:
-    """Zip the package (less the studio page, which the browser already has)."""
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+    """Zip the package (less the studio page, which the browser already has).
+
+    Written as ``{"format": "zip", "base64": ...}``; see :data:`ENGINE`.
+    """
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(PACKAGE.rglob("*")):
             relative = path.relative_to(PACKAGE.parent)
             if path.is_dir() or "__pycache__" in path.parts or path.suffix == ".pyc":
@@ -69,7 +85,10 @@ def engine_archive(target: Path) -> str:
                 continue
             archive.write(path, relative.as_posix())
         archive.write(WEB / "maiman_web.py", "maiman_web.py")
-    return hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+    data = buffer.getvalue()
+    payload = {"format": "zip", "base64": base64.b64encode(data).decode("ascii")}
+    target.write_text(json.dumps(payload), encoding="ascii")
+    return hashlib.sha256(data).hexdigest()[:12]
 
 
 def studio_page(pyodide: str, engine: str) -> str:
@@ -92,9 +111,9 @@ def build(out: Path, pyodide: str) -> None:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    digest = engine_archive(out / "maiman-engine.zip")
+    digest = engine_archive(out / ENGINE)
     (out / "index.html").write_text(
-        studio_page(pyodide, f"maiman-engine.zip?v={digest}"), encoding="utf-8"
+        studio_page(pyodide, f"{ENGINE}?v={digest}"), encoding="utf-8"
     )
     for name in ("maiman-web.js", "engine-worker.js"):
         shutil.copyfile(WEB / name, out / name)
