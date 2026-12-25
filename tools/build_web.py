@@ -112,9 +112,7 @@ def build(out: Path, pyodide: str) -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     digest = engine_archive(out / ENGINE)
-    (out / "index.html").write_text(
-        studio_page(pyodide, f"{ENGINE}?v={digest}"), encoding="utf-8"
-    )
+    (out / "index.html").write_text(studio_page(pyodide, f"{ENGINE}?v={digest}"), encoding="utf-8")
     for name in ("maiman-web.js", "engine-worker.js"):
         shutil.copyfile(WEB / name, out / name)
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
