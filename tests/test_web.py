@@ -112,9 +112,8 @@ def test_build_writes_a_static_site(builder: ModuleType, tmp_path: Path) -> None
     out = tmp_path / "web"
     builder.build(out, "https://example.invalid/pyodide/")
     names = {p.name for p in out.iterdir()}
-    assert {"index.html", "maiman-web.js", "engine-worker.js", "maiman-engine.json", "_headers"} <= (
-        names
-    )
+    want = {"index.html", "maiman-web.js", "engine-worker.js", "maiman-engine.json", "_headers"}
+    assert want <= names
 
     page = (out / "index.html").read_text(encoding="utf-8")
     shim = page.index('<script src="maiman-web.js"')
