@@ -17,7 +17,7 @@ link in this simulator descends from.*
 
 ---
 
-**Version 0.18.0** · 77 components · more than 2850 tests · every physics block checked against a
+**Version 0.19.0** · 77 components · more than 2850 tests · every physics block checked against a
 closed-form result in CI. 0.x means the API is not stable yet.
 
 ![The Maiman Studio schematic editor](docs/images/studio-paper.png)
@@ -49,6 +49,11 @@ maiman serve
 
 Open **http://127.0.0.1:8765/** in your browser. A complete example link is already on the canvas:
 press **Run**. The *Examples* menu opens many more, each with a lesson beside it.
+
+To try it without installing anything, open
+[maimanstudio.com/studio](https://maimanstudio.com/studio/): the same studio with the engine running
+inside the browser tab. The first visit downloads about 19 MB, and runs take about twice as long as
+they do with `maiman serve`.
 
 On macOS and Linux use `python3 -m pip install maiman`. To update: `pip install --upgrade maiman`.
 From a checkout, `python tools/make_shortcut.py` makes a **Maiman App** shortcut you can
