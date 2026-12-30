@@ -7,6 +7,33 @@ description: "What changed in each release of Maiman Studio."
 
 Every release, newest first, as published on [GitHub](https://github.com/ehsun-sh/maiman-studio/releases). Install the latest with `pip install --upgrade maiman`.
 
+## 0.19.0 (2026-12-30)
+
+`pip install maiman==0.19.0`
+
+The studio now runs in a browser tab with nothing installed. Open
+[maimanstudio.com/studio](https://maimanstudio.com/studio/) and the same editor loads, with the engine
+running inside the page.
+
+### Maiman Studio in the browser
+
+- The engine runs under Pyodide in a Web Worker, through the same code that `maiman serve` uses, so
+  every example gives the same numbers as on your own machine.
+- The first visit downloads about 19 MB, which the browser then keeps. The palette and canvas work
+  while the engine loads, and it is ready in a few seconds.
+- Runs take about twice as long as with `maiman serve`, and sweeps run their points one at a time.
+- Stop interrupts a run in place.
+- It works with download managers such as Internet Download Manager installed, and if the engine
+  cannot load, the log says why.
+- `python tools/build_web.py --serve` builds the same site from a checkout, for any static host.
+
+The Python package, `maiman serve` and the desktop app are unchanged apart from the version.
+
+---
+
+77 components, 2879 tests, every physics block checked against a closed-form or independently
+computed result in CI.
+
 ## 0.18.0 (2026-12-19)
 
 `pip install maiman==0.18.0`

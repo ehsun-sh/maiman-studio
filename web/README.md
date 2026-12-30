@@ -1,4 +1,6 @@
-# Maiman Studio in the browser (prototype)
+# Maiman Studio in the browser
+
+Live at [maimanstudio.com/studio](https://maimanstudio.com/studio/).
 
 The studio, with the engine running inside the tab: no `maiman serve`, no
 server of ours at all. The whole thing is static files, so any static host
@@ -69,7 +71,6 @@ the engine still cannot load, the run now says so in the log instead.
 
 ## Not done yet
 
-- No deployment. `_headers` is written, but nothing is published.
 - Pyodide comes from the jsDelivr CDN. `--pyodide URL` points the build at a
   self-hosted copy instead.
 - The server's request limits (`MAX_SAMPLES` and the sweep caps) apply as they
