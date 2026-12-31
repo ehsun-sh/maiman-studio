@@ -357,7 +357,8 @@ def test_a_third_order_term_would_overshoot_where_the_residual_is_largest() -> N
         values = np.array([second(pump, e * GAMMA * 1e-3) for e in eps])
         c = np.linalg.lstsq(fit, values, rcond=None)[0]
         exact = abs(second(pump, GAMMA * 1e-3)) ** 2
-        return tuple(abs(np.sum(c[:n])) ** 2 / exact for n in (1, 2, 3))
+        first, second_, third = (float(abs(np.sum(c[:n])) ** 2 / exact) for n in (1, 2, 3))
+        return first, second_, third
 
     high = orders(10e-3)
     assert high == pytest.approx((0.822, 1.146, 1.026), abs=0.01)

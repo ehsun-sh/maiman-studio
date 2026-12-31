@@ -49,7 +49,7 @@ STATES = {
 }
 
 
-def state(jones: tuple[complex, complex], power: float = 1.0) -> np.ndarray:
+def state(jones: tuple[complex, complex] | np.ndarray, power: float = 1.0) -> np.ndarray:
     field = np.sqrt(power) * np.array(jones, dtype=np.complex128)
     return np.outer(field, np.conj(field))
 

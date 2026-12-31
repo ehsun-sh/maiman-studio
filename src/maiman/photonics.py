@@ -3151,28 +3151,26 @@ def _teeth_reflection(
     depth = float(teeth["etch_depth"])
     if "periods" in teeth:
         beyond = _passive(stack["substrate_index"], "the substrate's index")  # type: ignore[arg-type]
-        return np.array(
-            [
-                finite_coupler_response(
-                    float(lam),
-                    sine=float(teeth["sine"]),
-                    pitch=float(teeth["period"]),
-                    periods=int(teeth["periods"]),
-                    duty=float(teeth["duty"]),
-                    etch_depth=depth,
-                    beam_radius=float(np.asarray(teeth["radius"])[index]),
-                    beam_centre=float(teeth["centre"]),
-                    top_index=top_index,
-                    silicon_index=silicon_index,
-                    silicon_thickness=silicon_thickness,
-                    box_index=float(stack["box_index"]),  # type: ignore[arg-type]
-                    box_thickness=float(stack["box_thickness"]),  # type: ignore[arg-type]
-                    substrate_index=beyond,
-                ).reflection
-                for index, lam in enumerate(wavelength)
-            ],
-            dtype=np.complex128,
-        )
+        reflections: list[complex] = [
+            finite_coupler_response(
+                float(lam),
+                sine=float(teeth["sine"]),
+                pitch=float(teeth["period"]),
+                periods=int(teeth["periods"]),
+                duty=float(teeth["duty"]),
+                etch_depth=depth,
+                beam_radius=float(np.asarray(teeth["radius"])[index]),
+                beam_centre=float(teeth["centre"]),
+                top_index=top_index,
+                silicon_index=silicon_index,
+                silicon_thickness=silicon_thickness,
+                box_index=float(stack["box_index"]),  # type: ignore[arg-type]
+                box_thickness=float(stack["box_thickness"]),  # type: ignore[arg-type]
+                substrate_index=beyond,
+            ).reflection
+            for index, lam in enumerate(wavelength)
+        ]
+        return np.array(reflections, dtype=np.complex128)
     layers: list[GratingLayer | UniformLayer] = [
         GratingLayer(depth, silicon_index, top_index, float(teeth["duty"])),
         UniformLayer(silicon_thickness - depth, silicon_index),
